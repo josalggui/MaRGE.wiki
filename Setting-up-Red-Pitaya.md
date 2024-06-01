@@ -98,3 +98,8 @@ This fixes the IP of your sever to 192.168.1.101.
   - You should now be able to access the Red Pitaya server.
 
 By following these steps, you ensure that both the client (your PC) and the server (Red Pitaya) have static IP addresses, facilitating a stable and reliable communication channel for MaRGE.
+
+## 5. Notes
+**Issues Related to Installing MaRCoS from Scratch**
+
+I realized that, at least in my case, when installing MaRCoS from scratch I can only run `./marcos_setup.sh 192.168.1.101 rp-122` and turn the blue LED on (indicating bitstream is running) using an old version of the `marcos_extras` repository. In particular, when installing MaRCoS from scratch I use the commit `433936c` from `marcos_extras` to run `./marcos_setup.sh 192.168.1.101 rp-122`, then I go back to the latest commit of MaRCoS master branch to run MaRGE.
