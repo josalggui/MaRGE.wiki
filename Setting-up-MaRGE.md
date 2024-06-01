@@ -1,75 +1,100 @@
 # Installation
 
-To run MaRGE, you will need to have Python 3 installed on your computer. If you don't have it installed, you can download it from [python.org](https://www.python.org/downloads/).
+** Prerequisites:**
 
-Next, follow these steps to set up MaRGE:
+1. **Python 3:** Ensure you have Python 3 installed on your system. You can download it from [here](python.org)
 
-1. **Clone the following repositories into the same folder on your computer**:
+2. **MaRCoS Server IP:** Ensure your Red Pitaya is configured with a static IP in the range `192.168.1.101` to `192.168.1.132`.
 
-   - [marcos_client](https://github.com/vnegnev/marcos_client)
-   - [marcos_server](https://github.com/vnegnev/marcos_server)
-   - [marcos_extras](https://github.com/vnegnev/marcos_extras)
-   - [MaRGE](https://github.com/mriLab-i3M/MaRGE)
+## Step-by-step installation:
 
-    Your folder structure should resemble the following: 
-    ```plaintext
-    parent_folder/
-    ├── marcos_client/
-    ├── marcos_server/
-    ├── marcos_extras/
-    └── MaRGE/
-    ```
+1. **Clone the required repositories in the same folder of the client computer:**
+   ```sh
+   git clone https://github.com/yourusername/marcos_client.git
+   git clone https://github.com/yourusername/marcos_server.git
+   git clone https://github.com/yourusername/marcos_extras.git
+   git clone https://github.com/yourusername/MaRGE.git
+   ```
+   After cloning, your directory structure should look like this: 
+   ```plaintext
+   parent_folder/
+   ├── marcos_client/
+   ├── marcos_server/
+   ├── marcos_extras/
+   └── MaRGE/
+   ```
 
 
-2. **Create and modify the following configuration files as needed**:
+2. **Create and modify the configuration files**:
 
-   - `local_config.py` in the `marcos_client` folder: This file contains information about the version of the Red Pitaya, its IP address (use assigned static IP), and the GPA board used in conjunction with the Red Pitaya.
-   - `hw_config.py` in the `MaRGE/configs` folder: This file contains information about the scanner hardware. Also the IP address (use assigned static IP).
-   - `sys_config.py` in the `MaRGE/configs` folder: This file contains settings for displaying the session windows in the GUI.
-   - `units.py` int the `MaRGE/configs` folder: This file does not need to be modified.
+   - `local_config.py` in the `marcos_client` folder: This file contains details about the Red Pitaya hardware, including its IP address and GPA board information.
+   - `hw_config.py` in the `MaRGE/configs` folder: Contains information about the scanner hardware and Red Pitaya IP address.
+   - `sys_config.py` in the `MaRGE/configs` folder: Contains settings related to the GUI session display.
+   - `units.py` int the `MaRGE/configs` folder: This file typically doesn't need modification.
 
     **NOTE 1**: These files may not initially exist in the cloned repositories, but you can find copies of them in their corresponding folder.
     
     **NOTE 2**: Currently, MaRGE requires a Red Pitaya configured with a fixed IP in the range 192.168.1.101/132. Dynamic IP address has been successfully tested under Linux, and under Windows with some bugs.
 
     
-3. **Set up bash**: To do communication with server from the GUI, you need to set up the `bash_path` variable in the `hw_config.py` file.
-   1. If running under Windows OS, you will need to install git_bash, and then set `bash_path = "directory/git_bash.exe"` in `hw_config.py`.
-   2. If running under Ubuntu OS, set `bash_path = "gnome-terminal"`.
+3. **Set up bash**: Set the `bash_path` variable in the `hw_config.py` file:
+   - For Windows:
+      ```python
+      bash_path = "C:/path/to/git_bash.exe"
+      ```
+   - For Ubuntu:
+      ```python
+      bash_path = "gnome-terminal"
+      ```
     
-   4. **Install all the required modules to run MaRGE**, listed in the `requirements.txt` file:
+4. **Install required modules**:
    ```bash
    pip install -r requirements.txt
-
-5. **Run MaRGE**: After making the necessary modifications to the configuration files, you can run the `main.py` file to launch MaRGE
+   ```
+5. **Run MaRGE**:
    ```bash
    python main.py
    ```
-   That's it! You should now have MaRGE up and running on your computer. Enjoy using it for your MRI research.
 
-If you encounter any issues or have questions, please refer to the documentation or feel free to open an issue on the respective GitHub repositories for assistance.
+# Troubleshooting Issues on Linux:
 
-# Issues
+**1. Qt Platform Plugin Error**
 
-I found some issues when runing under linux. Here are some of them
+   - Error Message: 
+      ```plaintext
+      qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
+      This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+   
+      Available platform plugins are: eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.   
+      ```
 
-**1. ERROR**
+   - Solution: Install `libxcb-xinerama0`
+      ```bash
+      sudo apt install libxcb-xinerama0
+      ```
+**2. Wayland Warning:
 
-Error: qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+   - Warning Message:
+      ```plaintext
+      Ignoring XDG_SESSION_TYPE=wayland on Gnome.
+      ```
+   - Solution:
+      - Disable wayland:
+         ```bash
+         sudo nano /etc/gdm3/custom.conf
+         ```
+      and uncomment the line `WaylandEnable`=false
+      - Add the following line to `/etc/environment`:
+         ```bash
+         echo "QT_QPA_PLATFORM=xcb" | sudo tee -a /etc/environment
+         ```
+# Summary:
+1. Ensure Python 3 is installed
+2. Configure Red Pitaya with an IP between 192.168.1.101 and 192.168.1.132
+3. Clone the necessary repositories into one folder
+4. Modify the configuration files for your setup
+5. Set up the bash path for communication
+6. Install required modules
+7. Run the application
 
-Available platform plugins are: eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
-
-**SOLUTION**
-
-Install `libxcb-xinerama0` with `sudo apt install libxcb-xinerama0`.
-
-**2. WARNING**
-
-Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway
-
-**SOLUTION**
-
-Disabled Wayland by uncommenting `WaylandEnable=false` in the `/etc/gdm3/custom.conf`
-
-Add `QT_QPA_PLATFORM=xcb` in `/etc/environment`
+By following these steps, you should be able to set up and run MaRGE on your computer. If you encounter any issues, refer to the documentation or open an issue on GitHub for help.
