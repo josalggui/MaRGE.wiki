@@ -1,45 +1,100 @@
 
 
 
-# Issues related to the IP of the MaRCoS client and MaRCoS server.
-In order to provide an efficient communication between the client (your PC) and the server (the Red Pitaya) while using MaRGE, the IP of both must be properly configured. I found easier to set the IPs as static in both the client and the server, so here I will explain how to do it.
+# Configuring Static IPs for MaRCoS Client and Server
+To establish a stable and efficient communication between your PC (the MaRCoS client) and the Red Pitaya (the MaRCoS server) when using MaRGE, you need to set up static IP addresses for both devices. Static IPs ensure that the IP address remains constant, facilitating easier and reliable connections. However, dynamic IPs should also work as long as they are within the range of 192.168.1.101 to 192.168.1.132. **MaRGE will specifically look for IP addresses within this range**. Here’s a step-by-step guide to configuring the static IPs for both the MaRCoS server and client:
 
-## Setup MaRCoS server with a static IP
 
-Once linux is installed in the SD card that will be used into the Red Pitaya (see Section 1.2 on [marcos_wiki](https://github.com/vnegnev/marcos_extras/wiki/guide_setting_marcos_up)), get access to the SD card by introducing the SD card into the SD card slot of your computer. Then modify the file /etc/network/interfaces. Search for the `# wired or wireless interfaces` and replace the content by:
-```Python
-# Wired or wireless interfaces
-auto eth0
-iface eth0 inet static
-   address 192.168.1.101
-   netmask 255.255.255.0
-   gateway 192.168.1.1
-```
+## 1. Setting up the MaRCoS server (Red Pitaya) with a static IP
+
+**Prerequisites:**
+- Ensure Linux is installed on the SD card that will be used in the Red Pitaya (see Section 1.2 on [marcos_wiki](https://github.com/vnegnev/marcos_extras/wiki/guide_setting_marcos_up))
+
+**Steps**
+1. **Insert the SD Card**: Insert the SD card into your computer’s SD card slot.
+2. **Access the Network Configuration File**:
+   - Navigate to the `/etc/network/interfaces` file on the SD card.
+3. **Modify the Network Interfaces Configuration**:
+   - Open the file for editing (use a text editor like `nano` or `vim`):
+     ```bash
+     sudo nano /etc/network/interfaces
+     ```
+   - Replace the `# Wired or wireless interfaces` section with the following content to set a static IP:
+     ```yaml
+     # Wired or wireless interfaces
+     auto eth0
+     iface eth0 inet static
+        address 192.168.1.101
+        netmask 255.255.255.0
+        gateway 192.168.1.1
+     ```
+4. **Save and Exit**: Save the changes and safely remove the SD card.
+5. **Insert the SD Card into Red Pitaya**: Place the SD card back into the Red Pitaya.
+
 This fixes the IP of your sever to 192.168.1.101.
 
-## Setup MaRCoS client with a static IP (Ubuntu)
+## 2. Setting up the MaRCoS Client (Your PC) with a Static IP (Ubuntu)
 
-In new Ubuntu distros, the IP can be configured to be fixed by typing:`sudo nano /etc/netplan/01-network-manager-all.yaml`. Then write in the file:
-```Python
-network:
-  version: 2
-  renderer: NetworkManager
-  ethernets:
-    **your_ethernet_interface**:
-       dhcp4: no
-       addresses:[192.168.1.100/24]
-       gateway4: 192.168.1.1
-       nameservers:
-         addresses: [8.8.8.8,8.8.4.4]
-```
-**NOTE**: You can check the name of your ethernet interface by typing in the terminal `ifconfig`.
+**Steps**
+1. **Open Netplan Configuration File**:
+   - Open the terminal and type:
+     ```bash
+     sudo nano /etc/netplan/01-network-manager-all.yaml
+     ```
+2. **Edit the Configuration File**:
+   - Modify the file to include the following configuration (replace `**your_ethernet_interface**` with the actual name of your Ethernet interface, which you can find by typing `ifconfig` in the terminal):
+     ```yaml
+     network:
+       version: 2
+       renderer: NetworkManager
+       ethernets:
+         **your_ethernet_interface**:
+            dhcp4: no
+            addresses: [192.168.1.100/24]
+            gateway4: 192.168.1.1
+            nameservers:
+              addresses: [8.8.8.8, 8.8.4.4]
+     ```
+3. **Apply the Configuration**:
+   - Save and exit the editor.
+   - Apply the configuration by typing:
+     ```bash
+     sudo netplan try
+     ```
+   - Confirm the changes when prompted.
+4. **Restart the Computer**:
+   - After restarting, verify the IP address by typing `ifconfig` in the terminal. You should see `192.168.1.100` assigned to your Ethernet interface.
 
-Save and exit, then type in the terminal `sudo netplan try` and press enter when waiting. If you restart the computer and type `ifconfig`, you should see the IP 192.168.1.100 on your etherent interface.
+## 3. Setting up the MaRCoS Client (Your PC) with a Static IP (Windows)
 
-Right now, if you introduce your SD card into the Red Pitaya and connect the Red Piataya to the computer through Ethernet, you should be abble to access to the red pitaya by `ssh root@192.168.1.101`
-
-## Setup MaRCoS client with a static IP (Windows)
-
-To set up the IP as static using Windows as the client, you have to modify your ethernet interface properties as indicated in the figure
+**Steps:**
+1. **Open Network Connections**:
+   - Press `Windows + R` to open the Run dialog box.
+   - Type `ncpa.cpl` and press Enter to open the Network Connections window.
+2. **Access Ethernet Properties**:
+   - Right-click on your Ethernet connection and select `Properties`.
+3. **Select IPv4 Properties**:
+   - In the Ethernet Properties window, select `Internet Protocol Version 4 (TCP/IPv4)` and click on the `Properties` button.
+4. **Configure Static IP**:
+   - In the Internet Protocol Version 4 (TCP/IPv4) Properties window, select `Use the following IP address`.
+   - Enter the following details:
+     - **IP address**: `192.168.1.100`
+     - **Subnet mask**: `255.255.255.0`
+   - Select `Use the following DNS server addresses` and leave them blank.
+5. **Save and Exit**:
+   - Click `OK` to save the changes and close the properties window.
+   - Click `Close` to close the Ethernet Properties window.
 
 ![image](images/static_ip_windows.png)
+
+## 4. Connecting the MaRCoS Client and Server
+
+- **Connect the Red Pitaya to the PC**: Use an Ethernet cable to connect the Red Pitaya to your computer.
+- **Access Red Pitaya via SSH**:
+  - Open a terminal on your PC and type:
+    ```bash
+    ssh root@192.168.1.101
+    ```
+  - You should now be able to access the Red Pitaya server.
+
+By following these steps, you ensure that both the client (your PC) and the server (Red Pitaya) have static IP addresses, facilitating a stable and reliable communication channel for MaRGE.
