@@ -4,7 +4,7 @@
 # Issues related to the IP of the MaRCoS client and MaRCoS server.
 In order to provide an efficient communication between the client (your PC) and the server (the Red Pitaya) while using MaRGE, the IP of both must be properly configured. I found easier to set the IPs as static in both the client and the server, so here I will explain how to do it.
 
-## Setup MaRCoS server with a static IP**
+## Setup MaRCoS server with a static IP
 
 Once linux is installed in the SD card that will be used into the Red Pitaya (see Section 1.2 on [marcos_wiki](https://github.com/vnegnev/marcos_extras/wiki/guide_setting_marcos_up)), get access to the SD card by introducing the SD card into the SD card slot of your computer. Then modify the file /etc/network/interfaces. Search for the `# wired or wireless interfaces` and replace the content by:
 ```Python
@@ -17,7 +17,7 @@ iface eth0 inet static
 ```
 This fixes the IP of your sever to 192.168.1.101.
 
-## Setup MaRCoS client with a static IP (Ubuntu)**
+## Setup MaRCoS client with a static IP (Ubuntu)
 
 In new Ubuntu distros, the IP can be configured to be fixed by typing:`sudo nano /etc/netplan/01-network-manager-all.yaml`. Then write in the file:
 ```Python
