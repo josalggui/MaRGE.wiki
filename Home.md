@@ -12,3 +12,12 @@ Please, note that the wiki and the webpage are under development.
 
 ### [Setting up a Red Pitaya](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya)
 ### [Setting up MaRGE](https://github.com/josalggui/MaRGE/wiki/Setting-up-MaRGE)
+### Interface description
+### Setting up autocalibration
+### Setting up localizer
+### Run custom sequences
+### Protocols
+### Create your own sequence
+### Image postprocessing
+### Raw Data structure
+### Aditional notes
