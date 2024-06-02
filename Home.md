@@ -1,6 +1,14 @@
+# MaRGE Wiki
+
 Welcome to the MaRGE wiki!
 
-Here you will find detailed information about the MaRGE, how to install it and how to use it.
+Here you will find detailed information about MaRGE, how to install it and how to use it.
 
-For detailed information about mriBlanSeq module go to [MaRGE webpage](https://josalggui.github.io/MaRGE/).
-Please, note that it is under development.
+For detailed information about mriBlankSeq module go to [MaRGE webpage](https://josalggui.github.io/MaRGE/).
+
+Please, note that the wiki and the webpage are under development.
+
+## Index
+
+### [Setting up a Red Pitaya](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya)
+### [Setting up MaRGE](https://github.com/josalggui/MaRGE/wiki/Setting-up-MaRGE)
