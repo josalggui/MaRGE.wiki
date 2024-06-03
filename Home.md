@@ -14,10 +14,10 @@ Please, note that the wiki and the webpage are under development.
 ### [Setting up MaRGE](https://github.com/josalggui/MaRGE/wiki/Setting-up-MaRGE)
 ### Interface description
 ### [Setting up autocalibration](https://github.com/josalggui/MaRGE/wiki/Setting-up-autocalibration)
-### Setting up localizer
-### Run custom sequences
-### Protocols
-### Create your own sequence
+### [Setting up localizer](https://github.com/josalggui/MaRGE/wiki/Setting-up-localizer)
+### [Run custom sequences](https://github.com/josalggui/MaRGE/wiki/Run-custom-sequences)
+### [Protocols](https://github.com/josalggui/MaRGE/wiki/Protocols)
+### [Create your own sequence](https://github.com/josalggui/MaRGE/wiki/Create-your-own-sequence)
 ### Image postprocessing
 ### Raw Data structure
 ### Aditional notes
