@@ -1,0 +1,59 @@
+### Raw Data Structure
+
+#### RARE
+- **acqTime**: Acquisition time (ms)
+- **addRdPoints**: Initial rd points to avoid artifact at the begining of rd, val=10                 
+- **axesEnable**: Axes enable, Use 0 for directions with matrix size 1, use 1 otherwise
+- **axesOrientation**: Axes[rd,ph,sl], val=[0, 1, 2], 0=x, 1=y, 2=z
+- **bw**: Acquisition bandwidth (kHz)
+- **dataFull**:
+- **dfov**: dFOV[x,y,z] (mm). Position of the gradient isocenter
+- **dummyData**:
+- **dummyPulses**: Dummy pulses. Last dummy pulse is used to calibrate k = 0                   
+- **echoSpacing**: Echo spacing (ms), val=20.0
+- **etl**: Echo train length                              
+- **fileName**: File name (.mat).
+- **fov**: Field of View [x,y,z] (cm)
+- **freqCal**: Calibrate frequency (0 or 1)
+- **freqOffset**: Larmor frequency offset (kHz)
+- **gradRiseTime**: Gradient Rise Time (us)
+- **gradSteps**: Gradient steps 
+- **image3D**:
+- **imgFull**:
+- **inversionTime**: Inversion time (ms)
+- **kMax**:
+- **kSpace3D**:
+- **larmorFreq**: Larmor frequency (MHz)
+- **nPoints**: Number of points, nPoints[rd, ph, sl]
+- **nScans**: Number of scans
+- **noiseData**:
+- **overData**:
+- **parFourierFraction**: Partial fourier fraction. Fraction of k planes aquired in slice direction.            
+- **partialAcquisition**:
+- **phGradAmplitude**:
+- **phGradTime**: Ph gradient time (ms)
+- **phGradients**:
+- **preExTime**: Preexitation time (ms)
+- **randFactor**: Random amplitude to add to the phase gradients (0e-3)
+- **rdDephAmplitude**:
+- **rdDephTime**: Rd dephasing time (ms)                      
+- **rdGradAmplitude**:
+- **rdGradTime**: Rd gradient time (ms)                      
+- **rdPreemphasis**: Rd preemphasis                   
+- **repetitionTime**: Repetition time (ms)
+- **resolution**: Resolution fov/nPoints [x,y,z] (m)
+- **rfExAmp**: rfExFA / (rfExTime * hw.b1Efficiency)
+- **rfExFA**: Excitation flip angle (º), value = 90º
+- **rfExTime**: RF excitation time (us), val = 35.0
+- **rfReAmp**: rfReFA / (rfReTime * hw.b1Efficiency)
+- **rfReFA**: Refocusing flip angle (º), value = 180º
+- **rfReTime**: RF refocusing time (us), val = 70.0
+- **sampled**:
+- **sampledCartesian**: 
+- **scanTime**: Scan time
+- **seqName**: Sequence name. In this case: *RARE* which stands for Rapid Acquisition with Relaxation Enhancement.                
+- **shimming**: Shimming (*1e4)
+- **slGradAmplitude**:                 
+- **slGradients**:              
+- **sweepMode**: Sweep mode, 0: sweep from -kmax to kmax. 1: sweep from 0 to kmax. 2: sweep from kmax to 0
+- **sweepOrder**:             
