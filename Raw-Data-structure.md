@@ -56,4 +56,4 @@
 - **slGradAmplitude**:                 
 - **slGradients**:              
 - **sweepMode**: Sweep mode, 0: sweep from -kmax to kmax. 1: sweep from 0 to kmax. 2: sweep from kmax to 0
-- **sweepOrder**:             agfagsd
+- **sweepOrder**:             
