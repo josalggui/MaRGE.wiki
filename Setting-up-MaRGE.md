@@ -10,10 +10,10 @@
 
 1. **Clone the required repositories in the same folder of the client computer:**
    ```sh
-   git clone https://github.com/yourusername/marcos_client.git
-   git clone https://github.com/yourusername/marcos_server.git
-   git clone https://github.com/yourusername/marcos_extras.git
-   git clone https://github.com/yourusername/MaRGE.git
+   git clone https://github.com/vnegnev/marcos_client.git
+   git clone https://github.com/vnegnev/marcos_server.git
+   git clone https://github.com/vnegnev/marcos_extras.git
+   git clone https://github.com/josalggui/MaRGE.git
    ```
    After cloning, your directory structure should look like this: 
    ```plaintext
