@@ -19,5 +19,5 @@ Please, note that the wiki and the webpage are under development.
 ### [Protocols](https://github.com/josalggui/MaRGE/wiki/Protocols)
 ### [Create your own sequence](https://github.com/josalggui/MaRGE/wiki/Create-your-own-sequence)
 ### Image postprocessing
-### Raw Data structure
+### [Raw Data structure](https://github.com/josalggui/MaRGE/wiki/Raw-Data-structure)
 ### Aditional notes
