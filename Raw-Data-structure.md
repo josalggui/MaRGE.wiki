@@ -1,6 +1,5 @@
 ### Sequences
-descripcion... algo asi como
-a continuacion se detalla como se guarda la raw data de cada sequencia con sus respectivas variables en un archivo matlab
+A detailed explanation of the raw data stored for each sequence, including the respective variables and their initial values, can be found here.
 
 #### RARE
 - **acqTime**: Acquisition time (ms), val=2.0
@@ -66,7 +65,7 @@ a continuacion se detalla como se guarda la raw data de cada sequencia con sus r
 
 
 #### LARMOR
-This sequence runs a single spin echo to find larmor
+This sequence runs a single spin echo to find larmor.
 - **acqTime**: Acquisition time (ms)
 - **bw**: Bandwidth (kHz), val=50, nPoints / acqTime
 - **bw_true**: bw * 1e6
@@ -94,7 +93,7 @@ This sequence runs a single spin echo to find larmor
 
 
 #### SHIMMING
-This sequence sweep the shimming in the three axis
+This sequence sweep the shimming in the three axis.
 - **acqTime**: Acquisition time (ms), val=4.0
 - **amplitudeVSshimming**:  
 - **bw**:  Bandwidth (kHz), nPoints/acqTime
@@ -133,11 +132,11 @@ This sequence sweep the shimming in the three axis
 
 
 #### RABI FLOPS
-Rabi Flops with different methods
+Rabi Flops with different methods.
 Set RF refocusing amplitude to 0.0 to get single excitation behavior
 Set RF refocusing time to 0.0 to auto set the RF refocusing time:
--If Rephasing method = 0, refocusing amplitude is twice the excitation amplitude
--If Rephasing method = 1, refocusing time is twice the excitation time
+- If Rephasing method = 0, refocusing amplitude is twice the excitation amplitude
+- If Rephasing method = 1, refocusing time is twice the excitation time
 
 - **acqTime**: Acquisition time (ms), val=4.0
 - **bw**: nPoints / acqTime * hw.oversamplingFactor (MHz), where is defined in hw_config as oversamplingFactor = 6
