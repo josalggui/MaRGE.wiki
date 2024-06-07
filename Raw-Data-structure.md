@@ -8,10 +8,10 @@ A detailed explanation of the raw data stored for each sequence, including the r
 - **axesEnable**: Axes enable. Use 0 for directions with matrix size 1, use 1 otherwise
 - **axesOrientation**: Axes[rd,ph,sl]
 - **bw**: Acquisition bandwidth (Hz)
-- **dataFull**:
+- **dataFull**: numpy array with dimensions [nScans, nSlices * partialFourierFraction, nPhases, nReadouts]. It contains acquired data.
 - **dfov**: Position of the gradient isocenter (m), dFOV[x,y,z]
-- **dummyData**:
-- **dummyPulses**: Dummy pulses. Last dummy pulse is used to calibrate k = 0
+- **dummyData**: Datas acquired along one echo train after first dummy pulse
+- **dummyPulses**: Number of dummy pulses.
 - **echo_shift**: Echo time shift, Shift the gradient echo time respect to the spin echo time
 - **echoSpacing**: Echo spacing (s)
 - **etl**: Echo train length                       
@@ -21,48 +21,45 @@ A detailed explanation of the raw data stored for each sequence, including the r
 - **freqOffset**: Larmor frequency offset (Hz)
 - **gradRiseTime**: Gradient Rise Time (s)
 - **gradSteps**: Gradient steps 
-- **image3D**: Image
+- **image3D**: numpy array with the resulting image with dimensions [nSlices, nPhases, nReadouts]
 - **imgFull**:
 - **inversionTime**: Inversion time (s)
-- **kMax**: np.array(self.nPoints)/(2*np.array(self.fov)) * np.array(self.axesEnable)
-- **kSpace3D**:
+- **kMax**: Maximum value of aquired k coordinate [kMax_readout, kMax_phase, kMax_slice]
+- **kSpace3D**: numpy array with the aquired k-space with dimensions [nSlices, nPhases, nReadouts]
 - **larmorFreq**: Larmor frequency (Hz)
-- **noiseData**:
+- **noiseData**: noise measurement obtained before the first acquisition, saved without decimation. The number of elements is nReadouts * nScans * nBatches * oversampling
 - **nPoints**: Number of points, nPoints[rd, ph, sl]
 - **nScans**: Number of scans
-- **overData**:
+- **overData**: All measurements except noise and dummpy pulses measurements prior to decimation. It contains the added readout points before and after the desired acquisition window (config/hw_config.addRdPoints)
 - **parFourierFraction**: Partial fourier fraction. Fraction of k planes aquired in slice direction
-- **partialAcquisition**:
-- **phGradAmplitude**:
+- **partialAcquisition**: While doing partial acquisition, this is the number of extra slices acquired next to half nSlices / 2
+- **phGradAmplitude**: Máximum applied gradient along phase direction in T/m
 - **phGradTime**: Ph gradient time (s)
-- **phGradients**:
+- **phGradients**: List of applied phase gradient along the sequence in T/m
 - **preExTime**: Preexitation time (s)
 - **randFactor**: Random amplitude to add to the phase gradients (0e-3)
-- **rdDephAmplitude**:
+- **rdDephAmplitude**: Amplitude of the dephasing gradient applied along readout direction in T/m
 - **rdDephTime**: Rd dephasing time (s)                  
-- **rdGradAmplitude**:
+- **rdGradAmplitude**: Amplitude of the readout gradient in T/m
 - **rdGradTime**: Rd gradient time (s)                 
 - **rdPreemphasis**: Rd preemphasis
 - **repetitionTime**: Repetition time (s)
-- **resolution**: Resolution fov/nPoints [x,y,z] (m)
-- **rfExAmp**: rfExFA / (rfExTime * hw.b1Efficiency), where b1Efficiency = np.pi/(0.3*70) (rads)
+- **resolution**: Nominal pixel size along readout, phase and slice direction
+- **rfExAmp**: Amplitude of the excitation rf pulse in a.u. of red pitaya.
 - **rfExFA**: Excitation flip angle (º)
 - **rfExTime**: RF excitation time (s)
-- **rfReAmp**: rfReFA / (rfReTime * hw.b1Efficiency)
+- **rfReAmp**: Amplitude of the rf refocusing pulse in a.u. of red pitaya.
 - **rfReFA**: Refocusing flip angle (º)
 - **rfReTime**: RF refocusing time (s)
-- **sampled**:
-- **sampledCartesian**: 
-- **scanTime**: Scan time
+- **sampled** numpy array with four columns for [k_readout, k_phase, k_slices, data].
+- **sampledCartesian**: numpy array with four columns resampled to cartesian grid.
+- **scanTime**: Approximate value of the total sequence scan time in seconds.
 - **seqName**: Sequence name. In this case: *RARE* which stands for Rapid Acquisition with Relaxation Enhancement.                
-- **shimming**: Shimming (*1e4)
-- **slGradAmplitude**:                 
-- **slGradients**:              
-- **sweepMode**: Sweep mode, 0: sweep from -kmax to kmax. 1: sweep from 0 to kmax. 2: sweep from kmax to 0
-- **sweepOrder**:
-
-
-
+- **shimming**: Shimming values used along the sequence to homogenize magnetic field, val=[0.0, 0.0, 0.0]
+- **slGradAmplitude**: Máximum applied gradient along slice direction in T/m
+- **slGradients**: List of applied slice gradient along the sequence in T/m           
+- **sweepMode**: Sweep mode, 0: sweep from -kmax to kmax. 1: sweep from 0 to kmax. 2: sweep from kmax to 0, val=1
+- **sweepOrder**: Array with the index representing the order of acquired phase lines.
 
 #### LARMOR
 This sequence runs a single spin echo to find larmor.
