@@ -21,3 +21,4 @@ Please, note that the wiki and the webpage are under development.
 ### Image postprocessing
 ### [Raw Data structure](https://github.com/josalggui/MaRGE/wiki/Raw-Data-structure)
 ### Aditional notes
+### [NEWS](https://github.com/josalggui/MaRGE/wiki/News)
