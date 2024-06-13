@@ -1,5 +1,11 @@
 ## News
 
+### 13/06/2024 - v0.0.5 release
+    - Fixed a bug in pypulseq management
+    - Fixed a bug in fov management
+    - FID sequence now picks-up larmor frequency and set it to hw_config.larmorFreq
+    - Sequences in protocols are now sorted by creation date
+
 ### 10/06/2024 - v0.0.4 release
     - Added compatibility with pypulseq
     - User can write sequences using pypulseq inside the `sequenceRun` method
