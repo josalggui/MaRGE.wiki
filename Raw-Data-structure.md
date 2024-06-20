@@ -2,31 +2,30 @@
 A detailed explanation of the raw data stored for each sequence, including the respective variables and their initial values, can be found here.
 
 #### RARE
-- **acqTime**: Acquisition time (s)
+- **acqTime**: Acquisition time (ms)
 - **addRdPoints**: Initial rd points to avoid artifact at the begining of rd
-- **angle**: Angle (º)            
+- **angle**: Rotation angle (º)            
 - **axesEnable**: Axes enable. Use 0 for directions with matrix size 1, use 1 otherwise
 - **axesOrientation**: Axes[rd,ph,sl]
-- **bw**: Acquisition bandwidth (Hz)
+- **bw**: Acquisition bandwidth (MHz)
 - **dataFull**: numpy array with dimensions [nScans, nSlices * partialFourierFraction, nPhases, nReadouts]. It contains acquired data.
-- **dfov**: Position of the gradient isocenter (m), dFOV[x,y,z]
-- **dummyData**: Datas acquired along one echo train after first dummy pulse
+- **dfov**: Position of the gradient isocenter (mm), dFOV[x,y,z]
+- **dummyData**: Datas acquired along one echo train after first dummy pulse [number of batches, number of acquired points]
 - **dummyPulses**: Number of dummy pulses.
-- **echo_shift**: Echo time shift, Shift the gradient echo time respect to the spin echo time
-- **echoSpacing**: Echo spacing (s)
+- **echo_shift**: Echo time shift (us), Shift the gradient echo time respect to the spin echo time
+- **echoSpacing**: Echo spacing (ms)
 - **etl**: Echo train length                       
 - **fileName**: File name (.mat).
 - **fov**: Field of View [x,y,z] (cm)
-- **freqCal**: Calibrate frequency (0 or 1)
-- **freqOffset**: Larmor frequency offset (Hz)
+- **freqCal**: Calibrate frequency, 0 or 1 (useless, to be deleted)
+- **freqOffset**: Larmor frequency offset (kHz)
 - **gradRiseTime**: Gradient Rise Time (s)
 - **gradSteps**: Gradient steps 
 - **image3D**: numpy array with the resulting image with dimensions [nSlices, nPhases, nReadouts]
-- **imgFull**:
-- **inversionTime**: Inversion time (s)
-- **kMax**: Maximum value of aquired k coordinate [kMax_readout, kMax_phase, kMax_slice]
+- **inversionTime**: Inversion time (ms)
+- **kMax**: Maximum value of aquired k coordinate [kMax_readout, kMax_phase, kMax_slice] (1/m)
 - **kSpace3D**: numpy array with the aquired k-space with dimensions [nSlices, nPhases, nReadouts]
-- **larmorFreq**: Larmor frequency (Hz)
+- **larmorFreq**: Larmor frequency (MHz)
 - **noiseData**: noise measurement obtained before the first acquisition, saved without decimation. The number of elements is nReadouts * nScans * nBatches * oversampling
 - **nPoints**: Number of points, nPoints[rd, ph, sl]
 - **nScans**: Number of scans
@@ -34,24 +33,24 @@ A detailed explanation of the raw data stored for each sequence, including the r
 - **parFourierFraction**: Partial fourier fraction. Fraction of k planes aquired in slice direction
 - **partialAcquisition**: While doing partial acquisition, this is the number of extra slices acquired next to half nSlices / 2
 - **phGradAmplitude**: Máximum applied gradient along phase direction in T/m
-- **phGradTime**: Ph gradient time (s)
+- **phGradTime**: Ph gradient time (ms)
 - **phGradients**: List of applied phase gradient along the sequence in T/m
-- **preExTime**: Preexitation time (s)
+- **preExTime**: Preexitation time (ms)
 - **randFactor**: Random amplitude to add to the phase gradients (0e-3)
 - **rdDephAmplitude**: Amplitude of the dephasing gradient applied along readout direction in T/m
-- **rdDephTime**: Rd dephasing time (s)                  
+- **rdDephTime**: Rd dephasing time (ms)                  
 - **rdGradAmplitude**: Amplitude of the readout gradient in T/m
-- **rdGradTime**: Rd gradient time (s)                 
+- **rdGradTime**: Rd gradient time (ms)                 
 - **rdPreemphasis**: Rd preemphasis
-- **repetitionTime**: Repetition time (s)
+- **repetitionTime**: Repetition time (ms)
 - **resolution**: Nominal pixel size along readout, phase and slice direction
 - **rfExAmp**: Amplitude of the excitation rf pulse in a.u. of red pitaya.
 - **rfExFA**: Excitation flip angle (º)
-- **rfExTime**: RF excitation time (s)
+- **rfExTime**: RF excitation time (us)
 - **rfReAmp**: Amplitude of the rf refocusing pulse in a.u. of red pitaya.
 - **rfReFA**: Refocusing flip angle (º)
-- **rfReTime**: RF refocusing time (s)
-- **sampled** numpy array with four columns for [k_readout, k_phase, k_slices, data].
+- **rfReTime**: RF refocusing time (us)
+- **sampled** numpy array with four columns for [k_readout, k_phase, k_slices, data] (1/m, 1/m, 1/m, mV).
 - **sampledCartesian**: numpy array with four columns resampled to cartesian grid.
 - **scanTime**: Approximate value of the total sequence scan time in seconds.
 - **seqName**: Sequence name. In this case: *RARE* which stands for Rapid Acquisition with Relaxation Enhancement.                
