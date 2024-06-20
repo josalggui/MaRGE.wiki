@@ -51,6 +51,10 @@
    ```bash
    pip install -r requirements.txt
    ```
+
+5. **Install CUDA**
+    Some of the postprocessing tools make use of the GPU for numerical calculations. You will need to install cuda to run it.
+
 5. **Run MaRGE**:
    ```bash
    python main.py
