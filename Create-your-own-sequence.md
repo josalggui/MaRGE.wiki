@@ -279,7 +279,7 @@ def sequenceAnalysis(self, mode=None):
     - **Time-Domain Plot**: `result1` is a dictionary containing the time-domain plot data. It specifies the widget type ('curve'), x and y data, labels, title, legend, and plot position.
     - **Frequency-Domain Plot**: `result2` is a dictionary containing the frequency-domain plot data, with similar specifications.
 
-4. **Define Output**: The `self.output` attribute is set to a list containing `result1` and `result2`.
+4. **Define Output**: The `self.output` attribute is set to a list containing `result1` and `result2`. MaRGE will use this list to show the plots in the display area.
 
 5. **Save Raw Data**: The `self.saveRawData()` method is called to save the raw data for future analysis.
 
@@ -310,3 +310,29 @@ if __name__ == '__main__':
 4. **Show Results**: Call `seq.sequenceAnalysis(mode='Standalone')` to analyze the data and display the results.
 
 By following these steps, you can create and add a new sequence to MaRGE, allowing you to run simple sequences within the GUI. The example provided demonstrates how to create a noise measurement sequence, configure input parameters, implement the required methods, and execute the sequence in standalone mode.
+
+## Output dictionaries
+
+The self.output variable of the sequenceAnalysis method contains a list of dictionaries that will be used by the GUI to plot the results in the display area.
+There are two types of dictionaries accepted by the GUI depending on what you want to show. There are curves and image types:
+```python
+# Dictionary for curve:
+# result1 = {'widget': 'curve',
+#            'xData':  # float numpy array of n elements,
+#            'yData':  # list of float numpy arrays with n elements,
+#            'xLabel':  # String,
+#            'yLabel':  # String,
+#            'title':  # String,
+#            'legend':  # List of strings,
+#            'row':  # int,
+#            'col':  # int}
+
+# Dictionary for image:
+# result1 = {'widget': 'image',
+#            'data':  # float 3d numpy array,
+#            'xLabel':  # String,
+#            'yLabel':  # String,
+#            'title':  # String,
+#            'row':  # int,
+#            'col':  # int}
+```

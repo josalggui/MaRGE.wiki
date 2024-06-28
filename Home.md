@@ -12,7 +12,8 @@ Please, note that the wiki and the webpage are under development.
 
 ### [Setting up a Red Pitaya](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya)
 ### [Setting up MaRGE](https://github.com/josalggui/MaRGE/wiki/Setting-up-MaRGE)
-### Interface description
+### [Interface description](https://github.com/josalggui/MaRGE/wiki/Interface-description)
+### [Toolbars](https://github.com/josalggui/MaRGE/wiki/Toolbars)
 ### [Setting up autocalibration](https://github.com/josalggui/MaRGE/wiki/Setting-up-autocalibration)
 ### [Setting up localizer](https://github.com/josalggui/MaRGE/wiki/Setting-up-localizer)
 ### [Run custom sequences](https://github.com/josalggui/MaRGE/wiki/Run-custom-sequences)
