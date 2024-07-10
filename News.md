@@ -1,5 +1,10 @@
 ## News
 
+### 10/07/2024 - v0.0.6 release
+    - Numpy version set to 1.26.4 in the requirements.txt, as new 2.0 version is incompatible with MaRCoS
+    - Bugs related to larmor frequency fixed
+    - Added new parameters to hw_config.py
+
 ### 13/06/2024 - v0.0.5 release
     - Fixed a bug in pypulseq management
     - Fixed a bug in fov management
