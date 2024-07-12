@@ -1,5 +1,8 @@
 ## News
 
+### 12/07/2024 - v0.0.7 release
+    - Fixed a bug related to the shimming when using protocols. Protocols were using the shimming saved in the .csv file instead of the one obtained from the autocalibration.
+
 ### 10/07/2024 - v0.0.6 release
     - Numpy version set to 1.26.4 in the requirements.txt, as new 2.0 version is incompatible with MaRCoS
     - Bugs related to larmor frequency fixed
