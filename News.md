@@ -1,5 +1,14 @@
 ## News
 
+### 18/07/2024 - v0.1.0 release
+New features:
+
+    - Added trial mode button.
+
+Bugs:
+
+    - Small bugs fixed in larmor_raw.py sequence.
+
 ### 12/07/2024 - v0.0.7 release
     - Fixed a bug related to the shimming when using protocols. Protocols were using the shimming saved in the .csv file instead of the one obtained from the autocalibration.
 
