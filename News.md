@@ -1,5 +1,16 @@
 ## News
 
+### 23/07/2024 - v0.2.0 release
+New features:
+
+    - Now in the postprocessing toolbox, specific scans can be selected for processing
+
+Bugs:
+
+    - Bugs in GRE3D and PetraPhysio
+    - Screenshot folder moved to session folder
+    - Removed axesEnable input from RARE and GRE3D
+
 ### 18/07/2024 - v0.1.0 release
 New features:
 
