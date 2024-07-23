@@ -49,3 +49,37 @@ So [2, 1, 0] means that z is for readout, y for phase, and x for slice.
 * `Partial fourier fraction`: number between 0.5 and 1 to select the fraction of slices to be acquired.
 * `Echo time shift`: shift in the acquisition window in ms.
 * `Unlock image orientation`: 1 -> show images in raw orientation. 0 -> show images according to Physio V1.0 scanner orientation.
+
+## RabiFlops
+This sequence runs a set of excitations with different durations to get the B1 efficiency.
+Each repetition has two RF pulses and two acquisition windows.
+The first acquisition is right after the first RF pulse, after a dead time defined by the user.
+the second acquisition is after the second RF pulse, centered in the echo time.
+
+![RabiFlops](images/RabiFlops.png)
+
+The sequence will plot the amplitude of the spectrum of both acquisition as a function of first RF pulse duration.
+The first maximum is used to calibrate the B1 efficiency of the selected RF coil in the session window.
+
+![RabiFlopsResult](images/RabiFlopsResult.png)
+
+* `nPoints`: number of points acquired per repetition.
+* `Larmor frequency offset (kHz)`: frequency offset in kHz respect to the calibrated larmor frequency, contained in `larmorFreq` in `configs/hw_config.py`
+* `RF excitation amplitude (a.u.)`: amplitude of the first RF pulse from 0 to 1.
+* `RF refocusing amplitude (a.u.)`: amplitude of the second RF pulse from 0 to 1.
+* `RF refocusing time (us)`: time of the second RF pulse in microseconds. Use 0 to use twice the duration of the first pulse.
+* `RF pulse time, start (us)`: first RF pulse duration in microseconds, first value.
+* `RF pulse time, end (us)`: first RF pulse duration in microseconds, last value.
+* `Number of steps`: number of pulse durations.
+* `Refocusing phase (º)`: phase of the first RF pulse in degrees.
+* `Rephasing method`: 0 (1) -> second RF pulse has double amplitude (duration) than first RF pulse.
+* `Number of scans`: number of averages
+* `Echo time (ms)`: echo time in ms.
+* `Repetition time (ms)`: repetition time in ms.
+* `Acquisition time (ms)`: acquisition windows in ms.
+* `Dead time (us)`: time delay between the end of the first RF pulse and the first acquisition window.
+Used to avoid measurement of the ring-down signal from the RF coil.
+* `Dummy pulses`: number of dummy pulses to get the steady state.
+* `Shimming`: offset applied along the three gradient axes in arbitrary units.
+* `Calibration method`: FID -> use the acquisition after the first RF pulse to calibrate the B1 efficiency
+ECHO -> use the acquiscition after the second RF pulse to calibrate the B1 efficiency.
