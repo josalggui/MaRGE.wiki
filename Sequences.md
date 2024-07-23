@@ -60,6 +60,7 @@ the second acquisition is after the second RF pulse, centered in the echo time.
 
 The sequence will plot the amplitude of the spectrum of both acquisition as a function of first RF pulse duration.
 The first maximum is used to calibrate the B1 efficiency of the selected RF coil in the session window.
+The efficiency will be shown in the console of the GUI.
 
 ![RabiFlopsResult](images/RabiFlopsResult.png)
 
