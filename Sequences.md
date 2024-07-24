@@ -61,6 +61,8 @@ An exception is etl equals to number of phases.
 
 **NOTE**: An sketch of the sweep modes along the phase direction can be found at the picture.
 
+**TODO**: Include proper spoilers and crushers.
+
 ## RabiFlops
 This sequence runs a set of excitations with different durations to get the B1 efficiency.
 Each repetition has two RF pulses and two acquisition windows.
