@@ -19,6 +19,10 @@ If `RabiFlops` was not launched, the efficiency is obtained from the `hw_config.
 **Note**: The shimming values are later multiplied by the `sh` parameter from `configs/units.py`
 
 ## RARE
+Sequence to get 3d images. A schematics can be seen in the picture. Before each excitation, a noise measurement is done.
+
+![RARE](images/RARE_1.png)
+
 * `Number of scans`: number of scans to average.
 * `FOV[x,y,z] (cm)`: field of view along x, y and z axis of the scanner in cm.
 * `dFOV[x,y,z] (mm)`: field of view displacement from the center of previously selected image in mm.
@@ -49,6 +53,12 @@ So [2, 1, 0] means that z is for readout, y for phase, and x for slice.
 * `Partial fourier fraction`: number between 0.5 and 1 to select the fraction of slices to be acquired.
 * `Echo time shift`: shift in the acquisition window in ms.
 * `Unlock image orientation`: 1 -> show images in raw orientation. 0 -> show images according to Physio V1.0 scanner orientation.
+
+**NOTE**: nPoints must be even numbers
+
+**NOTE**: the echo train length (etl) must be selected in such a way that number of phases over the etl is an even number.
+
+**NOTE**: An sketch of the sweep modes along the phase direction can be found at the picture.
 
 ## RabiFlops
 This sequence runs a set of excitations with different durations to get the B1 efficiency.
