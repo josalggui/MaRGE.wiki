@@ -1,5 +1,14 @@
 ## News
 
+### 05/08/2024 - v0.2.1 release
+Bugs:
+
+    - Fixed bug in rfSincPulse
+    - Added repetition time to Noise.py
+    - Fixed missing of error checks in demo mode
+    - Error exception management for SequenceRun and SequenceAnalysis
+    - Added reference_time to hw_config.py to fix rabi flops time while autocalibration
+
 ### 23/07/2024 - v0.2.0 release
 New features:
 

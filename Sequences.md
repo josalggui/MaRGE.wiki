@@ -63,37 +63,69 @@ An exception is etl equals to number of phases.
 
 **TODO**: Include proper spoilers and crushers.
 
+## Noise
+This sequence simply opens the Rx gate to measure noise with a specified bandwidth and resolution.
+
+- `RF frequency offset (kHz)`: Frequency offset in kHz relative to the calibrated Larmor frequency, which is found in `larmorFreq` in `configs/hw_config.py`.
+- `Number of points`: Number of points to be acquired.
+- `Acquisition bandwidth (kHz)`: Bandwidth of the acquired signal.
+- `Rx channel`: Selected channel for noise measurement.
+- `Repetition time (ms)`: Time delay between measurements.
+
+After execution, the console displays the obtained RMS noise value and the expected value. To ensure the correct expected noise is shown, the user should configure the `lnaGain` in the `configs/hw_config.py` file.
+
+**NOTE**: No information about the coil is required to estimate the expected noise, as the noise is coil-independent after tuning and matching.
+
+## Shimming
+
+This sequence sweeps the offset on the gradient to determine the optimal shimming by evaluating the spectrum amplitude and Full Width at Half Maximum (FWHM).
+
+Parameters:
+- `nPoints`: Number of points to be acquired in each acquisition window.
+- `Larmor frequency offset (kHz)`: Frequency offset in kHz relative to the calibrated Larmor frequency found in `larmorFreq` in `configs/hw_config.py`.
+- `Excitation flip angle (º)`: RF excitation pulse flip angle in degrees.
+- `Refocusing flip angle (º)`: RF refocusing pulse flip angle in degrees.
+- `RF excitation time (us)`: RF excitation pulse duration in microseconds.
+- `RF refocusing time (us)`: RF refocusing pulse duration in microseconds.
+- `Echo time (ms)`: Time from the excitation to the echo in milliseconds.
+- `Repetition time (ms)`: Time between excitations in milliseconds.
+- `Acquisition time (ms)`: Duration of the acquisition window.
+- `Dummy pulses`: Number of dummy pulses.
+- `Shimming`: Center values for the shimming sweep.
+- `n Shimming steps`: Number of shimming values to sweep per channel.
+- `Shimming step`: Step values for the sweep.
+
+After running the sequence, the optimal shimming values are displayed in the console and applied to all subsequent sequences.
+
 ## RabiFlops
-This sequence runs a set of excitations with different durations to get the B1 efficiency.
-Each repetition has two RF pulses and two acquisition windows.
-The first acquisition is right after the first RF pulse, after a dead time defined by the user.
-the second acquisition is after the second RF pulse, centered in the echo time.
+
+This sequence performs a series of excitations with varying durations to determine B1 efficiency. Each repetition includes two RF pulses and two acquisition windows. The first acquisition occurs right after the first RF pulse, following a user-defined dead time, while the second acquisition is centered at the echo time after the second RF pulse.
 
 ![RabiFlops](images/RabiFlops.png)
 
-The sequence will plot the amplitude of the spectrum of both acquisition as a function of first RF pulse duration.
-The first maximum is used to calibrate the B1 efficiency of the selected RF coil in the session window.
-The efficiency will be shown in the console of the GUI.
+The sequence plots the amplitude of the spectrum from both acquisitions as a function of the first RF pulse duration. The first maximum is used to calibrate the B1 efficiency of the selected RF coil, which is then displayed in the console of the GUI.
 
 ![RabiFlopsResult](images/RabiFlopsResult.png)
 
-* `nPoints`: number of points acquired per repetition.
-* `Larmor frequency offset (kHz)`: frequency offset in kHz respect to the calibrated larmor frequency, contained in `larmorFreq` in `configs/hw_config.py`
-* `RF excitation amplitude (a.u.)`: amplitude of the first RF pulse from 0 to 1.
-* `RF refocusing amplitude (a.u.)`: amplitude of the second RF pulse from 0 to 1.
-* `RF refocusing time (us)`: time of the second RF pulse in microseconds. Use 0 to use twice the duration of the first pulse.
-* `RF pulse time, start (us)`: first RF pulse duration in microseconds, first value.
-* `RF pulse time, end (us)`: first RF pulse duration in microseconds, last value.
-* `Number of steps`: number of pulse durations.
-* `Refocusing phase (º)`: phase of the first RF pulse in degrees.
-* `Rephasing method`: 0 (1) -> second RF pulse has double amplitude (duration) than first RF pulse.
-* `Number of scans`: number of averages
-* `Echo time (ms)`: echo time in ms.
-* `Repetition time (ms)`: repetition time in ms.
-* `Acquisition time (ms)`: acquisition windows in ms.
-* `Dead time (us)`: time delay between the end of the first RF pulse and the first acquisition window.
-Used to avoid measurement of the ring-down signal from the RF coil.
-* `Dummy pulses`: number of dummy pulses to get the steady state.
-* `Shimming`: offset applied along the three gradient axes in arbitrary units.
-* `Calibration method`: FID -> use the acquisition after the first RF pulse to calibrate the B1 efficiency
-ECHO -> use the acquiscition after the second RF pulse to calibrate the B1 efficiency.
+Parameters:
+- `nPoints`: Number of points acquired per repetition.
+- `Larmor frequency offset (kHz)`: Frequency offset in kHz relative to the calibrated Larmor frequency in `larmorFreq` in `configs/hw_config.py`.
+- `RF excitation amplitude (a.u.)`: Amplitude of the first RF pulse (0 to 1).
+- `RF refocusing amplitude (a.u.)`: Amplitude of the second RF pulse (0 to 1).
+- `RF refocusing time (us)`: Duration of the second RF pulse in microseconds. Use 0 to set it to twice the duration of the first pulse.
+- `RF pulse time, start (us)`: Initial duration of the first RF pulse in microseconds.
+- `RF pulse time, end (us)`: Final duration of the first RF pulse in microseconds.
+- `Number of steps`: Number of pulse durations.
+- `Refocusing phase (º)`: Phase of the first RF pulse in degrees.
+- `Rephasing method`: 0 (1) -> second RF pulse has double the amplitude (duration) of the first RF pulse.
+- `Number of scans`: Number of averages.
+- `Echo time (ms)`: Echo time in milliseconds.
+- `Repetition time (ms)`: Repetition time in milliseconds.
+- `Acquisition time (ms)`: Duration of the acquisition window in milliseconds.
+- `Dead time (us)`: Delay between the end of the first RF pulse and the first acquisition window to avoid measuring the ring-down signal from the RF coil.
+- `Dummy pulses`: Number of dummy pulses to reach a steady state.
+- `Shimming`: Offset applied along the three gradient axes in arbitrary units.
+- `Calibration method`: FID -> Uses the acquisition after the first RF pulse to calibrate B1 efficiency. ECHO -> Uses the acquisition after the second RF pulse to calibrate B1 efficiency.
+
+## Autotuning
+This sequence runs the automatic 
