@@ -24,4 +24,4 @@ The `adcFactor` can then be determined using the following formula:
 ```math
 \text{adcFactor} = \frac{225}{Y_{\text{out}}}
 ```
-where $\( Y_{\text{out}} \)$ is the observed amplitude in mV.
+where $Y_{\text{out}}$ is the observed amplitude in mV.
