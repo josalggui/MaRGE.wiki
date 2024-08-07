@@ -25,3 +25,6 @@ The `adcFactor` can then be determined using the following formula:
 \text{adcFactor} = \frac{225}{Y_{\text{out}}}
 ```
 where $Y_{\text{out}}$ is the observed amplitude.
+
+**Note**: Not sure if the output of the Red Pitaya is frequency dependent.
+Te user may want to double-check the amplitude by measuring the output signal in a 50 Ohms load with an oscilloscope.
