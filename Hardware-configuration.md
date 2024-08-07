@@ -2,6 +2,23 @@
 
 Here are some notes on the hardware parameters included in the `hw_config.py` file.
 
+### gFactor Setting
+
+The `gFactor` is a list of three float numbers that allows MaRGE to convert from T/m to the Ocra1/FHDO required amplitude.
+These factors depend on the gradient board used, the gradient power amplifier, and the gradient coils.
+Calibration is required before running gradients for the first time.
+Here is a step-by-step configuration method, although other methods can also be used.
+
+1. Introduce a well-known phantom into your scanner. I use a cylinder with a 10 cm diameter and 10 cm length filled with water and copper sulfate.
+2. Set the `gFactor` to `[1.0, 1.0, 1.0]`. This indicates that 1 mT/m will be translated to an amplitude of 1 for Ocra1/FHDO.
+3. Find the Larmor frequency by running the `Larmor` sequence.
+4. Find the coil efficiency by running the `RabiFlops` sequence.
+5. Select the `RARE` sequence and configure it to get a projection image with 40x40 pixels.
+6. Select a large field of view (fov), one order of magnitude larger than your scanner fov, and run the sequence. Your image should be much smaller than your selected fov.
+7. Reduce the fov iteratively until your phantom fully fits into your image.
+8. The gFactor can be calculated as: $gFactor = fov/size$
+9. Once you have the gFactor for the two axes of the image, repeat the process for the remaining axis.
+
 ### adcFactor Setting
 The `adcFactor` parameter allows the user to measure the signal from the Red Pitaya in mV.
 This is particularly useful for noise measurements.
