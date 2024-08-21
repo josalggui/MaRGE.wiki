@@ -26,7 +26,7 @@ Sequence to get 3d images. A schematics can be seen in the picture. Before each 
 * `Number of scans`: number of scans to average.
 * `FOV[x,y,z] (cm)`: field of view along x, y and z axis of the scanner in cm.
 * `dFOV[x,y,z] (mm)`: field of view displacement from the center of previously selected image in mm.
-* `nPoints[rd,ph,sl]`: matrix size along readout, phase and slice directions.
+* `nPoints[rd,ph,sl]`: matrix size along readout, phase and slice directions. Must be even numbers.
 * `Angle(º)`: rotation angle respect to selected `Rotation axis` in degrees.
 * `Rotation axis`: rotation axis as (x, y, z)
 * `Axis[rd,ph,sl]`: axes for readout, phase and slice where: 0->x, 1->y, 2->z.
