@@ -60,7 +60,7 @@ where $Y_{\text{out}}$ is the observed amplitude.
 **Note**: Not sure if the output of the Red Pitaya is frequency dependent.
 Te user may want to double-check the amplitude by measuring the output signal in a 50 Ohms load with an oscilloscope.
 
-### gradDelay Setting
+### gradDelay setting
 
 The `gradDelay` parameter accounts for the delay between the input voltage and the output current waveforms at the GPA.
 This value ensures that the gradient waveforms are synchronized according to the sequence requirements.
@@ -73,7 +73,7 @@ To characterize this delay:
 4. Send a trapezoidal waveform to the GPA using either MaRGE or a waveform generator.
 5. Measure the delay between the voltage and current waveforms.
 
-### blkTime
+### blkTime setting
 
 The `blkTime` parameter represents the de-blanking time necessary to operate the Radio-Frequency Power Amplifier (RFPA).
 In MRI scanners, the RFPA needs to be turned on during excitation and off during reception to prevent noise coupling
@@ -97,9 +97,19 @@ To determine antenna efficiency:
 6. Choose ECHO as the calibration method.
 7. Apply the best possible shimming, as incorrect shimming could negatively affect the efficiency results.
 8. Run the sequence; the efficiency will be displayed in the console.
+9. Check for the time required to get the first minimum (pi flip angle)
 
 Once the efficiency is determined, add it to the `antenna_dict` by using the formula:
 
 ```math
 \text{Efficiency} = \frac{\pi}{\text{Amplitude} \times \text{Time to reach } \pi}
 ```
+
+### lnaGain Setting
+
+The `lnaGain` parameter is used by the `Noise` sequence to estimate the expected Johnson noise limit of your setup.
+This allows you to compare the calculated RMS noise value from the measured data with the optimal case.
+
+`lnaGain` represents the gain in the reception chain, measured in dB.
+This value should be available in the LNA datasheet (if using a single LNA) or can be measured using a network analyzer
+or an oscilloscope in conjunction with a signal generator if multiple stages are used.
