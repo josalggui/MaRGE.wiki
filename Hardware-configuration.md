@@ -19,6 +19,20 @@ Here is a step-by-step configuration method, although other methods can also be 
 8. The gFactor can be calculated as: $gFactor = fov/size$
 9. Once you have the gFactor for the two axes of the image, repeat the process for the remaining axis.
 
+An alternative method for determining the gFactor involves using prior knowledge of the coil and GPA characteristics.
+If you know the gradient coil efficiency (T/m/A), the gradient transconductance (A/V), and the board output voltage gain
+(V/unit), you can calculate the gFactor as follows:
+
+```math
+gFactor=efficiency×transconductance×gain
+```
+For example, a gradient coil with an efficiency of 0.25 mT/m/A, using an AE Techrom GPA with a transconductance of 5 A/V
+and an Ocra1 board (10 V/unit), would have a gFactor of:
+
+```math
+gFactor = 0.00025 T/m/A × 5 A/V × 10 V/unit = 0.0125 T/m/unit
+```
+
 ### adcFactor Setting
 The `adcFactor` parameter allows the user to measure the signal from the Red Pitaya in mV.
 This is particularly useful for noise measurements.
@@ -45,3 +59,47 @@ where $Y_{\text{out}}$ is the observed amplitude.
 
 **Note**: Not sure if the output of the Red Pitaya is frequency dependent.
 Te user may want to double-check the amplitude by measuring the output signal in a 50 Ohms load with an oscilloscope.
+
+### gradDelay Setting
+
+The `gradDelay` parameter accounts for the delay between the input voltage and the output current waveforms at the GPA.
+This value ensures that the gradient waveforms are synchronized according to the sequence requirements.
+
+To characterize this delay:
+
+1. Obtain an oscilloscope.
+2. Connect channel one to the GPA's voltage input.
+3. Connect channel two to the GPA sensor channel, if available. If the GPA lacks a current sensor channel, use a current clamp connected to the oscilloscope.
+4. Send a trapezoidal waveform to the GPA using either MaRGE or a waveform generator.
+5. Measure the delay between the voltage and current waveforms.
+
+### blkTime
+
+The `blkTime` parameter represents the de-blanking time necessary to operate the Radio-Frequency Power Amplifier (RFPA).
+In MRI scanners, the RFPA needs to be turned on during excitation and off during reception to prevent noise coupling
+between the RFPA and the LNA when receiving signals.
+
+This value is usually specified by the RFPA manufacturer, so you should refer to the RFPA datasheet to find it.
+
+### antenna_dict
+
+The `antenna_dict` parameter is a dictionary that lists the available antennas along with their corresponding efficiencies.
+
+To determine antenna efficiency:
+
+1. Select the RabiFlops sequence, which can be run using MaRGE or executed directly as a standalone sequence.
+2. Ensure that the `larmorFreq` value in `hw_config.py` is correct. You can either manually enter the correct value in
+`hw_config.py` when in standalone mode, or determine it by running the `Larmor` sequence in MaRGE
+(a rough pre-calibration is needed for the latter method).
+3. Choose an amplitude for your pulses between 0 and 1.
+4. Set the start and end values for the RF pulse time, as well as the number of pulse times to be used in the sweep.
+5. Set the refocusing method to 1 and the refocusing pulse time to 0.0.
+6. Choose ECHO as the calibration method.
+7. Apply the best possible shimming, as incorrect shimming could negatively affect the efficiency results.
+8. Run the sequence; the efficiency will be displayed in the console.
+
+Once the efficiency is determined, add it to the `antenna_dict` by using the formula:
+
+```math
+\text{Efficiency} = \frac{\pi}{\text{Amplitude} \times \text{Time to reach } \pi}
+```
