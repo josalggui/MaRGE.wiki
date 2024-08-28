@@ -1,5 +1,11 @@
 ## News
 
+### 28/08/2024 - v0.3.1 release
+Bugs:
+- Fixed some bugs related to pypulseq
+- Missing spin echo sequence to get Larmor frequency coded with pypulseq added to the sequence list.
+
+
 ### 27/08/2024 - v0.3.0 release
 New features:
 - GRE and RARE saves data in ISMRMRD format
