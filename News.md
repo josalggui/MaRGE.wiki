@@ -1,10 +1,24 @@
 ## News
 
-### 28/08/2024 - v0.3.1 release
-Bugs:
-- Fixed some bugs related to pypulseq
-- Missing spin echo sequence to get Larmor frequency coded with pypulseq added to the sequence list.
+### 28/08/2024 - v0.4.0 Release
+**New Features:**
+- **FixGain Sequence:** Introduced a sequence for adjusting the gain of the RF chain.
+- **LarmorPyPulseq Sequence:** Added a sequence using PyPulseq to find the Larmor frequency with a spin echo.
+- **`hw_config.py` Updates:** Now includes three new parameters:
+  - `rf_min_gain`: Specifies the minimum gain for the receiving RF chain.
+  - `rf_max_gain`: Specifies the maximum gain for the receiving RF chain.
+  - `rp_max_input_voltage`: Sets the maximum voltage for the Red Pitaya's RX channel, with a 225 mV amplitude.
 
+**Bug Fixes:**
+- Modified the Larmor sequence to address issues with FixGain.
+- Updated the RARE sequence to ensure standalone operation.
+- Fixed a bug in the `rxGateSync` method of `mriBlankseq` related to the calculation of `samplingRate` in demo mode.
+- Adjusted the `fixParameter` method in `mriBlankSeq`.
+
+28/08/2024 - v0.3.1 Release
+**Bug Fixes:**
+- Resolved several issues related to PyPulseq.
+- Added the missing spin echo sequence for determining the Larmor frequency, coded with PyPulseq, to the sequence list.
 
 ### 27/08/2024 - v0.3.0 release
 New features:
