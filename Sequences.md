@@ -162,3 +162,13 @@ dictionary do not work with SWEEP.
 
 **Note**: To do a sweep of just one parameter, the user can select any other parameter as second parameter, then sset the number
 of steps for second parameter to 1.
+
+## FixGain
+
+This is a specialized tool developed to adjust the gain of the RF chain.
+This class inherits from `Larmor`, then it contains all the input parameters from this sequence.
+In addition, it contains two additional parameters.
+
+- `Gain (dB)`: desired gain in case the mode is set to `MANUAL`
+- `Mode`: set to `MANUAL` to adjust the gain to the value given in the previous parameter or `AUTO` to automatically
+adjust the RF gain.
