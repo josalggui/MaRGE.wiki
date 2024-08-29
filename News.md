@@ -1,5 +1,10 @@
 ## News
 
+### 29/08/2024 - v0.4.1 Release
+**Bug Fixes**
+- **FixGain Sequence**: added some error management
+- **ConsoleController**: fixed text management
+
 ### 28/08/2024 - v0.4.0 Release
 **New Features:**
 - **FixGain Sequence:** Introduced a sequence for adjusting the gain of the RF chain.
