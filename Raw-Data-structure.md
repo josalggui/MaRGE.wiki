@@ -65,14 +65,14 @@ This sequence runs a single spin echo to find larmor.
 - **acqTime**: Acquisition time (s)
 - **bw**: Bandwidth (Hz), nPoints / acqTime
 - **bw_true**: bw * 1e6
-- **data**:
-- **data_full**:
-- **dataOver**:
+- **data**: measured voltages in mV after averaging the scans.
+- **data_full**: measured voltages in mV before averaging the scans.
+- **dataOver**: oversampled measured voltages in mV.
 - **dF**: Frequency resolution (Hz)
 - **echoTime**: 2 * acqTime
 - **fileName**: File name (.mat).         
 - **larmorFreq**: Larmor frequency (Hz)
-- **name_string**:
+- **name_string**: Sequence name. In this case: *Noise*
 - **nPoints**: Number of points, nPoints[rd, ph, sl]
 - **nScans**: Number of scans 
 - **repetitionTime**: Repetition time (s)
@@ -80,7 +80,7 @@ This sequence runs a single spin echo to find larmor.
 - **rfExTime**: RF excitation time (s)
 - **rfReFA**: Refocusing flip angle (º)
 - **rfReTime**: RF refocusing time (s)
-- **sampledPoint**:        
+- **sampledPoint**: signal amplitude in mV at the middle of the acquisition window.     
 - **samplingPeriod**: 1 / bw
 - **seqName**: Sequence name. In this case: *Larmor*
 - **shimming**: Shimming
@@ -91,15 +91,15 @@ This sequence runs a single spin echo to find larmor.
 #### SHIMMING
 This sequence sweep the shimming in the three axis.
 - **acqTime**: Acquisition time (s)
-- **amplitudeVSshimming**:  
-- **bw**:  Bandwidth (Hz), nPoints/acqTime
-- **data**:
+- **amplitudeVSshimming**: 3xn matrix containing the amplitude of the spectrum for each shimming value of the three channels.
+- **bw**: acquisition bandwidth (Hz), nPoints/acqTime
+- **data**: acquired voltages in mV
 - **dShimming**: Shiming step
 - **dummyPulses**: Dummy pulses
 - **echoTime**: Echo time (s)           
 - **fileName**: File name (.mat)                 
 - **freqOffset**: Larmor frequency offset (Hz)
-- **name_string**:            
+- **name_string**: Sequence name. In this case: *Noise*
 - **nPoints**: Number of points, val=60              
 - **nShimming**: n Shimming steps, val=10            
 - **repetitionTime**: Repetition time (s)          
@@ -109,21 +109,23 @@ This sequence sweep the shimming in the three axis.
 - **rfReTime**: RF refocusing time (s)'                
 - **samplingPeriod**: 1 / bw
 - **seqName**: Sequence name. In this case: *Shimming*
-- **shimming0**: Shimming
-- **sxVector**:
-- **syVector**:            
-- **szVector**:
+- **shimming0**: center values for shimming sweep
+- **sxVector**: shimming values used for x-axis
+- **syVector**: shimming values used for y-axis
+- **szVector**: shimming values used for z-axis
 
 
 #### NOISE
 - **bw**: Acquisition bandwidth (Hz)
-- **dataOver**:
+- **data**: data in mV
+- **dataOver**: Oversampled data in mV
 - **fileName**: File name (.mat)
+- **larmorFreq**: RF frequency determined by the scanner hardware configuration file.
 - **freqOffset**: RF frequency offset (Hz)
-- **name_string**:
+- **name_string**: String with acquisition date and time
 - **nPoints**: Number of points
-- **rxChannel**: Rx channel
-- **sampledPoint**: for sweep method: noiserms=np.std(self.dataTime[1]), where self.dataTime = [tVector, data]
+- **rxChannel**: Rx channel used in the acquisition
+- **sampledPoint**: noise rms amplitude
 - **seqName**: Sequence name. In this case: *Noise*
 
 
@@ -137,12 +139,12 @@ Set RF refocusing time to 0.0 to auto set the RF refocusing time:
 - **acqTime**: Acquisition time (s)
 - **bw**: nPoints / acqTime * hw.oversamplingFactor (MHz), where is defined in hw_config as oversamplingFactor = 6
 - **cal_method**: Calibration method, val='FID'. It can be either FID or ECHO.
-- **dataEcho**: dataFull[:, :, 1, :]
-- **dataEchoAvg**: np.mean(dataEcho, axis=0)
-- **dataFID**: dataFull[:, :, 0, :]
-- **dataFIDAvg**: np.mean(dataFID, axis=0)      
-- **dataFull**: sig.decimate(dataOversampled, hw.oversamplingFactor, ftype='fir', zero_phase=True)
-- **dataOversampled**: 
+- **dataEcho**: measured data along the echo in mV.
+- **dataEchoAvg**: average of the measured data along the echo in mV.
+- **dataFID**: measured data after the excitation in mV.
+- **dataFIDAvg**: average of the measured data after the excitation in mV.  
+- **dataFull**: all acquired data in mV.
+- **dataOversampled**: oversampled acquired data in mV.
 - **deadTime**: Dead time (s)
 - **dummyPulses**: Dummy pulses
 - **echoTime**: Echo time (s)
@@ -152,10 +154,10 @@ Set RF refocusing time to 0.0 to auto set the RF refocusing time:
 - **nPoints**: Number of points
 - **nScans**: Number of scans
 - **nSteps**: Number of steps
-- **name_string**:      
-- **piHalfTime**: timeVector[n - 2] * 1e6, where timeVector = self.mapVals['rfTime']   
-- **rabiEcho**: dataEchoAvg[:, int(nPoints / 2)]
-- **rabiFID**: dataFIDAvg[:, 10]
+- **name_string**: Sequence name. In this case: *Noise*
+- **piHalfTime**: rf excitation time to pi/2 flip angle 
+- **rabiEcho**: rabi from echo amplitudes
+- **rabiFID**: rabi from fid amplitudes
 - **repetitionTime**: Repetition time (s)
 - **rfExAmp**: RF excitation amplitude (a.u.)
 - **rfExTime0**: RF pulse time, Start (s)
@@ -163,7 +165,7 @@ Set RF refocusing time to 0.0 to auto set the RF refocusing time:
 - **rfReAmp**: RF refocusing amplitude (a.u.)
 - **rfReTime**: RF refocusing time (s)      
 - **rfRefPhase**: Refocusing phase (degrees)
-- **rfTime**: np.linspace(rfExTime0, rfExTime1, num=nSteps, endpoint=True) (s)
+- **rfTime**: list of time durations for rf pulses
 - **samplingPeriod**: 1 / bw
 - **seqName**: Sequence name. In this case: *RabiFlops*
-- **shimming**: Shimming (*1e-4)
+- **shimming**: Shimming
