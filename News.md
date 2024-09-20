@@ -1,9 +1,25 @@
 ## News
 
-### 29/08/2024 - v0.4.1 Release
-**Bug Fixes**
-- **FixGain Sequence**: added some error management
-- **ConsoleController**: fixed text management
+### September 19, 2024 - v0.5.0 Release
+
+**New Features:**
+- **Multi Spin Echo (MSE):** A new MSE sequence has been coded in PyPulseq by Prof. Dr. Maxim Zaitsev.
+- **Session Management:** The session window remains accessible after closing the main GUI, allowing users to create a
+new session without fully exiting the application.
+- **PyPulseq 1.4.2 Compatibility:** The GUI is now compatible with pulse sequences coded in PyPulseq 1.4.2. You can
+download the interpreter from Benjamin Menkuec's
+[GitHub repository](https://github.com/catkira/flocra-pulseq/tree/pulseq_1.4), branch `pulseq_1.4`.
+- **Enhanced Console:** The console now provides dynamic feedback, including warnings, errors, and statuses, with
+color-coded indicators for different events.
+
+**Bug Fixes:**
+- **RabiFlop Sequence:** Corrected the units for the time axis in the plots.
+- **Noise.py:** The Larmor frequency is now included in the raw data.
+- **Auto-Calibration:** Improved the performance of the auto-calibration feature.
+
+August 29, 2024 - v0.4.1 Release
+- **FixGain Sequence:** Added enhanced error management.
+- **ConsoleController:** Resolved text management issues.
 
 ### 28/08/2024 - v0.4.0 Release
 **New Features:**
@@ -14,14 +30,13 @@
   - `rf_max_gain`: Specifies the maximum gain for the receiving RF chain.
   - `rp_max_input_voltage`: Sets the maximum voltage for the Red Pitaya's RX channel, with a 225 mV amplitude.
 
-**Bug Fixes:**
+**Bugs:**
 - Modified the Larmor sequence to address issues with FixGain.
 - Updated the RARE sequence to ensure standalone operation.
 - Fixed a bug in the `rxGateSync` method of `mriBlankseq` related to the calculation of `samplingRate` in demo mode.
 - Adjusted the `fixParameter` method in `mriBlankSeq`.
 
 28/08/2024 - v0.3.1 Release
-**Bug Fixes:**
 - Resolved several issues related to PyPulseq.
 - Added the missing spin echo sequence for determining the Larmor frequency, coded with PyPulseq, to the sequence list.
 
