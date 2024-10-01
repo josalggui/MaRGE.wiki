@@ -60,6 +60,45 @@ A detailed explanation of the raw data stored for each sequence, including the r
 - **sweepMode**: Sweep mode, 0: sweep from -kmax to kmax. 1: sweep from 0 to kmax. 2: sweep from kmax to 0, val=1
 - **sweepOrder**: Array with the index representing the order of acquired phase lines.
 
+### MSE_PyPulseq
+- **acqTime**: Acquisition time (ms)
+- **axesOrientation**: Scaner axes used for [readout,phase,slice]. 0->x, 1->y, 2->z
+- **Bandwidth_Hz**: Image bandwidth in Hz
+- **data**: Data list after averaging
+- **data_over**: Data acquired directly from the red pitaya
+- **data_full**: Data after decimation of data_over
+- **deadtime**: Dead time before and after the rf pulse (us). Must be longer than the de-blanking time of the RFPA.
+- **dfov**: Field of View displacement in mm.
+- **dummyPulses**: Number of dummy pulses for batches.
+- **echoSpacing** Echo spacing in ms
+- **etl**: echo train length
+- **fov**: field of view in cm for [x-axis, y-axis and z-axis]
+- **freqOffset**: excitation and demodulation frequency offset respect to central frequency in kHz
+- **fsp_r**: multiplicative factor to crushers?
+- **grad_rise_time**: gradient rise time in us
+- **iSpace**: image space with dimension [n_echos, n_slices, n_phases, n_readouts]
+- **kSpace**: k-space with dimension [n_echos, n_slices, n_phases, n_readouts]
+- **larmorFreq**: excitation and demodulation central frequency in MHz
+- **n_batches**: number of executed batches
+- **n_readouts**: list of readouts per batch
+- **nPoints**: number of points for [readout, phase, slice]
+- **nRD_post**: number of readouts added before acquisition
+- **nRD_pre**: number of readouts added after acquisition
+- **nScans**: number of acquired scans
+- **oversamplingFactor**: oversampling applied to the acquisition to account for CIC filter issues
+- **preemphasis**: multiplicative factor applied to dephasing readout gradient
+- **rdGradTime**: readout gradient time
+- **resolution**: resolution for [readout, phase and slice]
+- **rfExFA**: rf excitation flip angle in degrees
+- **rfExTime** rf excitation time in us
+- **rfReFA** rf refocusing flip angle in degrees
+- **rfReTime**: rf refocusing flip angle in us
+- **Sampling_Period_s**: sampling period in s
+- **Sampling_Time_s**: sampling time in s
+- **Scan_time_s**: total scan time in s
+- **shimming**: shimming used in the scanner
+- **unclock_orientation**: useless
+
 #### LARMOR
 This sequence runs a single spin echo to find larmor.
 - **acqTime**: Acquisition time (s)
