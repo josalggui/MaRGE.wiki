@@ -1,5 +1,16 @@
 ## News
 
+### October 09, 2024 - v0.6.0 Release
+
+**New Features:**
+- **Sequence template:** Added sequence template to create sequence with PyPulseq compatible with MaRGE
+
+**Bug Fixes:**
+- **Console:** Fixed issue in the console when switching between main and post-processing window
+- **Main Window:** Fixed issue in title of main windows when showing the repo version
+- **MSE PyPulseq:** Fixed some bugs in MSE coded with PyPulseq
+- **PulseqReader:** Fixed issues in PulseqReader and mriBlankSeq to run .seq files
+
 ### September 19, 2024 - v0.5.0 Release
 
 **New Features:**
