@@ -1,5 +1,20 @@
 ## News
 
+### October 23, 2024 - v0.7.0 Release
+
+**New Features:**
+- **RFAutoMaTE:** Compatibility with new version of RFAutoMATE
+- **PyPulseq:** RARE sequence writen with PyPulseq
+- **PyPulseq:** Included a sequence template to add sequences with PyPulseq named `sequenceTemplate.py`
+- **PyPulseq:** .seq files are saved into the session directory
+- **PyPulseq:** `runBatches` method added to `mriBlankSeq` to run batches with PyPulseq
+- **Interface:** Added a button to the image toolbar to open the session directory
+
+**Bug Fixes:**
+- **RARE:** Fixed a small bug introduced in v0.6.0 release
+- **MSE_PyPulseq:** Fixed minor bugs in the sequence
+- **MSE:** Deleted the echo index inherited from RARE that is useless for MSE
+
 ### October 09, 2024 - v0.6.0 Release
 
 **New Features:**
