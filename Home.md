@@ -20,6 +20,7 @@ Please, note that the wiki and the webpage are under development.
 ### [Run custom sequences](https://github.com/josalggui/MaRGE/wiki/Run-custom-sequences)
 ### [Protocols](https://github.com/josalggui/MaRGE/wiki/Protocols)
 ### [Create your own sequence](https://github.com/josalggui/MaRGE/wiki/Create-your-own-sequence)
+### [Create your own sequence - PyPulseq version](https://github.com/josalggui/MaRGE/wiki/Create-your-own-sequence-PyPulseq-version)
 ### [Sequences](https://github.com/josalggui/MaRGE/wiki/Sequences)
 ### Image postprocessing
 ### [Raw Data structure](https://github.com/josalggui/MaRGE/wiki/Raw-Data-structure)
