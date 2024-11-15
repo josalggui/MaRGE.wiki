@@ -72,6 +72,11 @@ self.mapVals['sampling_period_us'] = sampling_period
 
 At this step, define the building blocks of the MRI sequence, including RF pulses and gradient pulses.
 
+**Note**: The method that generates the mriBlankSeq waveform from the PyPulseq sequence automatically incorporates the
+gradient delay specified in the `hw_config.py` file. This means you do NOT have to adjust your sequence blocks for
+gradient delays. However, ensure that the first gradient does not start earlier than the gradient delay; otherwise, it
+will result in a negative time for the first gradient instruction, leading to a timing error.
+
 #### Step 6: Define your `initializeBatch` method according to your sequence
 
 Here, you will create dummy pulses that will be initialized for each new batch.
