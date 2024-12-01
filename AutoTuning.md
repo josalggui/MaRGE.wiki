@@ -8,3 +8,5 @@ This sequence runs the automatic tuning/matching of the RF coil to the frequency
 - `Matching capacitor`: a binary number of five digits representing the active capacitors for matching capacitance.
 - `Test`: can be `auto`for automatic finding of the best configuration or `manual`to just run the values used in the
 input.
+
+![AutoTuning](images/AutoTuning.png)
