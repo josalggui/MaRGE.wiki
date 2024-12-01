@@ -5,51 +5,7 @@ This section shows a description of the different input parameters for sequences
 
 ### [SPDS](https://github.com/josalggui/MaRGE/wiki/SPDS)
 ### [Larmor](https://github.com/josalggui/MaRGE/wiki/Larmor)
-
-## RARE
-Sequence to get 3d images. A schematics can be seen in the picture. Before each excitation, a noise measurement is done.
-
-![RARE](images/RARE_1.png)
-
-* `Number of scans`: number of scans to average.
-* `FOV[x,y,z] (cm)`: field of view along x, y and z axis of the scanner in cm.
-* `dFOV[x,y,z] (mm)`: field of view displacement from the center of previously selected image in mm.
-* `nPoints[rd,ph,sl]`: matrix size along readout, phase and slice directions. Must be even numbers.
-* `Angle(º)`: rotation angle respect to selected `Rotation axis` in degrees.
-* `Rotation axis`: rotation axis as (x, y, z)
-* `Axis[rd,ph,sl]`: axes for readout, phase and slice where: 0->x, 1->y, 2->z.
-So [2, 1, 0] means that z is for readout, y for phase, and x for slice.
-* `Larmor frequency offset (kHz)`: frequency offset in kHz respect to the calibrated larmor frequency, contained in `larmorFreq` in `configs/hw_config.py`
-* `Exictation flip angle (º)`: excitation flip angle in degrees.
-* `Refocusing flip angle (º)`: refocusing flip angle in degrees.
-* `RF excitation time (us)`: excitation RF pulse time in microseconds.
-* `RF refocusing time (us)`: refocusing RF pulse time in microseconds.
-* `Echo spacing (ms)`: time between echoes in ms.
-* `Pre-excitation time (ms)`: time between a 90º pulse and excitation pulse in ms. Use 0 to avoid this RF pulse.
-* `Inversion time (ms)`: time between a 180º pulse and excitation pulse in ms. Use 0 to avoid this RF pulse.
-* `Repetition time (ms)`: time between excitations in ms.
-* `Echo train length`: number of echoes per repetition.
-* `Acquisition time (ms)`: acquisition windows in ms.
-* `Sweep mode`: select phase acquisition order: 0 -> from -kmax to kmax; 1 -> from 0 to kmax; 2 -> from kmax to 0.
-* `Dummy pulses`: number of dummy pulses to reach steady state.
-* `Rd gradient time (ms)`: readout gradient duration in ms. It is recommended to set up this time a little bit longer than the acquisition time.
-* `Rd dephasing time (ms)`: readout de-phasing gradient duration in ms.
-* `Ph gradient time (ms)`: phase and slice gradient duration for de-phasing and re-phasing.
-* `Rd preemphasis`: de-phasing readout gradient is multiplied by this factor to center the echoes.
-* `RF phase (º)`: phase of the excitation RF pulse.
-* `Shimming`: offset applied along the three gradient axes in arbitrary units.
-* `Partial fourier fraction`: number between 0.5 and 1 to select the fraction of slices to be acquired.
-* `Echo time shift`: shift in the acquisition window in ms.
-* `Unlock image orientation`: 1 -> show images in raw orientation. 0 -> show images according to Physio V1.0 scanner orientation.
-
-**NOTE**: nPoints must be even numbers.
-
-**NOTE**: the echo train length (etl) must be selected in such a way that number of phases over the etl is an even number.
-An exception is etl equals to number of phases.
-
-**NOTE**: An sketch of the sweep modes along the phase direction can be found at the picture.
-
-**TODO**: Include proper spoilers and crushers.
+### [RARE](https://github.com/josalggui/MaRGE/wiki/RARE)
 
 ## Noise
 This sequence simply opens the Rx gate to measure noise with a specified bandwidth and resolution.
