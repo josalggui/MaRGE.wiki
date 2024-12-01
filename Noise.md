@@ -10,3 +10,5 @@ This sequence simply opens the Rx gate to measure noise with a specified bandwid
 After execution, the console displays the obtained RMS noise value and the expected value. To ensure the correct expected noise is shown, the user should configure the `lnaGain` in the `configs/hw_config.py` file.
 
 **NOTE**: No information about the coil is required to estimate the expected noise, as the noise is coil-independent after tuning and matching.
+
+![Noise](images/Noise.png)
