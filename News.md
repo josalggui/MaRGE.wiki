@@ -1,5 +1,30 @@
 ## News
 
+### December 1, 2024 - v0.8.0 Release
+
+**New Features**:
+- **SPDS**: Single Point Double Shot for B0 measurement.
+- **RARE_T2prep_pp**: New RARE sequence with T2 preparation pulse. 
+- **PyPulseq**: Sequence can be coded without gradient delay, delay is introduced automatically in pypulseq2mriblankseq method.
+- **PyPulseq**: Sequence can be coded without ADC delay, delay is introduced automatically in pypulseq2mriblankseq metho
+- **rfRawSincPulse**: Added method rfRawSincPulse to mriBlankSeq.py, to create sinc RF pulses without blanking.
+- **runBatches**: Added method runBatches in mriBlankSeq.py, to automatically run a set of batches and decimate acquired signal
+- **marga_pulseq interpreter**: flocra-pulseq was substituted by marga_pulseq (can be insalled by "pip install marga_pulseq".
+
+**Modifications**:
+- **decimate**: Modified with some new input parameters.
+- **autotuning**: New parameter to allow frequency sweep with SWEEP method.
+- **PETRA**: Now there is no reconstruction to avoid regridding issues.
+- **Minor Modifications**: Some minor modifications in the parameter names.
+- **Deletes**: Deleted flocra_pulseq and pypulseq folders.
+
+**Bug Fixes**:
+- **Open Folder**: Fixed an issue with the open session folder under Windows.
+- **rare_pp.py**: Fixed issue with inversion pulses.
+- **main.py**: Deleted useless import of experiment in main.py.
+- **rfSincPulse**: Added missing channel parameter.
+
+
 ### October 23, 2024 - v0.7.0 Release
 
 **New Features:**
