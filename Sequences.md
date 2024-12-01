@@ -4,23 +4,7 @@ This section shows a description of the different input parameters for sequences
 ## Index
 
 ### [SPDS](https://github.com/josalggui/MaRGE/wiki/SPDS)
-
-## Larmor
-* `Larmor frequency (MHz)`: expected Larmor frequency in MHz
-* `Exictation flip angle (º)`: excitation flip angle in degrees.
-* `Refocusing flip angle (º)`: refocusing flip angle in degrees.
-* `RF excitation time (us)`: excitation RF pulse time in microseconds.
-* `RF refocusing time (us)`: refocusing RF pulse time in microseconds.
-* `Bandwidth (kHz)`: acquisition bandwidth in kHz.
-* `Frequency resolution (Hz)`: frequency resolution of the acquisition in Hz.
-* `Number of scans`: number of scans to average.
-* `Repetition time (ms)`: repetition time between repetitions in ms.
-* `Shimming`: offset applied along the three gradient axes in arbitrary units.
-
-**Note**: Radiofrequency coil efficiency should be previously calibrated using `RabiFlops` sequence.
-If `RabiFlops` was not launched, the efficiency is obtained from the `hw_config.py` file.
-
-**Note**: The shimming values are later multiplied by the `sh` parameter from `configs/units.py`
+### [Larmor](https://github.com/josalggui/MaRGE/wiki/Larmor)
 
 ## RARE
 Sequence to get 3d images. A schematics can be seen in the picture. Before each excitation, a noise measurement is done.
