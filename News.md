@@ -1,28 +1,29 @@
 ## News
 
-### December 1, 2024 - v0.8.0 Release
+### December 1, 2024 - v0.8.0 Release Notes
 
-**New Features**:
-- **SPDS**: Single Point Double Shot for B0 measurement.
-- **RARE_T2prep_pp**: New RARE sequence with T2 preparation pulse. 
-- **PyPulseq**: Sequence can be coded without gradient delay, delay is introduced automatically in pypulseq2mriblankseq method.
-- **PyPulseq**: Sequence can be coded without ADC delay, delay is introduced automatically in pypulseq2mriblankseq metho
-- **rfRawSincPulse**: Added method rfRawSincPulse to mriBlankSeq.py, to create sinc RF pulses without blanking.
-- **runBatches**: Added method runBatches in mriBlankSeq.py, to automatically run a set of batches and decimate acquired signal
-- **marga_pulseq interpreter**: flocra-pulseq was substituted by marga_pulseq (can be insalled by "pip install marga_pulseq".
+#### **New Features**
+- **SPDS**: Introduced Single Point Double Shot for B₀ measurement.
+- **RARE_T2prep_pp**: Added a new RARE sequence with a T2 preparation pulse.
+- **PyPulseq Enhancements**:  
+  - Gradient delay is now handled automatically in the `pypulseq2mriblankseq` method, allowing sequences to be coded without specifying delays manually.  
+  - ADC delay is similarly automated in the `pypulseq2mriblankseq` method.
+- **rfRawSincPulse**: Added `rfRawSincPulse` method to `mriBlankSeq.py` for creating sinc RF pulses without blanking.
+- **runBatches**: Introduced the `runBatches` method in `mriBlankSeq.py` for batch processing and signal decimation.
+- **MARGA Pulseq Interpreter**: Replaced `flocra-pulseq` with `marga_pulseq`, which can now be installed via `pip install marga_pulseq`.
 
-**Modifications**:
-- **decimate**: Modified with some new input parameters.
-- **autotuning**: New parameter to allow frequency sweep with SWEEP method.
-- **PETRA**: Now there is no reconstruction to avoid regridding issues.
-- **Minor Modifications**: Some minor modifications in the parameter names.
-- **Deletes**: Deleted flocra_pulseq and pypulseq folders.
+#### **Modifications**
+- **Decimation**: Updated with additional input parameters for improved functionality.
+- **Autotuning**: Added a new parameter enabling frequency sweep with the SWEEP method.
+- **PETRA Sequence**: Disabled reconstruction to avoid regridding-related issues.
+- **Parameter Updates**: Minor changes to parameter names for consistency.
+- **Deprecated Components**: Removed `flocra_pulseq` and `pypulseq` folders.
 
-**Bug Fixes**:
-- **Open Folder**: Fixed an issue with the open session folder under Windows.
-- **rare_pp.py**: Fixed issue with inversion pulses.
-- **main.py**: Deleted useless import of experiment in main.py.
-- **rfSincPulse**: Added missing channel parameter.
+#### **Bug Fixes**
+- **Open Folder**: Resolved an issue with the "Open Session Folder" feature on Windows systems.
+- **rare_pp.py**: Fixed issues related to inversion pulses.
+- **main.py**: Eliminated unnecessary imports from the `main.py` script.
+- **rfSincPulse**: Corrected a missing `channel` parameter in the method definition.
 
 
 ### October 23, 2024 - v0.7.0 Release
