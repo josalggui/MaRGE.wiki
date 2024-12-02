@@ -18,7 +18,7 @@ The following input parameters are required to configure the SPDS sequence. Thes
 
 ### RF Parameters
 - **Frequency Offset (`FreqOffset`)**  
-  Frequency offset relative to the Larmor frequency.
+  Frequency offset relative to the Larmor frequency in kilohertz (kHz).
 
 - **Excitation Flip Angle (`rfExFA`)**  
   Flip angle of the excitation RF pulse in degrees.
@@ -41,7 +41,7 @@ The following input parameters are required to configure the SPDS sequence. Thes
 
 ### Sequence Timing
 - **Dead Times (`deadTime`)**  
-  Time intervals for the two acquisitions, in microseconds (µs).
+  List of times for the two acquisitions, in microseconds (µs).
 
 - **Dummy Pulses (`dummyPulses`)**  
   Number of dummy pulses applied at the start of the sequence.
