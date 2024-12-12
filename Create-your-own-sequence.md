@@ -228,6 +228,7 @@ def sequenceAnalysis(self, mode=None):
     # 1) Data retrieval
     acqTime = self.mapVals['acqTime']  # s
     data = self.mapVals['data']  # mV
+    self.mapVals['dataPoint'] = np.std(data)
 
     # 2) Data processing
     tVector = np.linspace(0, acqTime, num=self.nPoints)  # Time vector in milliseconds (ms)
@@ -275,7 +276,12 @@ def sequenceAnalysis(self, mode=None):
 
 ### Explanation:
 
-1. **Data Retrieval**: The `acqTime` and `data` are retrieved from `self.mapVals`, which stores the acquisition time and the raw data.
+1. **Data Retrieval**: The `acqTime` and `data` are retrieved from `self.mapVals`, which stores the acquisition time
+and the raw data.
+Here is recommended to save:
+    - `dataPoint` for 1d sequences with one relevant output parameter, e.g. rms noise, larmor frequency...
+    - `sampledCartesian` for image sequences with four columns array that contains kx, ky, kz and s(kx, ky, kz) with k-space.
+This will be used by `SWEEP` method to SWEEP sequences.
 
 2. **Data Processing**:
     - **Time Vector**: A time vector `tVector` is created using `np.linspace`, spanning from 0 to the acquisition time (`acqTime`).
