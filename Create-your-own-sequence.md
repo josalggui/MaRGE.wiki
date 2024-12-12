@@ -50,8 +50,10 @@ class Noise(mriBlankSeq.MRIBLANKSEQ):
     def sequenceTime(self):
         # Return the time required by the sequence in minutes
 
-    def sequenceRun(self, plotSeq=0, demo=False):
+    def sequenceRun(self, plotSeq=0, demo=False, standalone=False):
         self.demo = demo
+        self.plotSeq = plotSeq
+        self.standalone = standalone
         
         # Create sequence instructions
         
@@ -78,6 +80,9 @@ class Noise(mriBlankSeq.MRIBLANKSEQ):
 ### Adding Input Parameters to the Sequence
 
 To configure and customize your sequence within MaRGE, add input parameters using the `addParameter` method in the constructor of your sequence class.
+Mandatory parameters are `seqName` and `toMaRGE`
+- `seqName` is a string that will be used later to identify the sequence within MaRGE
+- `toMaRGE` is a bool that must be True to be included in MaRGE from release v0.9.0
 
 ```python
 def __init__(self):
@@ -85,6 +90,7 @@ def __init__(self):
 
     # Input parameters
     self.addParameter(key='seqName', string='NoiseInfo', val='Noise')
+    self.addParameter(key='toMaRGE', val=True)
     self.addParameter(key='larmorFreq', string='Central frequency (MHz)', val=3.00, field='RF', units=units.MHz)
     self.addParameter(key='nPoints', string='Number of points', val=2500, field='RF')
     self.addParameter(key='bw', string='Acquisition bandwidth (kHz)', val=50.0, field='RF', units=units.kHz)
@@ -114,8 +120,10 @@ def sequenceTime(self):
 Manage the input of instructions into the Red Pitaya and control whether to run or plot the sequence.
 
 ```python
-def sequenceRun(self, plotSeq=0, demo=False):
-    self.demo = demo
+def sequenceRun(self, plotSeq=0, demo=False, standalone=False):
+     self.demo = demo
+     self.plotSeq = plotSeq
+     self.standalone = standalone
     
     # Update bandwidth by oversampling factor
     self.bw = self.bw * hw.oversamplingFactor  # Hz
@@ -295,7 +303,7 @@ To test and execute the sequence in standalone mode, the following script can be
 if __name__ == '__main__':
     seq = Noise()   # Create the sequence object
     seq.sequenceAtributes()     # Create attributes according to input parameters keys and values
-    seq.sequenceRun(demo=False) # Execute the sequence
+    seq.sequenceRun(plotSeq=False, demo=False, standalone=True) # Execute the sequence
     seq.sequenceAnalysis(mode='Standalone') # Show results
 ```
 

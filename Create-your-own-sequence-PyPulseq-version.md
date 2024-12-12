@@ -4,7 +4,9 @@ Starting from version v0.6.0, MaRGE allows users to write their own sequences us
 
 You can find a sequence template in `seq/sequence_template.py`, which includes instructions on how to fill out the script to make it compatible with MaRGE, allowing you to run the sequence from the graphical user interface (GUI).
 
-The fundamental structure remains the same as when using the standard mriBlankSeq framework. The sequence must include the following methods: `sequenceInfo`, `sequenceTime`, `sequenceAtributes`, `sequenceRun`, and `sequenceAnalysis`. The only major difference is in the `sequenceRun` method, where the sequence is coded using PyPulseq.
+The fundamental structure remains the same as when using the standard mriBlankSeq framework.
+The sequence must include the following methods: `sequenceInfo`, `sequenceTime`, `sequenceAtributes`, `sequenceRun`, and `sequenceAnalysis`.
+The only major difference is in the `sequenceRun` method, where the sequence is coded using PyPulseq.
 
 ### Steps to Add a New Sequence
 
