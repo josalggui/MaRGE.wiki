@@ -70,6 +70,8 @@ Once a rough estimate is available, the `RabiFlops` sequence can refine the effi
    - Amplitude: 0.3, 30% of maximum output.
    - Sweep: 5 $\mu \text{s}$ to 100 $\mu \text{s}$.
 
+![Rabi example](images/rabiflops_04.png)
+
 In the example, the flip angle of $\pi$ was achieved in 55 $\mu \text{s}$ for an amplitude of 0.3.
 The refined efficiency is:
 
