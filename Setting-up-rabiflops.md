@@ -1,90 +1,93 @@
-## Step-by-Step Guide to Configuring RabiFlops for Autocalibration
+### Step-by-Step Guide to Adding New RF Coils to MaRGE
 
-### 1. Estimating Antenna Efficiency (Optional)
-If you need an initial estimation of the antenna efficiency, use a pick-up coil placed inside your solenoid RF coil.
+To add new RF coils to MaRGE, you need to configure some parameters in the `hw_config.py` file.
+This file includes three key parameters related to RF coils:
 
-**Important Notes:**  
-- You must know the pick-up loop area and the number of turns.  
-- In this example, I use:
-  - a 2-turn pick-up loop with a diameter of 1.6 cm (illustrated below). 
-  - a solenoid coil with 44 turns, 1 mm wire diameter, 150 mm length and 150 mm diameter. 
+1. **`b1Efficiency`**: Used for standalone sequence execution.
+2. **`antenna_dict`**: A dictionary containing RF coil names and their respective efficiencies,
+3. used by MaRGE to display available antennas in the session window.
 
-![Pick-up Coil Example](images/rabiflops_02.png)
+#### Understanding Efficiency
+Efficiency in MaRGE is a floating-point value with units of $((\text{rad}/(\text{a.u.} \cdot \mu \text{s}))$.
+It represents the time in $\mu \text{s}$ required to achieve a specific flip angle at maximum power
+(when RF amplitude is set to 1). 
+This value serves as a starting estimate, but it is recommended to use the `RabiFlops` sequence for a more accurate
+measurement, as efficiency depends on the load.
 
-Follow these steps to measure the $S_{21}$ parameter using a VNA (Vector Network Analyzer):  
-1. Tune and match your solenoid RF coil to 50 Ohms at the desired frequency. The RF coil must be inside your scanner.  
-2. Connect the solenoid to **Port 1** of the VNA.  
-3. Connect the pick-up loop to **Port 2** of the VNA.  
-4. Measure the $S_{21}$ parameter.  
+---
 
-The figure below illustrates the setup:  
+### 1. Estimating Antenna Efficiency with a VNA
+If no initial efficiency estimation is available, you can use a pick-up coil placed inside the solenoid RF coil to measure it. 
 
-![Measurement Setup](images/rabiflops_01.png)
+#### **Requirements:**
+- Knowledge of the pick-up loop's area and number of turns.
+- Example setup:
+  - A 2-turn pick-up loop with a diameter of 1.6 cm.
+  - A solenoid coil with 44 turns, 1 mm wire diameter, 150 mm length, and 150 mm diameter.
 
-The RF solenoid efficiency $\varepsilon$ (expressed in $T/\sqrt{W}$) can be estimated using the following formula:
+![pickup coil](images/rabiflops_02.png)
+
+#### **Steps:**
+1. Tune and match the solenoid RF coil to 50 Ohms at the target frequency, ensuring it is inside the scanner.
+2. Connect:
+   - The solenoid coil to **Port 1** of the VNA.
+   - The pick-up loop to **Port 2** of the VNA.
+3. Measure the $S_{21}$ parameter using the VNA.
+
+![setup](images/rabiflops_01.png)
+
+The RF solenoid efficiency $\varepsilon$ in $T/\sqrt{W}$ can be calculated as:
 
 $$
 \varepsilon = \frac{\sqrt{2 \cdot R_L}}{2 \pi \cdot f \cdot n \cdot S} \cdot S_{21}
 $$
 
-Where:  
-- $R_L$ is the load resistance (50 Ohms).  
-- $n$ is the number of turns of the pick-up loop.  
-- $S$ is the surface area of the pick-up loop.  
-- $S_{21}$ is the transmission coefficient (in linear scale).  
-- $f$ is the working frequency
+Where:
+- $R_L$: Load resistance (50 Ohms).
+- $n$: Number of turns in the pick-up loop.
+- $S$: Surface area of the pick-up loop.
+- $S_{21}$: Transmission coefficient (linear scale).
+- $f$: Working frequency.
 
-For this example, I got an efficiency of $134 \mu T/\sqrt{W}$.
+#### Example
+In this example, the efficiency was 134 $\mu T/\sqrt{W}$.
 
-Once you have the efficiency in $T/\sqrt{W}$ you need to know the RFPA gain and the red pitaya conversion factor.
-Red Pitaya produces a maximum output voltage with amplitude 225 mV to a 50 Ohms load.
-On the other side, I have an RFPA from Barthel model RFPA-1/4-250, that has a gain of 55 dB.
-Then, at maximum output voltage from the red pitaya, we can generate up to 158 W in a 50 Ohms load.
-Given that the flip angle is given by $\theta = \gamma \cdot B_1 \cdot t$. The mínimum time to reach a $\pi$
-flip angle is $7 \mu s$
-
-
-
-### 1. Adding a New Antenna to the Configuration  
-To begin, add your antenna to the antenna list in the `hw_config.py` file.  
-
-**Assumptions:**  
-- The antenna is already connected to the scanner.  
-- The antenna’s efficiency is unknown.  
-- The antenna is properly tuned to the desired frequency and matched to 50 Ohms.
+#### Gross Efficiency Estimation
+Using the RFPA gain and the Red Pitaya's maximum output voltage amplitude (225 mV for a 50 Ohms load):
+- RFPA: Barthel model RFPA-1/4-250 with 55 dB gain.
+- At maximum output, power is 158 W, with a $\pi$-flip time of 14 $\mu \text{s}$.
+- Red Pitaya amplitude is controlled by a unitless parameter (0 to 1).
+The gross efficiency estimate for the RF coil is $\pi/14$.
 
 ---
 
-### 2. Selecting the RabiFlops Sequence  
-From the **Custom** tab, select the `RabiFlops` sequence from the sequence list.
+### 2. Fine-Tuning Efficiency Using the `RabiFlops` Sequence
+Once a rough estimate is available, the `RabiFlops` sequence can refine the efficiency value.
 
-If you have a prior estimate of the antenna efficiency, it can help determine appropriate input parameters for the sequence.  
+#### **Steps:**
+1. Select `RabiFlops` in the custom tab.
+2. Configure the inputs. Example:
+   - Amplitude: 0.3, 30% of maximum output.
+   - Sweep: 5 $\mu \text{s}$ to 100 $\mu \text{s}$.
 
----
+In the example, the flip angle of $\pi$ was achieved in 55 $\mu \text{s}$ for an amplitude of 0.3.
+The refined efficiency is:
 
-### 3. Estimating Antenna Efficiency (Optional)  
-If you need an initial estimation of the antenna efficiency, use a **pick-up coil** placed inside your solenoid RF coil.  
-
-**Important Notes:**  
-- You must know the pick-up loop area and the number of turns.  
-- In this example, I use a 2-turn pick-up loop with a diameter of 1.6 cm (illustrated below).  
-
-![Pick-up Coil Example](../images/rabiflops_02.png)
-
----
-
-### 4. Measuring the S21 Parameter  
-Follow these steps to measure the S21 parameter using a VNA (Vector Network Analyzer):  
-1. Tune and match your solenoid RF coil to 50 Ohms at the desired frequency.  
-2. Connect the solenoid to **Port 1** of the VNA.  
-3. Connect the pick-up loop to **Port 2** of the VNA.  
-4. Measure the **S21** parameter.  
-
-The figure below illustrates the setup:  
-
-![Measurement Setup](../images/rabiflops_01.png)
+$$
+\varepsilon = \frac{\pi}{0.3 \cdot 55}
+$$
 
 ---
 
-### 5. Calculating RF Solenoid Efficiency  
+### 3. Adding the Antenna to the Configuration
+Once the efficiency is determined, update the `hw_config.py` file:
 
+```python
+b1Efficiency = np.pi / (0.3 * 55)
+antenna_dict = {"RF01": np.pi / (0.3 * 55)}
+```
+
+- **`b1Efficiency`**: Used for standalone sequences.
+- **`antenna_dict`**: Used by MaRGE after RF coil selection in the session window.
+
+With this setup, your new RF coil is ready for use in MaRGE!
