@@ -13,7 +13,7 @@ Follow these steps to measure the S21 parameter using a VNA (Vector Network Anal
 1. Tune and match your solenoid RF coil to 50 Ohms at the desired frequency. The RF coil must be inside your scanner.  
 2. Connect the solenoid to **Port 1** of the VNA.  
 3. Connect the pick-up loop to **Port 2** of the VNA.  
-4. Measure the **S21** parameter.  
+4. Measure the $S_{21}$ parameter.  
 
 The figure below illustrates the setup:  
 
