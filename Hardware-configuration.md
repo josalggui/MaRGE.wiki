@@ -115,7 +115,7 @@ More details:
 ### lnaGain Setting
 
 The `lnaGain` parameter is used by the `Noise` sequence to estimate the expected Johnson noise limit of your setup.
-This allows you to compare the calculated RMS noise value from the measured data with the optimal case.
+This allows you to compare the calculated RMS noise value from the measured data with a well known reference.
 
 `lnaGain` represents the gain in the reception chain, measured in dB.
 This value should be available in the LNA datasheet (if using a single LNA) or can be measured using a network analyzer
