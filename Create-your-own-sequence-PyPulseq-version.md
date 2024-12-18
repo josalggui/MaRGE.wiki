@@ -99,3 +99,55 @@ return self.runBatches(waveforms,
                        bandwidth=bw_ov  # MHz
                        )
 ```
+
+#### Make your sequence compatible with angulation
+The method runBatches is able to account for angulation if the sequence is properly configured.
+To make your image sequence compatible with angulation, you should add a few code to your sequence.
+First, make sure you have these input parameters:
+- `fov`: field of view in cm
+- `dfov`: fied of view displacement in mm
+- `axesOrientation`: orientation of your reference system
+- `angle`: angle of rotation in degrees
+- `rotationAxis`: rotation axis
+
+```Python
+self.addParameter(key='fov', string='Field of View (cm)', val=[15.0, 15.0, 15.0], units=units.cm, field='IM',
+                  tip='Field of View (cm).')
+self.addParameter(key='dfov', string='dFOV[x,y,z] (mm)', val=[0.0, 0.0, 0.0], units=units.mm, field='IM',
+                  tip="Position of the gradient isocenter")
+self.addParameter(key='axesOrientation', string='Axes[rd,ph,sl]', val=[2, 1, 0], field='IM',
+                  tip="0=x, 1=y, 2=z")
+self.addParameter(key='angle', string='Angle (º)', val=0.0, field='IM',
+                  tip='Angle in degrees to rotate the fov')
+self.addParameter(key='rotationAxis', string='Rotation axis', val=[0, 0, 1], field='IM',
+                  tip='Axis of rotation')
+```
+
+Then, copy your `sequenceAtributes()` method as follows:
+
+```Python
+def sequenceAtributes(self):
+    super().sequenceAtributes()
+
+    # Conversion of variables to non-multiplied units
+    self.angle = self.angle * np.pi / 180  # rads
+
+    # Add rotation, dfov and fov to the history
+    self.rotation = self.rotationAxis.tolist()
+    self.rotation.append(self.angle)
+    self.rotations.append(self.rotation)
+    self.dfovs.append(self.dfov.tolist())
+    self.fovs.append(self.fov.tolist())
+```
+
+and make sure to incude this in step 3:
+```Python
+# Set the fov
+self.dfov = self.getFovDisplacement()
+self.dfov = self.dfov[self.axesOrientation]
+self.fov = self.fov[self.axesOrientation]
+```
+
+The last step will give you the field of view displacement in the new reference system,
+so you can use it for image reconstruction.
+
