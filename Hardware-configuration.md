@@ -101,9 +101,12 @@ To determine antenna efficiency:
 
 Once the efficiency is determined, add it to the `antenna_dict` by using the formula:
 
-```math
-\text{Efficiency} = \frac{\pi}{\text{Amplitude} \times \text{Time to reach } \pi}
-```
+$$
+\varepsilon = \frac{\pi}{\text{Amplitude} \times t_{\pi}}
+$$
+
+where $\varepsilon$ is the efficiency, $\text{Amplitude}$ is the used amplitude in a scale from 0 to 1,
+and $t_{\pi}$ is the time to get a flip angle of $pi$
 
 More details:
 
