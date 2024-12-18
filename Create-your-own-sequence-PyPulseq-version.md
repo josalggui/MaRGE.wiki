@@ -1,4 +1,4 @@
-## Adding a New Sequence to the GUI in MaRGE
+# Adding a New Sequence to the GUI in MaRGE
 
 Starting from version v0.6.0, MaRGE allows users to write their own sequences using PyPulseq. The process of coding sequences with PyPulseq that are compatible with MaRGE follows a similar structure to the mriBlankSeq framework. In fact, sequences still inherit from mriBlankSeq, which now includes methods to convert PyPulseq files into mriBlankSeq arrays.
 
@@ -8,9 +8,8 @@ The fundamental structure remains the same as when using the standard mriBlankSe
 The sequence must include the following methods: `sequenceInfo`, `sequenceTime`, `sequenceAtributes`, `sequenceRun`, and `sequenceAnalysis`.
 The only major difference is in the `sequenceRun` method, where the sequence is coded using PyPulseq.
 
-### Steps to Add a New Sequence
 
-#### Step 1: Define the interpreter for FloSeq/PSInterpreter
+## Step 1: Define the interpreter for FloSeq/PSInterpreter
 
 The interpreter is responsible for converting the high-level pulse sequence description into low-level instructions for the scanner hardware. Typically, this interpreter is updated during scanner calibration.
 
@@ -27,7 +26,7 @@ self.flo_interpreter = PSInterpreter(
 )
 ```
 
-#### Step 2: Define system properties using PyPulseq (pp.Opts)
+## Step 2: Define system properties using PyPulseq (pp.Opts)
 
 These properties define the capabilities of the MRI scanner hardware, such as maximum gradient strengths, slew rates, and dead times. They are typically set based on the hardware configuration file (`hw_config`).
 
@@ -45,11 +44,11 @@ self.system = pp.Opts(
 )
 ```
 
-#### Step 3: Perform any necessary calculations for the sequence
+## Step 3: Perform any necessary calculations for the sequence
 
 At this step, you should perform calculations such as timing, RF amplitudes, and gradient strengths before defining the sequence blocks.
 
-#### Step 4: Define the experiment to obtain the true bandwidth
+## Step 4: Define the experiment to obtain the true bandwidth
 
 You need to obtain the actual bandwidth used in the experiment. To do this, define an experiment and retrieve the sampling period using `get_rx_ts()[0]`.
 
@@ -70,7 +69,7 @@ self.mapVals['bw_MHz'] = bw
 self.mapVals['sampling_period_us'] = sampling_period
 ```
 
-#### Step 5: Define the sequence blocks
+## Step 5: Define the sequence blocks
 
 At this step, define the building blocks of the MRI sequence, including RF pulses and gradient pulses.
 
@@ -79,15 +78,15 @@ gradient delay specified in the `hw_config.py` file. This means you do NOT have 
 gradient delays. However, ensure that the first gradient does not start earlier than the gradient delay; otherwise, it
 will result in a negative time for the first gradient instruction, leading to a timing error.
 
-#### Step 6: Define your `initializeBatch` method according to your sequence
+## Step 6: Define your `initializeBatch` method according to your sequence
 
 Here, you will create dummy pulses that will be initialized for each new batch.
 
-#### Step 7: Define your `createBatches` method
+## Step 7: Define your `createBatches` method
 
 In this step, you populate the batches by adding the blocks defined in step 5, and ensure that you account for the number of acquired points to determine if a new batch is required.
 
-#### Step 8: Run the batches
+## Step 8: Run the batches
 
 This step handles the execution of different batches and retrieves the resulting data. This step should not be modified. The oversampled data will be available in `self.mapVals['data_over']`.
 
@@ -100,7 +99,7 @@ return self.runBatches(waveforms,
                        )
 ```
 
-#### Make your sequence compatible with angulation
+## Make your sequence compatible with angulation
 The method runBatches is able to account for angulation if the sequence is properly configured.
 To make your image sequence compatible with angulation, you should add a few code to your sequence.
 First, make sure you have these input parameters:
