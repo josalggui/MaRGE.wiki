@@ -106,7 +106,7 @@ $$
 $$
 
 where $\varepsilon$ is the efficiency, $\text{Amplitude}$ is the used amplitude in a scale from 0 to 1,
-and $t_{\pi}$ is the time to get a flip angle of $pi$
+and $t_{\pi}$ is the time to get a flip angle of $\pi$
 
 More details:
 
