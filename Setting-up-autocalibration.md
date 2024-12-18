@@ -32,4 +32,4 @@ By following these steps, you ensure that `Autocalibration` is accurately tailor
 
 Additional notes:
 
-[Setting up RabiFlops](https://github.com/josalggui/MaRGE/wiki/autocalibration/setting-up-rabiflops)
+[Setting up RabiFlops](https://github.com/josalggui/MaRGE/wiki/Setting-up-rabiflops)
