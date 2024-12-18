@@ -105,6 +105,10 @@ Once the efficiency is determined, add it to the `antenna_dict` by using the for
 \text{Efficiency} = \frac{\pi}{\text{Amplitude} \times \text{Time to reach } \pi}
 ```
 
+More details:
+
+[Add new RF coils](https://github.com/josalggui/MaRGE/wiki/Setting-up-rabiflops)
+
 ### lnaGain Setting
 
 The `lnaGain` parameter is used by the `Noise` sequence to estimate the expected Johnson noise limit of your setup.

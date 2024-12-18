@@ -1,7 +1,7 @@
 ### Step-by-Step Guide to Adding New RF Coils to MaRGE
 
 To add new RF coils to MaRGE, you need to configure some parameters in the `hw_config.py` file.
-This file includes three key parameters related to RF coils:
+This file includes two key parameters related to RF coils:
 
 1. **`b1Efficiency`**: Used for standalone sequence execution.
 2. **`antenna_dict`**: A dictionary containing RF coil names and their respective efficiencies,

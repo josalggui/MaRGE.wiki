@@ -29,7 +29,3 @@ Repeat these steps for each of the five sequences. Once completed, you should ha
 - It is strongly recommended to configure the autocalibration sequences manually to avoid relying on default parameters.
 
 By following these steps, you ensure that `Autocalibration` is accurately tailored to your system's needs, leading to more precise and reliable calibration results.
-
-Additional notes:
-
-[Setting up RabiFlops](https://github.com/josalggui/MaRGE/wiki/Setting-up-rabiflops)
