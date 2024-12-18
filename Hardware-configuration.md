@@ -52,9 +52,9 @@ Here is how to correctly set up this parameter:
 After running the sequence, you should see a signal where the amplitude is equivalent to 225 mV.
 The `adcFactor` can then be determined using the following formula:
 
-```math
+$$
 \text{adcFactor} = \frac{225}{Y_{\text{out}}}
-```
+$$
 where $Y_{\text{out}}$ is the observed amplitude.
 
 **Note**: Not sure if the output of the Red Pitaya is frequency dependent.
