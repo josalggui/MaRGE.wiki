@@ -10,11 +10,11 @@ This sequence inherits from RARE sequence, so it contains all the parameters pro
 The analysis generates the following outputs:
 
 ### Top row: Odd echoes
-1**Magnitude**
-2**Phase**
-3**k-Space**
+1. **Magnitude**
+2. **Phase**
+3. **k-Space**
 
 ### Bottom row: Even echoes
-1**Magnitude**
-2**Phase**
-3**k-Space**
+1. **Magnitude**
+2. **Phase**
+3. **k-Space**

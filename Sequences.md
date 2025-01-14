@@ -6,7 +6,7 @@ This section shows a description of the different input parameters for sequences
 ### [SPDS](https://github.com/josalggui/MaRGE/wiki/SPDS)
 ### [Larmor](https://github.com/josalggui/MaRGE/wiki/Larmor)
 ### [RARE](https://github.com/josalggui/MaRGE/wiki/RARE)
-### [RARE Double Image](https://github.com/josalggui/MaRGE/wiki/RARE-Double_Image.md)
+### [RARE Double Image](https://github.com/josalggui/MaRGE/wiki/RARE-Double-Image)
 ### [Noise](https://github.com/josalggui/MaRGE/wiki/Noise)
 ### [Shimming](https://github.com/josalggui/MaRGE/wiki/Shimming)
 ### [RabiFlops](https://github.com/josalggui/MaRGE/wiki/RabiFlops)
