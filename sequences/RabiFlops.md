@@ -2,11 +2,11 @@
 
 This sequence performs a series of excitations with varying durations to determine B1 efficiency. Each repetition includes two RF pulses and two acquisition windows. The first acquisition occurs right after the first RF pulse, following a user-defined dead time, while the second acquisition is centered at the echo time after the second RF pulse.
 
-![RabiFlops](images/RabiFlops.png)
+![RabiFlops](../images/RabiFlops.png)
 
 The sequence plots the amplitude of the spectrum from both acquisitions as a function of the first RF pulse duration. The first maximum is used to calibrate the B1 efficiency of the selected RF coil, which is then displayed in the console of the GUI.
 
-![RabiFlopsResult](images/RabiFlopsResult.png)
+![RabiFlopsResult](../images/RabiFlopsResult.png)
 
 Parameters:
 - `nPoints`: Number of points acquired per repetition.

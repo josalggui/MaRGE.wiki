@@ -5,7 +5,7 @@ This sequence is designed to acquire 3D images using the Rapid Acquisition with 
 The sequence involves multiple echo trains.
 The acquisition process includes noise measurement before each excitation to ensure optimal signal-to-noise ratio (SNR). 
 
-![RARE](images/RARE_1.png)
+![RARE](../images/RARE_1.png)
 
 ## Sequence Description
 
@@ -86,3 +86,4 @@ Once the data is acquired, `sequenceAnalysis` processes the raw data. The primar
 The final output consists of 3D images that represent the scanned object. These images are saved in standard formats
 like DICOM, which include detailed metadata such as slice thickness, field of view, and other scanning parameters.
 Additionally, intermediate data like k-space matrices and reconstruction logs may be stored for further analysis.
+

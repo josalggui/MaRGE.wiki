@@ -9,4 +9,4 @@ This sequence runs the automatic tuning/matching of the RF coil to the frequency
 - `Test`: can be `auto`for automatic finding of the best configuration or `manual`to just run the values used in the
 input.
 
-![AutoTuning](images/AutoTuning.png)
+![AutoTuning](../images/AutoTuning.png)

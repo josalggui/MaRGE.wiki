@@ -1,5 +1,7 @@
 # FixGain
 
+**Useless for the moment**
+
 This is a specialized tool developed to adjust the gain of the RF chain.
 This class inherits from `Larmor`, then it contains all the input parameters from this sequence.
 In addition, it contains two additional parameters.
