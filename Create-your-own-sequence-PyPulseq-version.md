@@ -100,7 +100,7 @@ return self.runBatches(waveforms,
 ```
 
 ## Make your sequence compatible with angulation
-The method runBatches is able to account for angulation if the sequence is properly configured.
+The method `runBatches` is able to account for angulation if the sequence is properly configured.
 To make your image sequence compatible with angulation, you should add a few code to your sequence.
 First, make sure you have these input parameters:
 - `fov`: field of view in cm
