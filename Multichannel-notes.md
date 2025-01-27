@@ -15,7 +15,8 @@ To configure MaRGE for multichannel operation, follow these steps:
    - **MaRGE Repository**: Select the `multichannel` branch.  
    - **marcos_client Repository**: Select the `mimo` branch.  
    - **marcos_server Repository**: Select the `mimo` branch.  
-   - **marcos_extras Repository**: Select the `mimo_all_sata` branch.  
+   - **marcos_extras Repository**: Select the `mimo_all_sata` branch.
+   - Follow instructions in MaRCoS wiki for [mimo](https://github.com/vnegnev/marcos_extras/wiki)
 
 2. **Configure Hardware Settings**:  
    In the `hw_config.py` file, configure the IP and ports of the SDRLabs. The relevant parameters are:  
