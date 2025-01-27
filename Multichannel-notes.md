@@ -19,7 +19,7 @@ To configure MaRGE for multichannel operation, follow these steps:
    - Follow instructions in MaRCoS wiki for [mimo](https://github.com/vnegnev/marcos_extras/wiki)
 
 2. **Configure Hardware Settings**:  
-   In the `hw_config.py` file, configure the IP and ports of the SDRLabs. The relevant parameters are:  
+   In the `configs/hw_config.py` file, configure the IP and ports of the SDRLabs. The relevant parameters are:  
    - `rp_ip_list`: A list of the IP addresses of the Red Pitaya devices.  
    - `rp_port`: A list of ports corresponding to the devices, with the same size as `rp_ip_list`.  
 
