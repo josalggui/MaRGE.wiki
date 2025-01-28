@@ -2,8 +2,8 @@
 
 The development of MIMO firmware for MaRCoS devices has enabled the configuration of multiple SDRLabs in parallel,
 extending multichannel capabilities to more than two channels. MaRGE has been updated to support these multichannel
-features, but only for sequences implemented using the PyPulseq framework. This document provides notes on configuring
-and using these capabilities.
+features, but only for sequences implemented using the PyPulseq framework and Rx. This document provides notes on
+configuring and using these capabilities.
 
 ---
 
