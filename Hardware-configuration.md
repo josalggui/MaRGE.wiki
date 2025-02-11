@@ -120,3 +120,9 @@ This allows you to compare the calculated RMS noise value from the measured data
 `lnaGain` represents the gain in the reception chain, measured in dB.
 This value should be available in the LNA datasheet (if using a single LNA) or can be measured using a network analyzer
 or an oscilloscope in conjunction with a signal generator if multiple stages are used.
+
+### RFPA model and GPA model
+Parameters related to remote control of the power module as well as to the GPA board used. To control the GPA and RFPA remotely
+an interlock hardware is required (ask to MRILab).
+1. `rfpa_model`: Only "Barthel" is supported, use "" for any other RFPA. You need specific hardware from MRILab, CSIC, Valencia.
+2. `gpa_model`: Only Barthel is supported, use "" for any other GPA. You need specific hardware from MRILab, CSIC, Valencia.

@@ -12,7 +12,7 @@ Before executing any sequence, the user must establish a connection between the 
 
 - <img src="images/marcos_gpa.png" width="15" height="15">: Clicking this button triggers a code execution to initialize the GPA board. 
 It's important to note that the GUI must be connected to the server before initializing the GPA board.
-In case an interlock (under development) is connected to GPA and RFPA from Barthel, it also enables the power modules
+In case an interlock (under development) is connected to GPA and RFPA from Barthel (must be specified in hw_config.py), it also enables the power modules
 remotely.
 
 Upon executing `MaRCoS server` button remains pressed, and the sequence buttons become enabled. It's worth mentioning that this state remains even if the connection to the server fails (under development).
