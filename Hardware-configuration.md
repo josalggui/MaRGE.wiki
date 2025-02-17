@@ -13,11 +13,12 @@ Here is a step-by-step configuration method, although other methods can also be 
 2. Set the `gFactor` to `[1.0, 1.0, 1.0]`. This indicates that 1 mT/m will be translated to an amplitude of 1 for Ocra1/FHDO.
 3. Find the Larmor frequency by running the `Larmor` sequence.
 4. Find the coil efficiency by running the `RabiFlops` sequence.
-5. Select the `RARE` sequence and configure it to get a projection image with 40x40 pixels.
-6. Select a large field of view (fov), one order of magnitude larger than your scanner fov, and run the sequence. Your image should be much smaller than your selected fov.
-7. Reduce the fov iteratively until your phantom fully fits into your image.
-8. The gFactor can be calculated as: $gFactor = fov/size$
-9. Once you have the gFactor for the two axes of the image, repeat the process for the remaining axis.
+5. Find the shimming running `Shimming` sequence.
+6. Select the `RARE` sequence and configure it to get a projection image with 40x40 pixels.
+7. Select a large field of view (fov), one order of magnitude larger than your scanner fov, and run the sequence. Your image should be much smaller than your selected fov.
+8. Reduce the fov iteratively until your phantom fully fits into your image.
+9. The gFactor can be calculated as: $gFactor = fov/size$
+10. Once you have the gFactor for the two axes of the image, repeat the process for the remaining axis.
 
 An alternative method for determining the gFactor involves using prior knowledge of the coil and GPA characteristics.
 If you know the gradient coil efficiency (T/m/A), the gradient transconductance (A/V), and the board output voltage gain
