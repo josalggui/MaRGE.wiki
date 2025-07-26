@@ -13,6 +13,7 @@ Please, note that the wiki and the webpage are under development.
 ### [Setting up a Red Pitaya](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya)
 ### [Setting up MaRGE](https://github.com/josalggui/MaRGE/wiki/Setting-up-MaRGE)
 ### [Hardware configuration](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration)
+### [PIP installation (NEW!)](https://github.com/josalggui/MaRGE/wiki/Installing-MaRGE-with-pip)
 ### [System configuration (NEW!)](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new)
 ### [Multichannel Notes (NEW!)](https://github.com/josalggui/MaRGE/wiki/Multichannel-notes)
 ### [Interface description](https://github.com/josalggui/MaRGE/wiki/Interface-description)
