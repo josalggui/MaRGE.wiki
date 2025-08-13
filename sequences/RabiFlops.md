@@ -4,13 +4,15 @@ This sequence performs a series of excitations with varying durations to determi
 
 ![RabiFlops](../images/RabiFlops.png)
 
-The sequence plots the amplitude of the spectrum from both acquisitions as a function of the first RF pulse duration. The first maximum is used to calibrate the B1 efficiency of the selected RF coil, which is then displayed in the console of the GUI.
+The sequence plots the amplitude of the spectrum from both acquisitions as a function of the first RF pulse duration.
+Depending on the calibration point, the first maximum or the first minimum is used to calibrate teh B1 efficiency.
+The calibrated value is shown in the console and saved for later sequences.
 
 ![RabiFlopsResult](../images/RabiFlopsResult.png)
 
 Parameters:
 - `nPoints`: Number of points acquired per repetition.
-- `Larmor frequency offset (kHz)`: Frequency offset in kHz relative to the calibrated Larmor frequency in `larmorFreq` in `configs/hw_config.py`.
+- `Larmor frequency (MHz)`: Larmor frequency in MHz.
 - `RF excitation amplitude (a.u.)`: Amplitude of the first RF pulse (0 to 1).
 - `RF refocusing amplitude (a.u.)`: Amplitude of the second RF pulse (0 to 1).
 - `RF refocusing time (us)`: Duration of the second RF pulse in microseconds. Use 0 to set it to twice the duration of the first pulse.
@@ -27,3 +29,4 @@ Parameters:
 - `Dummy pulses`: Number of dummy pulses to reach a steady state.
 - `Shimming`: Offset applied along the three gradient axes in arbitrary units.
 - `Calibration method`: FID -> Uses the acquisition after the first RF pulse to calibrate B1 efficiency. ECHO -> Uses the acquisition after the second RF pulse to calibrate B1 efficiency.
+- `Calibration point`: 'max' to use maximum for 90º or 'min' to use zero-crossing for 180º.
