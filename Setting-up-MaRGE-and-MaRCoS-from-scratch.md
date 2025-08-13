@@ -100,6 +100,10 @@ The steps followed by the script are:
 8) Remove old SSH keys for the Red Pitaya and add the new one.
 9) Install and configure the MaRCoS server on the Red Pitaya.
 
+Just follow the instructions to configure your SD card, Ethernet port, server, and client.
+
+![button](images/marcos_install_2.png)
+
 **Warning**
 1) This script will modify your Ethernet configuration, a backup will be created in /etc/netplan
 2) .ssh/known_hosts ownership will pass from user to sudo user
