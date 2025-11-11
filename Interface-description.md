@@ -86,7 +86,15 @@ The Others tab contains some additional useful information.
 - **Arduino autotuning**: Serial number of the arduino used to control the autotuning (specific hardware required).
 - **Arduino interlock**: Serial number of the arduino used to control the interlock (specific hardware required).
 
-### Main Window
+### Toolbar
+From left to right:
+- <img src="images/icons/home.png" width="15" height="15"> Execute main window in normal mode
+- <img src="images/icons/demo.png" width="15" height="15"> Execute main window in demo mode
+- <img src="images/icons/arrow-sync.svg" width="15" height="15"> Update hardware parameters
+- <img src="images/icons/close.png" width="15" height="15"> Close window
+- <img src="images/icons/adjust-contrast.svg" width="15" height="15"> Switch theme between dark and light.
+
+## Main Window
 
 The main window becomes accessible after clicking the <img src="images/home.png" width="15" height="15"> button in the session window. This is where most of the essential tasks are performed, including system calibration, configuration of sequence parameters, visualization of results, and more.
 
