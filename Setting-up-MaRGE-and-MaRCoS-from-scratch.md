@@ -6,6 +6,8 @@
 Windows users still can install MaRGE, but not set up the marcos server or client following this method.
 Server and client installation on Windows still follows old method.
 2. **Python 3:** Ensure you have Python 3 installed on your system.
+   - Python 3.10 tested under Ubuntu
+   - Python 3.13 tested under Windows
 3. **Empty SD card**
 4. **Red Pitaya**
 5. **Internet connection**
@@ -21,7 +23,7 @@ Make sure you have `pip` installed.
 Then, run:
 
 ```bash
-pip install marge-mri
+  pip install marge-mri
 ````
 
 ### Running the GUI
