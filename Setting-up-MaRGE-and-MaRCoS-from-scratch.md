@@ -23,8 +23,8 @@ Server and client installation on Windows still follows old method.
 
 ## Set-up the Red Pitaya and the Host computer.
 1. Execute the `marcos_install.sh` file as sudo user. There are three alternatives to access the file:
-   1. Find it in the `marge` folder.
-   2. Download from this [link](https://upvedues-my.sharepoint.com/:x:/g/personal/joalgui2_upv_edu_es/ERXa7bjXsyZBsiSNB4lOBPkBLwz1MPl9lsJeQ6DPvqkGaQ?download=1)
+   1. If MaRGE is already in the computer, find it in the `marge` folder.
+   2. Download the file from this [link](https://upvedues-my.sharepoint.com/:x:/g/personal/joalgui2_upv_edu_es/ERXa7bjXsyZBsiSNB4lOBPkBLwz1MPl9lsJeQ6DPvqkGaQ?download=1).
    3. Run the main GUI and call it from <img src="images/icons/redpitaya.png" width="15" height="15"> button located in the MaRCoS toolbar (only if hardware is already configured).
 
    For options i. and ii., execute the file as sudo user
