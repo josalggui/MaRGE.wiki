@@ -7,19 +7,23 @@ To establish a stable and efficient communication between your PC (the MaRCoS cl
 
 ## 1. Setting up the MaRCoS server (Red Pitaya) with a static IP
 
-**Prerequisites:**
-- Ensure Linux is installed on the SD card that will be used in the Red Pitaya (see Section 1.2 on [marcos_wiki](https://github.com/vnegnev/marcos_extras/wiki/guide_setting_marcos_up))
-
 **Steps**
-1. **Insert the SD Card**: Insert the SD card into your computer’s SD card slot.
-2. **Access the Network Configuration File**:
-   - Navigate to the `/etc/network/interfaces` file on the SD card.
-3. **Modify the Network Interfaces Configuration**:
-   - Open the file for editing (use a text editor like `nano` or `vim`):
+1. **Insert the SD Card**: Insert the SD card into your computer SD card slot.
+2. **[Download compressed SD image](https://upvedues-my.sharepoint.com/:x:/g/personal/joalgui2_upv_edu_es/ER5En2Nm7YpAnkEvSG87J98BL1wH4LZHpa4ZUyKQED5-xA?download=1)**.
+3. **Extract SD image**.
+    ```bash
+    tar -xvf sdimage-bootpart-202004030120-mmcblk0.direct.tar.bz2
+    ```
+4. **Flash SD image into the SD card**.
+    ```bash
+    sudo dd if=./sdimage-bootpart-202004030120-mmcblk0.direct of=/dev/mmcblk0 bs=1M && sync
+    ```
+   where `/dev/mmcblk0` is the SD card device; it may be different on your system.
+5. **Access the Network Configuration File**: Navigate to the `/etc/network` file inside the SD card. Then open the `interfaces` file:
      ```bash
-     sudo nano /etc/network/interfaces
+     sudo nano interfaces
      ```
-   - Replace the `# Wired or wireless interfaces` section with the following content to set a static IP:
+6. **Modify `interfaces` file**: Replace the `# Wired or wireless interfaces` section with the following content to set a static IP:
      ```yaml
      # Wired or wireless interfaces
      auto eth0
@@ -29,7 +33,7 @@ To establish a stable and efficient communication between your PC (the MaRCoS cl
         gateway 192.168.1.1
      ```
 4. **Save and Exit**: Save the changes and safely remove the SD card.
-5. **Insert the SD Card into Red Pitaya**: Place the SD card back into the Red Pitaya.
+5. **Insert the SD Card into Red Pitaya**.
 
 This fixes the IP of your sever to 192.168.1.101.
 
@@ -37,7 +41,6 @@ This fixes the IP of your sever to 192.168.1.101.
 
 **Steps**
 1. **Open Netplan Configuration File**:
-   - Open the terminal and type:
      ```bash
      sudo nano /etc/netplan/01-network-manager-all.yaml
      ```
@@ -64,6 +67,8 @@ This fixes the IP of your sever to 192.168.1.101.
    - Confirm the changes when prompted.
 4. **Restart the Computer**:
    - After restarting, verify the IP address by typing `ifconfig` in the terminal. You should see `192.168.1.100` assigned to your Ethernet interface.
+
+**Note**: New versions of Ubuntu allows to do the network configuration through the graphical interface.
 
 ## 3. Setting up the MaRCoS Client (Your PC) with a Static IP (Windows)
 

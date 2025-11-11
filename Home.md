@@ -10,7 +10,7 @@ Please, note that the wiki and the webpage are under development.
 
 ## Index
 
-### [Setting up a Red Pitaya](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya)
+### 1. [Setting up a Red Pitaya](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya)
 ### [Setting up MaRGE](https://github.com/josalggui/MaRGE/wiki/Setting-up-MaRGE)
 ### [Hardware configuration](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration)
 ### [Installing MaRGE and MaRCoS from scratch (NEW!)](https://github.com/josalggui/MaRGE/wiki/Setting-up-MaRGE-and-MaRCoS-from-scratch)
