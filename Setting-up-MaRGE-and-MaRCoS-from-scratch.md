@@ -1,6 +1,6 @@
 # Installation for Users
 
-** Prerequisites:**
+**Prerequisites:**
 
 1. **Ubuntu:** The full process was tested in Ubuntu 22.04.5 LTS.
 Windows users still can install MaRGE, but not set up the marcos server or client following this method.
@@ -12,85 +12,29 @@ Server and client installation on Windows still follows old method.
 4. **Red Pitaya**
 5. **Internet connection**
 
-## Installing and Running MaRGE
+## Install MaRGE
+1. Clone MaRGE repository into the desired folder:
+   ```sh
+     git clone --branch pypi_integration --single-branch https://github.com/josalggui/MaRGE.git
+   ```
+2. Open the folder and create a virtual environment following your preferred method.
+3. Run MaRGE executing the `main.py` file located in `marge` folder.
+4. Configure your session and hardware following this [link](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new). This can be done later.
 
-MaRGE is available on PyPI, so you can easily install it using pip. 
+## Set-up the Red Pitaya and the Host computer.
+1. Execute the `marcos_install.sh` file as sudo user. There are three alternatives to access the file:
+   1. Find it in the `marge` folder.
+   2. Download from this [link](https://upvedues-my.sharepoint.com/:x:/g/personal/joalgui2_upv_edu_es/ERXa7bjXsyZBsiSNB4lOBPkBLwz1MPl9lsJeQ6DPvqkGaQ?download=1)
+   3. Run the main GUI and call it from <img src="images/icons/redpitaya.png" width="15" height="15"> button located in the MaRCoS toolbar (only if hardware is already configured).
 
-### Installation
+   For options i. and ii., execute the file as sudo user
+   ```sh
+   sudo ./marcos_install.sh
+   ```
+2. Follow the instructions indicated in the terminal. This script will guide you to configure the SD card for the Red Pitaya with the marcos_server and the host computer with the marcos_client using static IP address.
 
-Open a terminal and create a virtual environment in the desired folder.
-Make sure you have `pip` installed.
-Then, run:
-
-```bash
-  pip install marge-mri
-````
-
-### Running the GUI
-
-Once installed, you can launch the MaRGE graphical interface from Python:
-
-```python
-# Import marge
-from marge import main
-
-# Call MaRCoS Graphical Environment (MaRGE)
-main.MaRGE()
-```
-
-### Project Folder Structure
-
-Once you launch MaRGE for the first time, it automatically creates the required folder structure and configuration files in the current working directory.
-Some files are created once you access to the Main window by the first time, so do not scare if you miss some files now.
-Example folder structure:
-
-```
-project-folder/
-├── .venv/                         ← optional: virtual environment
-├── calibration/                   ← protocols for autocalibration
-├── configs/                       ← device configuration and hardware settings
-├── experiments/                   ← acquired raw data (main output)
-├── logs/                          ← runtime logs and debugging info
-├── protocols/                     ← protocols defined by the user
-├── communicateRP.sh               ← script to interact with Red Pitaya
-├── copy_bitstream.sh              ← helper to load FPGA bitstream
-├── marcos_fpga_rp-122.bit         ← MaRCoS files
-├── marcos_fpga_rp-122.bit.bin     ← MaRCoS files
-├── marcos_fpga_rp-122.dtbo        ← MaRCoS files
-├── ps_interpreter.log             ← low-level interpreter log
-├── marcos_install.sh              ← script to set up a red pitaya, configuring the server and client
-├── readme.org                     ← MaRCoS files documentation
-```
-
-📌 Notes:
-
-    The experiments/ folder is the most relevant for users:
-    It stores all acquired raw data, organized by timestamp and experiment name.
-
-    Make sure to run MaRGE from the folder where you want this structure to be created.
-
-    You can safely delete or move these folders between sessions; MaRGE will recreate them if needed.
-
-### Configure your hardware
-
-You will need to [configure your hardware](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new) before continue.
-
-### Set up a red pitaya
-
-To configure a new red pitaya, you can execute the `marcos_install.sh` file as sudo user. This file 
-
-```bash
-sudo ./marcos_install.sh
-```
-
-You can also run this script from the main window clicking in the corresponding button
-
-![button](images/marcos_install.png)
-
-Clicking this button will open a terminal as sudo user, so the password will be required to continue.
-
-The marcos_install.sh script will guide you to the full process from inserting the SD card into your computer
-up to installing marcos server into the red pitaya:
+The `marcos_install.sh` script will guide you to the full process from inserting the SD card into your computer
+up to installing marcos server into the red pitaya.
 The steps followed by the script are:
 1) Download the OS image (if not already present).
 2) Extract the image archive (if needed).
