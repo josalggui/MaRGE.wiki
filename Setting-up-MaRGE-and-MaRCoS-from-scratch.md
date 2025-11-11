@@ -15,11 +15,15 @@ Server and client installation on Windows still follows old method.
 ## Install MaRGE
 1. Clone MaRGE repository into the desired folder:
    ```sh
-     git clone --branch pypi_integration --single-branch https://github.com/josalggui/MaRGE.git
+   git clone --branch pypi_integration --single-branch https://github.com/josalggui/MaRGE.git
    ```
 2. Open the folder and create a virtual environment following your preferred method.
-3. Run MaRGE executing the `main.py` file located in `marge` folder.
-4. Configure your session and hardware following this [link](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new). This can be done later.
+3. Install all required modules:
+   ```sh
+   pip install -r requirements.txt
+   ```
+4. Run MaRGE executing the `main.py` file located in `marge` folder.
+5. Configure your session and hardware following this [link](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
 
 ## Set-up the Red Pitaya and the Host computer.
 1. Execute the `marcos_install.sh` file as sudo user. There are three alternatives to access the file:
@@ -27,13 +31,13 @@ Server and client installation on Windows still follows old method.
    2. Download the file from this [link](https://upvedues-my.sharepoint.com/:x:/g/personal/joalgui2_upv_edu_es/ERXa7bjXsyZBsiSNB4lOBPkBLwz1MPl9lsJeQ6DPvqkGaQ?download=1).
    3. Run the main GUI and call it from <img src="images/icons/redpitaya.png" width="15" height="15"> button located in the MaRCoS toolbar (only if hardware is already configured).
 
-   For options i. and ii., execute the file as sudo user
+   For options i. and ii., execute the file as sudo user:
    ```sh
    sudo ./marcos_install.sh
    ```
-2. Follow the instructions indicated in the terminal. This script will guide you to configure the SD card for the Red Pitaya with the marcos_server and the host computer with the marcos_client using static IP address.
+2. Follow the instructions indicated in the terminal.
 
-The `marcos_install.sh` script will guide you to the full process from inserting the SD card into your computer
+The `marcos_install.sh` script will guide the user through the full process from inserting the SD card into your computer
 up to installing marcos server into the red pitaya.
 The steps followed by the script are:
 1) Download the OS image (if not already present).
