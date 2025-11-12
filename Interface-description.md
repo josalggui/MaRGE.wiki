@@ -98,30 +98,45 @@ From left to right:
 
 The main window becomes accessible after clicking the <img src="images/home.png" width="15" height="15"> button in the session window. This is where most of the essential tasks are performed, including system calibration, configuration of sequence parameters, visualization of results, and more.
 
-![Main Window](images/main.png)
+![Main Window](images/session_window/main_window.png)
 
-**Figure 3: Main Window**
+1. MaRCoS toolbar:
+    - <img src="images/icons/redpitaya.png" width="15" height="15"> Run marcos_install.sh to set up MaRCoS.
+    - <img src="images/icons/M.png" width="15" height="15"> Run copy_bitstream.sh, required each time the red pitaya is turned off.
+    - <img src="images/icons/server-light.png" width="15" height="15"> Initialize MaRCoS server. 
+    - <img src="images/icons/gpa.png" width="15" height="15"> 1) Initialize the GPA board, and 2) Initialize power electronics (specific hardware required).
+2. Sequence toolbar:
+    - <img src="images/icons/calibration-light.png" width="15" height="15"> Run system calibration protocol.
+    - <img src="images/icons/localizer-light.png" width="15" height="15"> Run Localizer protocol.
+    - <img src="images/icons/clipboard-list-check.png" width="15" height="15"> Add selected sequence to the waiting list.  
+    - <img src="images/icons/acquire.png" width="15" height="15"> Run selected sequence.
+    - <img src="images/icons/iterate.png" width="15" height="15"> Set iterative mode ON. To be used together with - <img src="images/icons/acquire.png" width="15" height="15">
+    - <img src="images/icons/bender.png" width="15" height="15"> Run all the sequences on the selected protocol.
+    - <img src="images/icons/plotSequence.png" width="15" height="15"> Plot the selected sequence.
+    - <img src="images/icons/saveParameters.png" width="15" height="15"> Save the parameters corresponding to the current sequence configuration.
+    - <img src="images/icons/loadParameters.png" width="15" height="15"> Load the selected parameters into the current sequence configuration.
+    - <img src="images/icons/favouriteParameters.png" width="15" height="15"> Save current sequence configuration for calibration.
+3. Figures toolbar:        
+    - <img src="images/icons/expand.png" width="15" height="15"> Expand the figure layout to fullscreen.
+    - <img src="images/icons/screenshot.png" width="15" height="15"> Save a screenshot of the GUI in the corresponding folder of the current session.
+    - <img src="images/icons/open_directory.png" width="15" height="15"> Open the main directory.
+    - <img src="images/icons/postprocessing.png" width="15" height="15"> Open the post-processing toolbox.
+    - <img src="images/icons/printer1.png" width="15" height="15"> Create a report of the current session.
+    - <img src="images/icons/printer2.png" width="15" height="15"> Create a report of the selected session.
+    - <img src="images/icons/adjust-contrast.svg" width="15" height="15"> Switch contrast between dark and light.
+4. Protocols toolbar:
+    - <img src="images/icons/addProtocol.png" width="15" height="15"> Create a new protocol.
+    - <img src="images/icons/deleteProtocol.png" width="15" height="15"> Delete an existing protocol.
+    - <img src="images/icons/addSequence.png" width="15" height="15"> Add a new sequence to the selected protocol.
+    - <img src="images/icons/deleteSequence.png" width="15" height="15"> Delete an existing sequence from the selected protocol.
+  
+5. **Sequence area**: enables custom modification of sequences through the `Custom` tab, or selection of predefined parameters through the `Protocols` tab.
 
-The main window is composed of various components:
+6. **Console**: The console provides real-time feedback and information about ongoing processes.
 
-1. **Menubar:** This section offers different options related to setting up the Red Pitaya, configuring sequences, and other functionalities.
+7. **History List Table**: This table keeps a record of historical data. It includes a check box to select the results to be included in the reports, and a text box to include custom notes.
 
-2. **MaRCoS Toolbar:** Here, you'll find tools specific to the MaRCoS system.
+8. **Info Table**: It displays essential information.
 
-3. **Sequence Toolbar:** This toolbar is dedicated to sequence-related settings.
+9. **Image Area**: This section is reserved for visualizing images and results.
 
-4. **Image Toolbar:** It provides options for image-related operations.
-
-5. **Protocol Toolbar:** This toolbar allows you to manage protocols.
-
-6. **Sequence Area:** This area enables custom modification of protocols or the execution of predefined parameters through the Protocoles tab.
-
-7. **Console:** The console provides real-time feedback and information about ongoing processes.
-
-8. **History List Table:** This table keeps a record of historical data.
-
-9. **Info Table:** It displays essential information.
-
-10. **Image Area:** This section is reserved for visualizing images and results.
-
-Next, we'll explain how to use the GUI effectively, focusing on the most relevant controls and features.
