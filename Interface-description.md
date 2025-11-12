@@ -8,7 +8,7 @@ This screen contains different tabs, including the session window, as well as di
 ### Session tab
 The session tab contains information relevant for the current session, like the study, the project, or subject information.
 
-![](images/session_window/session_session_01.png)
+![](images/interface_description/session_session_01.png)
 
 - **Project**: Allows user to add/delete projects.
 - **Study**: Allows user to add/delete studies (e.g. phantom or knee).
@@ -27,7 +27,7 @@ The session tab contains information relevant for the current session, like the 
 ### Console tab
 The Console tab contains relevant information for MaRCoS.
 
-![](images/session_window/session_console.png)
+![](images/interface_description/session_console.png)
 
 - **Red Pitaya model**: Currently, only the `rp-122` model is supported.  
 - **Maximum input voltage (mV)**: 225 mV.  
@@ -40,7 +40,7 @@ The Console tab contains relevant information for MaRCoS.
 ### Gradients tab
 The Gradients tab contains hardware information related to the gradients.
 
-![](images/session_window/session_gradients.png)
+![](images/interface_description/session_gradients.png)
 
 - **Gx max (mT/m)**: maximum gradient along x axis.
 - **Gy max (mT/m)**: maximum gradient along y axis.
@@ -55,7 +55,7 @@ The Gradients tab contains hardware information related to the gradients.
 ### RF tab
 The RF tab contains hardware information related to the gradients.
 
-![](images/session_window/session_rf.png)
+![](images/interface_description/session_rf.png)
 
 - **RFPA de-blanking time (us)**: time between RFPA de-blanking and RF pulse.
 - **RFPA de-blanking off time (us)**: time between the end of the RF pulse and the end of the RFPA de-blanking.
@@ -72,7 +72,7 @@ The RF tab contains hardware information related to the gradients.
 ### Others tab
 The Others tab contains some additional useful information.
 
-![](images/session_window/session_others.png)
+![](images/interface_description/session_others.png)
 
 - **Scanner name**:
 - **Institution name**:
@@ -98,7 +98,7 @@ From left to right:
 
 The main window becomes accessible after clicking the <img src="images/home.png" width="15" height="15"> button in the session window. This is where most of the essential tasks are performed, including system calibration, configuration of sequence parameters, visualization of results, and more.
 
-![Main Window](images/session_window/main_window.png)
+![Main Window](images/interface_description/main_window.png)
 
 1. MaRCoS toolbar:
     - <img src="images/icons/redpitaya.png" width="15" height="15"> Run marcos_install.sh to set up MaRCoS.
