@@ -39,8 +39,29 @@ Once you have your first rough estimation of the RF coil efficiency, add a new c
 
 ---
 
-## 3. Selecting the RabiFlops Sequence  
-In the Main window, select the `RabiFlops` sequence from the sequence list in the `Custom` tab.
+## 3. Selecting the RabiFlops Sequence
 
-If you have a prior estimate of the antenna efficiency, it can help determine appropriate input parameters for the sequence.  
+In the **Main** window, choose the `RabiFlops` sequence from the sequence list under the **Custom** tab.
+
+If you already have an estimate of the antenna efficiency, it can help you select appropriate input parameters for the sequence.
+
+The figure below shows an example configuration of the RabiFlops sequence used to determine coil efficiency:
+
+![](images/rabiflops/rabiflops%20(1).png)
+
+### Configuring the Sequence
+
+1. Select the excitation and refocusing amplitudes.  
+2. Set the refocusing time to **0**.  
+3. Choose the excitation time interval and specify the number of excitation time steps.  
+4. Set the **Rephasing method** to **1**, indicating that the refocusing pulse time will be twice the excitation pulse.  
+5. Adjust other sequence parameters, such as the repetition time (**TR**), long enough to avoid T1-related effects.  
+6. Choose the calibration method: **ECHO** or **FID**.  
+   - `ECHO` is more robust in highly inhomogeneous magnetic fields.
+   - `FID` is sensitive to ring-down signal if dead time is too short, and produces noisy results if dead time is too long.
+7. Select the calibration point: **min** or **max**.  
+   - In theory, the minimum of the Rabi oscillation is independent of TR, allowing the use of shorter TR values.
+
+Then run the sequence and the time required to get $\pi$ flip angle will be shown in the console. Then, calculate the 
+efficiency and update the value in the `RF` tab of the session window.
 
