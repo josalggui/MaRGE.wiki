@@ -12,7 +12,32 @@ Server and client installation on Windows still follows old method.
 4. **Red Pitaya**
 5. **Internet connection**
 
-## Install MaRGE
+## Install MaRGE from PyPI
+MaRGE is available on PyPI, so you can easily install it using pip. 
+
+### Installation
+
+Open a terminal and create a virtual environment in the desired folder.
+Make sure you have `pip` installed.
+Then, run:
+
+```bash
+  pip install marge-mri==0.0.12b2
+````
+
+### Running the GUI
+
+Once installed, you can launch the MaRGE graphical interface from Python:
+
+```python
+# Import marge
+from marge import main
+
+# Call MaRCoS Graphical Environment (MaRGE)
+main.MaRGE()
+```
+
+## Instal MaRGE from source
 1. Clone MaRGE repository into the desired folder:
    ```sh
    git clone --branch pypi_integration --single-branch https://github.com/josalggui/MaRGE.git
