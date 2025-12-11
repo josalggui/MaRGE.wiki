@@ -24,7 +24,7 @@ If you need an initial estimation of the antenna efficiency, use a **pick-up coi
 - You must know the pick-up loop area and the number of turns.  
 - In this example, I use a 2-turn pick-up loop with a diameter of 1.6 cm (illustrated below).  
 
-![](rabiflops_02.png)
+![](images/rabiflops_02.png)
 
 Follow these steps to measure the S21 parameter using a VNA (Vector Network Analyzer):  
 1. Tune and match your solenoid RF coil to 50 Ohms at the desired frequency. The RF coil must be inside your scanner.  
@@ -34,7 +34,7 @@ Follow these steps to measure the S21 parameter using a VNA (Vector Network Anal
 
 The figure below illustrates the setup:  
 
-![Measurement Setup](../images/rabiflops_01.png)
+![Measurement Setup](images/rabiflops_01.png)
 
 The RF solenoid efficiency (\(\varepsilon\)) can be estimated using the following formula:
 
@@ -60,7 +60,7 @@ Follow these steps to measure the S21 parameter using a VNA (Vector Network Anal
 
 The figure below illustrates the setup:  
 
-![Measurement Setup](../images/rabiflops_01.png)
+![Measurement Setup](images/rabiflops_01.png)
 
 ---
 
