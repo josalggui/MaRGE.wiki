@@ -38,9 +38,9 @@ The figure below illustrates the setup:
 
 The RF solenoid efficiency (\(\varepsilon\)) can be estimated using the following formula:
 
-\[
+$
 \varepsilon = \frac{\sqrt{2} \cdot R_L}{2\pi \cdot f \cdot n \cdot S} \cdot S_{21}
-\]
+$
 
 Where:  
 - \( R_L \) is the load resistance (50 Ohms).  
