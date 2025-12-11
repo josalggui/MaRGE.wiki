@@ -5,12 +5,13 @@ Here are some notes on the hardware parameters included in the `hw_config.py` fi
 ### gFactor Setting
 
 The `gFactor` is a list of three float numbers that allows MaRGE to convert from T/m to the Ocra1/FHDO required amplitude.
-These factors depend on the gradient board used, the gradient power amplifier, and the gradient coils.
+These factors depend on the gradient board used, the gradient power amplifier, and the efficiency of the gradient coils.
 Calibration is required before running gradients for the first time.
 Here is a step-by-step configuration method, although other methods can also be used.
 
 1. Introduce a well-known phantom into your scanner. I use a cylinder with a 10 cm diameter and 10 cm length filled with water and copper sulfate.
-2. Set the `gFactor` to `[1.0, 1.0, 1.0]`. This indicates that 1 mT/m will be translated to an amplitude of 1 for Ocra1/FHDO.
+2. Set the `gFactor` to `[1.0, 1.0, 1.0]`. 
+This indicates that 1 T/m will be translated to an amplitude of 1 for Ocra1/FHDO.
 3. Find the Larmor frequency by running the `Larmor` sequence.
 4. Find the coil efficiency by running the `RabiFlops` sequence.
 5. Find the shimming running `Shimming` sequence.
@@ -44,52 +45,52 @@ Here is how to correctly set up this parameter:
 2. Set the `adcFactor` to 1.
 3. Run MaRGE and select the `FID` sequence.
 4. Set the working frequency to your desired frequency.
-5. Set the excitation amplitude to 1 (225 mV amplitude).
+5. Set the excitation amplitude to 1 (112.5 mV amplitude in the baseband).
 6. Set the excitation time to 1 ms.
 7. Set the dead time to -1 ms.
 8. Set the acquisition time to 4 ms.
 9. Run the sequence.
 
-After running the sequence, you should see a signal where the amplitude is equivalent to 225 mV.
+After running the sequence, you should see a signal where the amplitude is equivalent to 112.5 mV.
 The `adcFactor` can then be determined using the following formula:
 
 $$
-\text{adcFactor} = \frac{225}{Y_{\text{out}}}
+\text{adcFactor} = \frac{112.5}{Y_{\text{out}}}
 $$
 where $Y_{\text{out}}$ is the observed amplitude.
 
 **Note**: Not sure if the output of the Red Pitaya is frequency dependent.
 Te user may want to double-check the amplitude by measuring the output signal in a 50 Ohms load with an oscilloscope.
 
-### gradDelay setting
+### Gradient delay
 
-The `gradDelay` parameter accounts for the delay between the input voltage and the output current waveforms at the GPA.
-This value ensures that the gradient waveforms are synchronized according to the sequence requirements.
+The `Gradient delay` parameter compensates for the delay between the input voltage and the output current waveforms at the GPA.  
+This value ensures that gradient waveforms remain properly synchronized with the sequence requirements.
 
 To characterize this delay:
 
 1. Obtain an oscilloscope.
-2. Connect channel one to the GPA's voltage input.
-3. Connect channel two to the GPA sensor channel, if available. If the GPA lacks a current sensor channel, use a current clamp connected to the oscilloscope.
-4. Send a trapezoidal waveform to the GPA using either MaRGE or a waveform generator.
-5. Measure the delay between the voltage and current waveforms.
+2. Connect channel 1 to the GPA's voltage input.
+3. Connect channel 2 to the GPA’s current sensor channel, if available.  
+   If the GPA does not provide a current sensor output, use a current clamp connected to the oscilloscope.
+4. Send a trapezoidal waveform to the GPA using either MaRGE or an external waveform generator.
+5. Measure the time delay between the voltage and current waveforms.
 
-### blkTime setting
+### RFPA De-blanking Time
 
-The `blkTime` parameter represents the de-blanking time necessary to operate the Radio-Frequency Power Amplifier (RFPA).
-In MRI scanners, the RFPA needs to be turned on during excitation and off during reception to prevent noise coupling
-between the RFPA and the LNA when receiving signals.
+The `RFPA de-blanking time` parameter specifies the duration required for the Radio-Frequency Power Amplifier (RFPA) to switch on before transmission.  
+In MRI systems, the RFPA is enabled during excitation and disabled during reception to avoid noise coupling between the RFPA and the LNA.
 
-This value is usually specified by the RFPA manufacturer, so you should refer to the RFPA datasheet to find it.
+This value is typically provided by the RFPA manufacturer, so consult the device’s datasheet to determine the correct setting.
 
-### antenna_dict
+### RF coils
 
-The `antenna_dict` parameter is a dictionary that lists the available antennas along with their corresponding efficiencies.
+The `RF coil` parameter is a dictionary that lists the available antennas along with their corresponding efficiencies.
 
 To determine antenna efficiency:
 
 1. Select the RabiFlops sequence, which can be run using MaRGE or executed directly as a standalone sequence.
-2. Ensure that the `larmorFreq` value in `hw_config.py` is correct. You can either manually enter the correct value in
+2. Ensure that the Larmor frequency value is correct. You can either manually enter the correct value in
 `hw_config.py` when in standalone mode, or determine it by running the `Larmor` sequence in MaRGE
 (a rough pre-calibration is needed for the latter method).
 3. Choose an amplitude for your pulses between 0 and 1.
@@ -98,7 +99,7 @@ To determine antenna efficiency:
 6. Choose ECHO as the calibration method.
 7. Apply the best possible shimming, as incorrect shimming could negatively affect the efficiency results.
 8. Run the sequence; the efficiency will be displayed in the console.
-9. Check for the time required to get the first minimum (pi flip angle)
+9. Check for the time required to get the first minimum ($\pi$ flip angle)
 
 Once the efficiency is determined, add it to the `antenna_dict` by using the formula:
 

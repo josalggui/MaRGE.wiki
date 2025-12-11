@@ -30,10 +30,9 @@ The Console tab contains relevant information for MaRCoS.
 ![](images/interface_description/session_console.png)
 
 - **Red Pitaya model**: Currently, only the `rp-122` model is supported.  
-- **Maximum input voltage (mV)**: 225 mV.  
 - **Gradient board**: `gpa-fhdo` or `ocra1`.  
 - **Clock frequency (MHz)**: 122.88 MHz.  
-- **ADC factor (mV/unit)**: Calibration factor for the input voltage — 6.894 @ 3 MHz. This value must be recalibrated for each operating frequency.  
+- **ADC factor (mV/unit)**: Calibration factor for the input voltage — 6.894 @ 3 MHz. This value must be recalibrated for each operating frequency.
 - **CIC delay points**: Number of delay points introduced by the CIC filter.  
 - **Red Pitaya IP address**: Enter the static IP address of your Red Pitaya and click **Add**. Currently, only the first Red Pitaya is used, although the option to add multiple devices is available for future MIMO integration.  
 
@@ -96,7 +95,7 @@ From left to right:
 
 ## Main Window
 
-The main window becomes accessible after clicking the <img src="images/home.png" width="15" height="15"> button in the session window. This is where most of the essential tasks are performed, including system calibration, configuration of sequence parameters, visualization of results, and more.
+The main window becomes accessible after clicking the <img src="images/icons/home.png" width="15" height="15"> button in the session window. This is where most of the essential tasks are performed, including system calibration, configuration of sequence parameters, visualization of results, and more.
 
 ![Main Window](images/interface_description/main_window.png)
 
@@ -105,7 +104,8 @@ The main window becomes accessible after clicking the <img src="images/home.png"
     - <img src="images/icons/M.png" width="15" height="15"> Run copy_bitstream.sh, required each time the red pitaya is turned off.
     - <img src="images/icons/server-light.png" width="15" height="15"> Initialize MaRCoS server. 
     - <img src="images/icons/gpa.png" width="15" height="15"> 1) Initialize the GPA board, and 2) Initialize power electronics (specific hardware required).
-2. Sequence toolbar:
+    - <img src="images/icons/tyger.png" width="15" height="15"> Initialize Tyger toolkit.
+3. Sequence toolbar:
     - <img src="images/icons/calibration-light.png" width="15" height="15"> Run system calibration protocol.
     - <img src="images/icons/localizer-light.png" width="15" height="15"> Run Localizer protocol.
     - <img src="images/icons/clipboard-list-check.png" width="15" height="15"> Add selected sequence to the waiting list.  
@@ -134,9 +134,9 @@ The main window becomes accessible after clicking the <img src="images/home.png"
 
 6. **Console**: The console provides real-time feedback and information about ongoing processes.
 
-7. **History List Table**: This table keeps a record of historical data. It includes a check box to select the results to be included in the reports, and a text box to include custom notes.
+7. **History List Table**: This table keeps a record of historical data. It includes a checkbox to select the results to be included in the reports, and a text box to include custom notes.
 
-8. **Info Table**: It displays essential information.
+8. **Info Table**: Displays parameters related to the selected sequence in the history list table.
 
 9. **Image Area**: This section is reserved for visualizing images and results.
 

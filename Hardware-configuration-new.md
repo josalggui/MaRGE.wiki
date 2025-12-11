@@ -1,7 +1,7 @@
 # System Configuration Notes
 
 This section describes how to set up the system when running MaRGE for the first time.
-Currently, this tool is only available in the GUI branch, with a planned release to the master branch soon.
+Currently, this tool is only available in the pypi_integration branch, with a planned release to the master branch soon.
 Before proceeding, ensure that the Red Pitaya and the Host computer are configured properly by following [this guide](https://github.com/josalggui/MaRGE/wiki/Setting-up-MaRGE-and-MaRCoS-from-scratch).
 
 ## First Launch of MaRGE
@@ -73,6 +73,7 @@ To set up the RF system:
    - Gyromagnetic ratio
    - Larmor frequency
    - RF dead time
+   - LNA gain, used to estimate the noise floor in the baseband.
 3. Add RF coils:
    - Enter the RF coil ID and its RF efficiency.
    - Click `Add` to include it in the configuration.
@@ -91,6 +92,13 @@ Once all elements are configured:
 - All checks should be marked.
 - The <img src="images/icons/home.png" width="15" height="15"> and <img src="images/icons/demo.png" width="15" height="15"> buttons become available.
 
+`Bash path`:
+- Use "C:/path/to/git_bash.exe" for Windows
+- Use "gnome-terminal" for Ubuntu
+
+`Tyger server`:
+- Specify the host of your Tyger server, if applicable.
+ 
 ![](images/hardware_configuration/hw%20(8).png)
 
 Each time MaRGE is opened, the configuration is automatically loaded, allowing the user to proceed directly to the main window.
