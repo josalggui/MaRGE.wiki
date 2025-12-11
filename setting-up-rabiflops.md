@@ -1,22 +1,5 @@
 ## Step-by-Step Guide to Configuring RabiFlops for Autocalibration
 
-### 1. Adding a New Antenna to the Configuration  
-To begin, add your antenna to the antenna list in the `hw_config.py` file.  
-
-**Assumptions:**  
-- The antenna is already connected to the scanner.  
-- The antenna’s efficiency is unknown.  
-- The antenna is properly tuned to the desired frequency and matched to 50 Ohms.
-
----
-
-### 2. Selecting the RabiFlops Sequence  
-From the **Custom** tab, select the `RabiFlops` sequence from the sequence list.
-
-If you have a prior estimate of the antenna efficiency, it can help determine appropriate input parameters for the sequence.  
-
----
-
 ### 3. Estimating Antenna Efficiency (Optional)
 If you need an initial estimation of the antenna efficiency, use a **pick-up coil** placed inside your solenoid RF coil.  
 
@@ -38,9 +21,9 @@ The figure below illustrates the setup:
 
 The RF solenoid efficiency (\(\varepsilon\)) can be estimated using the following formula:
 
-$
+$$
 \varepsilon = \frac{\sqrt{2} \cdot R_L}{2\pi \cdot f \cdot n \cdot S} \cdot S_{21}
-$
+$$
 
 Where:  
 - \( R_L \) is the load resistance (50 Ohms).  
@@ -48,6 +31,24 @@ Where:
 - \( S \) is the surface area of the pick-up loop.  
 - \( S_{21} \) is the transmission coefficient (in linear scale).  
 - 
+
+### 1. Adding a New Antenna to the Configuration  
+To begin, add your antenna to the antenna list in the `hw_config.py` file.  
+
+**Assumptions:**  
+- The antenna is already connected to the scanner.  
+- The antenna’s efficiency is unknown.  
+- The antenna is properly tuned to the desired frequency and matched to 50 Ohms.
+
+---
+
+### 2. Selecting the RabiFlops Sequence  
+From the **Custom** tab, select the `RabiFlops` sequence from the sequence list.
+
+If you have a prior estimate of the antenna efficiency, it can help determine appropriate input parameters for the sequence.  
+
+---
+
 
 ---
 
