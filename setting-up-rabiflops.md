@@ -19,18 +19,17 @@ The figure below illustrates the setup:
 
 ![Measurement Setup](images/rabiflops_01.png)
 
-The RF solenoid efficiency (\(\varepsilon\)) can be estimated using the following formula:
+The RF solenoid efficiency ($\varepsilon$) can be estimated using:
 
 $$
 \varepsilon = \frac{\sqrt{2} \cdot R_L}{2\pi \cdot f \cdot n \cdot S} \cdot S_{21}
 $$
 
 Where:  
-- \( R_L \) is the load resistance (50 Ohms).  
-- \( n \) is the number of turns of the pick-up loop.  
-- \( S \) is the surface area of the pick-up loop.  
-- \( S_{21} \) is the transmission coefficient (in linear scale).  
-- 
+- $R_L$ is the load resistance (50 Ω).  
+- $n$ is the number of turns of the pick-up loop.  
+- $S$ is the surface area of the pick-up loop.  
+- $S_{21}$ is the transmission coefficient (in linear scale).  
 
 ### 1. Adding a New Antenna to the Configuration  
 To begin, add your antenna to the antenna list in the `hw_config.py` file.  
