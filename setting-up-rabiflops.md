@@ -1,68 +1,46 @@
-## Step-by-Step Guide to Configuring RabiFlops for Autocalibration
+# Step-by-Step Guide to Configuring RabiFlops for Autocalibration
 
-### 3. Estimating Antenna Efficiency (Optional)
-If you need an initial estimation of the antenna efficiency, use a **pick-up coil** placed inside your solenoid RF coil.  
+## 1. Estimating Antenna Efficiency (Optional)
+
+To get an initial estimate of the antenna efficiency, you can use a **pick-up coil** placed inside your solenoid RF coil.
 
 **Important Notes:**  
-- You must know the pick-up loop area and the number of turns.  
-- In this example, I use a 2-turn pick-up loop with a diameter of 1.6 cm (illustrated below).  
+- The pick-up loop area and number of turns must be known.  
+- In this example, a 2-turn pick-up loop with a diameter of 1.6 cm is used (see illustration below).  
 
 ![](images/rabiflops_02.png)
 
-Follow these steps to measure the S21 parameter using a VNA (Vector Network Analyzer):  
-1. Tune and match your solenoid RF coil to 50 Ohms at the desired frequency. The RF coil must be inside your scanner.  
-2. Connect the solenoid to **Port 1** of the VNA.  
-3. Connect the pick-up loop to **Port 2** of the VNA.  
-4. Measure the **S21** parameter.  
+### Measuring S21 with a VNA
 
-The figure below illustrates the setup:  
+1. Tune and match your solenoid RF coil to 50 Ω at the desired frequency. Ensure the coil is inside your scanner.  
+2. Connect the solenoid to **Port 1** of the Vector Network Analyzer (VNA).  
+3. Connect the pick-up loop to **Port 2** of the VNA.  
+4. Measure the **S21** parameter.
+
+The setup is illustrated below:  
 
 ![Measurement Setup](images/rabiflops_01.png)
 
-The RF solenoid efficiency ($\varepsilon$) can be estimated using:
+### Estimating RF Solenoid Efficiency
+
+The RF solenoid efficiency ($\varepsilon$) can be estimated as:
 
 $$
 \varepsilon = \frac{\sqrt{2} \cdot R_L}{2\pi \cdot f \cdot n \cdot S} \cdot S_{21}
 $$
 
 Where:  
-- $R_L$ is the load resistance (50 Ω).  
-- $n$ is the number of turns of the pick-up loop.  
-- $S$ is the surface area of the pick-up loop.  
-- $S_{21}$ is the transmission coefficient (in linear scale).  
+- $R_L$ is the load resistance (50 Ω)  
+- $n$ is the number of turns of the pick-up loop  
+- $S$ is the surface area of the pick-up loop  
+- $S_{21}$ is the transmission coefficient (linear scale) 
 
-### 1. Adding a New Antenna to the Configuration  
-To begin, add your antenna to the antenna list in the `hw_config.py` file.  
-
-**Assumptions:**  
-- The antenna is already connected to the scanner.  
-- The antenna’s efficiency is unknown.  
-- The antenna is properly tuned to the desired frequency and matched to 50 Ohms.
+Once you have your first rough estimation of the RF coil efficiency, add a new coil to the `RF` tab of the session window.
 
 ---
 
-### 2. Selecting the RabiFlops Sequence  
-From the **Custom** tab, select the `RabiFlops` sequence from the sequence list.
+## 3. Selecting the RabiFlops Sequence  
+In the Main window, select the `RabiFlops` sequence from the sequence list in the `Custom` tab.
 
 If you have a prior estimate of the antenna efficiency, it can help determine appropriate input parameters for the sequence.  
-
----
-
-
----
-
-### 4. Measuring the S21 Parameter  
-Follow these steps to measure the S21 parameter using a VNA (Vector Network Analyzer):  
-1. Tune and match your solenoid RF coil to 50 Ohms at the desired frequency.  
-2. Connect the solenoid to **Port 1** of the VNA.  
-3. Connect the pick-up loop to **Port 2** of the VNA.  
-4. Measure the **S21** parameter.  
-
-The figure below illustrates the setup:  
-
-![Measurement Setup](images/rabiflops_01.png)
-
----
-
-### 5. Calculating RF Solenoid Efficiency  
 
