@@ -37,7 +37,7 @@ from marge import main
 main.MaRGE()
 ```
 
-## Instal MaRGE from source
+## Install MaRGE from source
 1. Clone MaRGE repository into the desired folder:
    ```sh
    git clone --branch pypi_integration --single-branch https://github.com/josalggui/MaRGE.git
