@@ -1,28 +1,79 @@
-### Step-by-Step Tutorial for Configuring the Localizer Sequence
+# Step-by-Step Tutorial for Configuring the Localizer Sequence
 
-The Localizer sequence is a crucial step in imaging, designed to provide a quick overview of the field of view (FOV) with low resolution. Follow these steps to set up and use the Localizer sequence effectively:
+The **Localizer** sequence provides a quick, low-resolution overview of the field of view (FOV) and is typically the first imaging step. Follow the instructions below to configure and run the Localizer sequence effectively.
 
-#### Step 1: Select the Localizer Sequence
-1. Open main window of MaRGE and navigate to the `Custom` tab.
-2. From the sequence list, select `Localizer`.
+---
 
-#### Step 2: Configure the Localizer Sequence
-1. Adjust the parameters of the Localizer sequence to match your requirements. Ensure you consider the specific needs of your imaging study when setting these parameters.
+## Step 1: Select the Localizer Sequence
 
-#### Step 3: Set the Orientation Inputs
-1. Go to the `Others` tab.
-2. Locate the `Planes` inputs section. This parameter consists of a list of three elements, each representing a different orientation (sagittal, coronal, and axial).
-3. Set each element to either 0 or 1:
-   - 1 indicates you want to acquire that orientation.
-   - 0 indicates you do not want to acquire that orientation.
-   - For example, setting `Planes` to [1, 1, 0] means you will acquire only the sagittal and coronal orientation.
+1. Open the main window of MaRGE and navigate to the **Custom** tab.  
+2. From the sequence list, select **Localizer**.
 
-#### Step 4: Save the Localizer Sequence Configuration
-1. In the Sequence toolbar, find and click the `Save for Calibration` button <img src="images/save_for_calibration.png" alt="Save for Calibration Button" width="15" height="15">.
+---
 
-#### Step 5: Use the Localizer Sequence
-1. After saving the configuration, click the `Localizer` button <img src="images/localizer_button.png" alt="Save for Calibration Button" width="15" height="15">.
-2. This action will place one Localizer sequence into the history list for each selected orientation (as set in the `Others` tab).
-3. The system will then efficiently acquire the required Localizer data based on your specifications.
+## Step 2: Configure the Localizer Sequence
 
-By following these steps, you can ensure that the Localizer sequence is properly configured and utilized, allowing you to obtain the necessary preliminary imaging data efficiently.
+1. Adjust the Localizer parameters according to your imaging requirements.  
+   Be sure to consider the needs of your study when selecting FOV, resolution, and timing parameters.
+
+---
+
+## Step 3: Set the Orientation Inputs
+
+1. Switch to the **Others** tab.  
+2. Locate the **Planes** input. This parameter is a list of three elements corresponding to:  
+   - Sagittal  
+   - Coronal  
+   - Axial  
+3. Set each element to **0** or **1**:  
+   - **1** = acquire this orientation  
+   - **0** = skip this orientation  
+4. Example:  
+   - Setting `Planes` to **[1, 1, 0]** will acquire sagittal and coronal views only.
+
+---
+
+## Step 4: Set the Readout Direction (Positive or Negative)
+
+1. Go to the **Others** tab.  
+2. Find the **RD direction** input. This parameter is a list of three elements corresponding to:  
+   - Readout sign for the sagittal image  
+   - Readout sign for the coronal image  
+   - Readout sign for the axial image  
+3. Set each element to **1** or **-1**:  
+   - **1** = use a positive readout gradient  
+   - **-1** = use a negative readout gradient  
+4. Example:  
+   - Setting `RD direction` to **[1, 1, -1]** acquires sagittal and coronal images with a positive readout gradient and axial with a negative readout gradient.
+
+---
+
+## Step 5: Set the Readout Axis
+
+1. In the **Others** tab, locate the **RD axis** input.  
+2. This parameter is also a list of three elements corresponding to:  
+   - Readout axis for the sagittal image  
+   - Readout axis for the coronal image  
+   - Readout axis for the axial image  
+3. Set each element to **0**, **1**, or **2**:  
+   - **0** = x-axis  
+   - **1** = y-axis  
+   - **2** = z-axis  
+4. Example:  
+   - Setting `RD axis` to **[0, 1, 2]** uses the x-axis for sagittal readout, y-axis for coronal, and z-axis for axial.
+
+## Step 6: Save the Localizer Configuration
+
+1. In the Sequence toolbar, click the **Save for Calibration** button <img src="images/icons/favouriteParameters.png" alt="Save for Calibration Button" width="15" height="15"> to save your settings.
+
+---
+
+## Step 7: Run the Localizer Sequence
+
+1. Click the **Localizer** button <img src="images/icons/localizer-light.png" alt="Localizer Button" width="15" height="15">.  
+2. A Localizer sequence will be added to the history list **for each orientation** selected in the *Planes* parameter.  
+3. The system will then acquire the requested Localizer images efficiently based on your configuration.
+
+---
+
+By completing these steps, you ensure that the Localizer sequence is properly set up and executed, providing the essential preliminary imaging overview for your study.

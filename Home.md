@@ -19,7 +19,7 @@ Please, note that the wiki and the webpage are under development.
 ### [Multichannel Notes (NEW!)](https://github.com/josalggui/MaRGE/wiki/Multichannel-notes)
 ### [Setting up a Red Pitaya (Old)](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya)
 ### [Setting up MaRGE (Old)](https://github.com/josalggui/MaRGE/wiki/Setting-up-MaRGE)
-### [Toolbars](https://github.com/josalggui/MaRGE/wiki/Toolbars)
+### [Toolbars (Old)](https://github.com/josalggui/MaRGE/wiki/Toolbars)
 ### [Run custom sequences](https://github.com/josalggui/MaRGE/wiki/Run-custom-sequences)
 ### [Protocols](https://github.com/josalggui/MaRGE/wiki/Protocols)
 ### [Create your own sequence (no longer under maintenance)](https://github.com/josalggui/MaRGE/wiki/Create-your-own-sequence)
