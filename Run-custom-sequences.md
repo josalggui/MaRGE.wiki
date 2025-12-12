@@ -1,44 +1,100 @@
 ## Step-by-Step Tutorial for Running a Custom Sequence
 
-Running a custom sequence within the GUI involves several steps to ensure a smooth workflow and accurate data acquisition:
+Running a custom sequence in the GUI involves several steps to ensure a smooth workflow and reliable data acquisition.
 
-### Step 1: Prerequisite - Autocalibration and Localizer
-- **Perform Autocalibration and Localizer**: Before running a custom sequence, complete the `Autocalibration` <img src="images/autocalibration_button.png" alt="Autocalibration" width="15" height="15">
-and `Localizer` <img src="images/localizer_button.png" alt="Save for Calibration Button" width="15" height="15"> processes.
+---
 
-### Step 2: Localizer Completion
-- **Console Message**: Once the Localizer sequence is finished, a message will appear in the console (7), and the item corresponding to the localizer in the waiting list will update with its full name.
-- **View Image**: 
-  - **Left Double-Click**: To view the image, left double-click on the corresponding item in the waiting list.
-  - **Right-Click Menu**: For viewing multiple images, use the right-click menu.
-- **Adjust FOV**: 
-  - In the image widget, click the FOV button to display a square representing the FOV for the next image. Adjust the size, position, and angle (under development) using the mouse.
-  - **Automatic Update**: The corresponding values in the sequence list will automatically update. It's recommended to adjust the FOV this way to ensure it applies to all sequences.
-  - **Manual Entry**: Typing FOV values directly in the text box will only affect the selected sequence.
+### Step 1: Prerequisite — Autocalibration and Localizer
+
+Before running any custom sequence, complete both:
+
+- **Autocalibration** <img src="images/icons/calibration-light.png" alt="Autocalibration" width="15" height="15">
+
+- **Localizer** <img src="images/icons/localizer-light.png" alt="Localizer" width="15" height="15">
+
+These steps ensure the system is fully prepared for accurate imaging.
+
+---
+
+### Step 2: After Localizer Completion
+
+- **Console Notification**: When the Localizer finishes, a message appears in the console, and the corresponding item in the waiting list updates to its full name.  
+- **View Images**:  
+  - **Left Double-Click** the item in the waiting list to view the image.  
+  - **Right-Click Menu** to conveniently browse multiple images.  
+- **Adjust the FOV**:  
+  - In the image widget, click the **FOV** button to display a square representing the FOV of the *next* image.  
+  - Resize or reposition the FOV using the mouse.  
+  - **Automatic Update**: All related FOV fields in the sequence list update automatically. This is the recommended method.  
+  - **Manual Input**: Entering FOV values directly in the text box affects **only** the selected sequence.
+
+---
 
 ### Step 3: Sequence Selection and Modification
-- **Select Sequence**: Choose an image sequence (RARE, GRE, or PETRA).
-- **Modify Parameters**: Adjust the sequence parameters as needed to fit your imaging requirements.
+
+1. Select the desired imaging sequence (e.g., **RARE**, **RarePyPulseq**, **RareDoubleImage**, **GRE**, **PETRA**).  
+2. Adjust parameters to meet the requirements of your specific imaging task.
+
+---
 
 ### Step 4: Running the Sequence
-- **Run or Queue Sequence**:
-  - **Acquire Button** <img src="images/acquire_button.png" width="15" height="15">: Click the `Acquire` button to run the sequence immediately (this will freeze the GUI until the sequence completes).
-  - **Sequence to List Button** <img src="images/sequence_to_list_button.png" width="15" height="15">: Use the `Sequence to List` button to add the sequence to the waiting list. This allows you to continue programming the next image while others are being acquired. This is the best way to run a sequence.
-- **Completion Message**: When the sequence finishes, a message will appear in the console. You can then view the results in the image area.
 
-### Sequence Parameters Categories
-1. **RF**: Parameters related to the RF signal, such as pulse amplitude, frequency, or duration.
-2. **Image**: Parameters related to the image, such as the field of view or matrix size.
-3. **Sequence**: Parameters related to contrast, such as echo time or repetition time.
-4. **Others**: Other relevant parameters, such as gradient rise time or dummy pulses.
+You can run a sequence in two ways:
+
+- **Acquire Button** <img src="images/icons/acquire.png" width="15" height="15"> Runs the sequence immediately. The GUI will freeze until the acquisition finishes.
+
+- **Sequence to List Button** <img src="images/icons/clipboard-list-check.png" width="15" height="15"> Adds the sequence to the waiting list, allowing you to continue setting up additional images while others are being acquired. *This is the preferred method.*
+
+A completion message will appear in the console when the sequence is done, and the resulting images will be displayed.
+
+---
+
+### Sequence Parameter Categories
+
+1. **RF** — Pulse amplitude, duration, frequency, and related RF settings.  
+2. **Image** — Field of view, resolution, and matrix size.  
+3. **Sequence** — Contrast parameters such as TE, TR, and echo train settings.  
+4. **Others** — Additional controls, including gradient rise times, dummy pulses, and auxiliary settings.
+5. **Tyger** — (NEW) Tools related to reconstruction and Tyger.
+---
 
 ### File Management
-- **Automatic Save**: Each time a sequence is run, it saves a file in ***experiments/parameterization/SequenceName_last_parameters.csv***.
-  - **Session Continuity**: When you initialize the GUI, it loads parameters from these files to continue the session where it left off.
-- **Generated Files**: Running a sequence creates four files in ***experiments/acquisitions*** inside the session folder:
-  1. **Raw Data File**: A .mat file named ***SequenceName.year.month.day.hour.minutes.seconds.milliseconds.mat*** containing inputs, outputs, and other useful variables.
-  2. **Input Parameters File**: A .csv file named ***SequenceNameInfo.year.month.day.hour.minutes.seconds.milliseconds.csv***. This file can be used to repeat an experiment by loading the parameters into the corresponding sequence using the ***Sequence/Load Parameters*** menu.
-  3. **Dicom File**: A .dcm file in Dicom Standard 3.0 format.
-  4. **ISMRMRD File**: A .ismrmrd file (coming soon).
 
-By following these steps, you ensure a well-organized and efficient workflow when running custom sequences within MaRGE, leading to accurate and reliable data acquisition.## Step-by-Step Tutorial for Running a Custom Sequence
+Each time a sequence is executed, several files are automatically created to ensure reproducibility and proper record-keeping.
+
+#### **Automatic Parameter Save**
+A `.csv` file is stored in:  
+**experiments/parameterization/SequenceName_last_parameters.csv**
+
+- These files allow the GUI to reload the last-used parameters at startup for session continuity.
+
+#### **Generated Files**
+Running a sequence produces four files inside the session folder under:  
+**experiments/acquisitions**
+
+1. **Raw Data File** (`.mat`)  
+   - Contains inputs, outputs, and auxiliary variables.  
+   - Filename format:  
+     `SequenceName.YYYY.MM.DD.HH.mm.ss.mmm.mat`
+
+2. **Input Parameters File** (`.csv`)  
+   - Filename format:  
+     `SequenceNameInfo.YYYY.MM.DD.HH.mm.ss.mmm.csv`  
+   - Can be reloaded using **Sequence → Load Parameters** to repeat an experiment.
+
+3. **DICOM File** (`.dcm`)  
+   - Saved in DICOM Standard 3.0 format.
+
+4. **NIFTY File** (`.nii`)
+   - Saved in NIFTY format.
+
+5. **ISMRMRD File** (`.ismrmrd`)  
+   - *Coming soon.*
+
+6. A copy of the hardware configuration files
+
+---
+
+By following these steps, you can run custom sequences efficiently and confidently, ensuring accurate acquisition and well-organized data management within MaRGE.
+
+
