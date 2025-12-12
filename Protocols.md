@@ -1,48 +1,64 @@
-## Step-by-Step Tutorial for Creating a Protocol in MaRGE
+## Step-by-Step Guide to Creating a Protocol in MaRGE
 
-MaRGE allows you to run predefined protocols, which are collections of sequences with set parameters. This feature helps streamline your experimental workflows. Here's how to create and manage protocols:
+MaRGE allows you to run **predefined protocols**, which are collections of sequences with preset parameters. Protocols help streamline and standardize your experimental workflows. Follow these steps to create and manage them:
+
+---
 
 ### Creating a New Protocol
 
-1. **Click the `New Protocol` Button** <img src="images/new_protocol_button.png" width="15" height="15">: 
-   - This action opens a dialog box where you can enter the name of the new protocol.
+1. **Click the `New Protocol` button** <img src="images/icons/addProtocol.png" width="15" height="15">  
+   This opens a dialog where you can enter a name for the new protocol.
 
-2. **Save in the Protocols Folder**:
-   - Protocols must be created in the ***protocols*** folder.
-   - Once created, the protocol will appear in the protocol list in the `Protocols` tab.
+2. **Save in the `protocols` folder**  
+   - All protocols must be stored in the `protocols` directory.  
+   - After saving, the protocol will appear in the list under the **Protocols** tab.
+
+---
 
 ### Adding Sequences to the Protocol
 
-1. **Select a Sequence**:
-   - Go to the `Custom` tab and select a sequence from the sequence list.
+1. **Select a sequence**  
+   Navigate to the **Custom** tab and choose a sequence from the list.
 
-2. **Customize Sequence Parameters**:
-   - Adjust the sequence parameters as needed for the protocol.
+2. **Customize sequence parameters**  
+   Adjust the parameters to match the requirements of your protocol.
 
-3. **Switch to the Protocol Tab**:
-   - Navigate to the `Protocol` tab and select the desired protocol.
+3. **Switch to the Protocol tab**  
+   Select the protocol you want to edit.
 
-4. **Add Sequence**:
-   - Click the `Add Sequence` button <img src="images/add_sequence_button.png" width="15" height="15">.
+4. **Add the sequence** <img src="images/icons/addSequence.png" width="15" height="15">  
+   Click the `Add Sequence` button.
 
-5. **Enter Sequence Name**:
-   - In the dialog box that appears, enter the name of the sequence as you’d like it to be displayed in the `Protocol` tab.
+5. **Name the sequence**  
+   Enter the name as you want it displayed in the **Protocol** tab.
+
+---
 
 ### Executing Sequences from the Protocol
 
-- **Double-Click to Execute**:
-  - To run sequences from the protocol, double-click on the desired sequence to add it to the waiting list.
+- **Double-click a sequence** to add it to the waiting list and execute it.
 
-### Removing Sequences from Protocols
+---
 
-- **Right-Click and Delete**:
-  - Right-click on the sequence in the protocol and select `Delete`.
-  - Alternatively, click the `Delete Sequence` button <img src="images/delete_sequence_button.png" width="15" height="15"> and choose the sequence to remove.
+### Removing Sequences from a Protocol
 
-### Deleting Protocols
+- **Right-click → Delete**  
+  Right-click the sequence in the protocol and select **Delete**.
 
-- **Delete Protocol**:
-  - Click the `Delete Protocol` button <img src="images/delete_protocol_button.png" width="15" height="15">.
-  - In the dialog box, select the protocol you wish to delete.
+- **Or use the `Delete Sequence` button** <img src="images/icons/deleteSequence.png" width="15" height="15"> Select the sequence you want to remove.
 
-By following these steps, you can efficiently create, manage, and execute protocols within MaRGE, tailoring your experimental workflows to meet specific needs.
+---
+
+### Deleting a Protocol
+
+- Click the **`Delete Protocol`** button <img src="images/icons/deleteProtocol.png" width="15" height="15">  
+- In the dialog, choose the protocol you wish to delete.
+
+---
+
+### Notes
+
+- In the current version of MaRGE, protocols use the **FOV defined in the session window**.  
+- To run a sequence from a protocol with a **custom FOV**:  
+  1. Right-click the sequence and load its parameters.  
+  2. Go to the **Custom** tab and modify the FOV as needed.
