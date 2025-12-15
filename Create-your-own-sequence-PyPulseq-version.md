@@ -252,7 +252,7 @@ return self.runBatches(waveforms,
                        )
 ```
 
-More info about `runBatches` method can be found [here](https://github.com/josalggui/MaRGE/wiki/others/runBatches).
+More info about `runBatches` method can be found [here](https://github.com/josalggui/MaRGE/wiki/runBatches).
 
 
 
