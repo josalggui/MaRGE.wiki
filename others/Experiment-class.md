@@ -1,11 +1,5 @@
 # Experiment Class Documentation
 
-**Author:** J.M. Algarín  
-**Date:** February 3rd, 2022  
-**Affiliation:** MRILAB @ i3M  
-
----
-
 ## Overview
 
 The `Experiment` class is a custom extension of the base `Experiment` class provided by the `marge.marcos.marcos_client.experiment` module. It adds MaRGE-specific functionality and hardware-aware behavior, particularly accounting for oversampling and ADC scaling defined in the hardware configuration.
