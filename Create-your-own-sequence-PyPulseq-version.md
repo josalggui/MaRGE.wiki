@@ -90,7 +90,7 @@ self.mapVals['bw_MHz'] = bw
 self.mapVals['sampling_period_us'] = sampling_period
 ```
 
-More information about `experiment_gui` class [here](https://github.com/josalggui/MaRGE/wiki/others/Experiment-class).
+More information about `experiment_gui` class [here](https://github.com/josalggui/MaRGE/wiki/Experiment-class).
 
 ## Step 5: Define the sequence blocks
 
