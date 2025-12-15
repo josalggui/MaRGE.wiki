@@ -18,12 +18,12 @@ Please, note that the wiki and the webpage are under development.
 ### 6. [Setting up localizer](https://github.com/josalggui/MaRGE/wiki/Setting-up-localizer)
 ### 7. [Run custom sequences](https://github.com/josalggui/MaRGE/wiki/Run-custom-sequences)
 ### 8. [Protocols](https://github.com/josalggui/MaRGE/wiki/Protocols)
+### 9. [Create your own sequence - PyPulseq version](https://github.com/josalggui/MaRGE/wiki/Create-your-own-sequence-PyPulseq-version)
 ### [Multichannel Notes (NEW!)](https://github.com/josalggui/MaRGE/wiki/Multichannel-notes)
 ### [Setting up a Red Pitaya (Old)](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya)
 ### [Setting up MaRGE (Old)](https://github.com/josalggui/MaRGE/wiki/Setting-up-MaRGE)
 ### [Toolbars (Old)](https://github.com/josalggui/MaRGE/wiki/Toolbars)
 ### [Create your own sequence (no longer under maintenance)](https://github.com/josalggui/MaRGE/wiki/Create-your-own-sequence)
-### [Create your own sequence - PyPulseq version](https://github.com/josalggui/MaRGE/wiki/Create-your-own-sequence-PyPulseq-version)
 ### [Sequences](https://github.com/josalggui/MaRGE/wiki/Sequences)
 ### Image postprocessing
 ### [Raw Data structure](https://github.com/josalggui/MaRGE/wiki/Raw-Data-structure)
