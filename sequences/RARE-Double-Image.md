@@ -4,7 +4,52 @@ This sequence runs a RARE protocol to get two different images corresponding to 
 
 ## Parameters
 
-This sequence inherits from RARE sequence, so it contains all the parameters provided by RARE
+- **Sequence name**: Name of the sequence. Default is `RareDoubleImage`.  
+- **To MaRGE**: Set to `True` to send the acquired data to MaRGE.  
+- **Number of scans**: The number of scans to average for improving image quality. More scans lead to a higher SNR.  
+- **Larmor frequency offset (kHz)**: Frequency offset in kHz from the calibrated Larmor frequency (stored in `configs/hw_config.py`).  
+- **Excitation flip angle (º)**: The flip angle for the excitation pulse.  
+- **Refocusing flip angle (º)**: The flip angle for the refocusing pulse.  
+- **RF excitation time (µs)**: Duration of the excitation RF pulse in microseconds.  
+- **RF refocusing time (µs)**: Duration of the refocusing RF pulse in microseconds.  
+- **Echo spacing (ms)**: Time between echoes in milliseconds.  
+- **Pre-excitation time (ms)**: Time between a 90º pulse and the excitation pulse in milliseconds. Set to 0 to skip this RF pulse.  
+- **Inversion time (ms)**: Time between the 180º pulse and the excitation pulse in milliseconds. Set to 0 to skip this RF pulse.  
+- **Repetition time (ms)**: Time between excitations in milliseconds.  
+- **FOV[x, y, z] (cm)**: Defines the field of view along the x, y, and z axes of the scanner in centimeters.  
+- **dFOV[x, y, z] (mm)**: Displacement of the field of view from the center of the previously selected image in millimeters.  
+- **nPoints[rd, ph, sl]**: Matrix size along readout (rd), phase (ph), and slice (sl) directions.  
+- **Echo train length**: The number of echoes acquired per repetition.  
+- **Acquisition time (ms)**: The total acquisition window duration in milliseconds.  
+- **Axes [rd, ph, sl]**: Defines the axis for readout, phase, and slice directions. For example, `[2, 1, 0]` means z is for readout, y for phase, and x for slice.  
+- **Sweep mode**: Select phase acquisition order:
+  - `0` -> From -kmax to kmax  
+  - `1` -> From 0 to kmax  
+  - `2` -> From kmax to 0  
+- **Rd gradient time (ms)**: Duration of the readout gradient in milliseconds. Recommended to be slightly longer than the acquisition time.  
+- **Rd dephasing time (ms)**: Duration of the dephasing readout gradient in milliseconds.  
+- **Ph gradient time (ms)**: Duration of phase and slice gradient pulses for de-phasing and re-phasing.  
+- **Rd preemphasis**: Factor by which the de-phasing readout gradient is multiplied to center the echoes.  
+- **RF phase (º)**: The phase of the excitation RF pulse in degrees.  
+- **Dummy pulses**: The number of dummy pulses used to reach a steady state.  
+- **Noise acquisitions**: Number of noise acquisitions for system calibration.  
+- **Shimming**: Offset applied to the three gradient axes for field uniformity correction.  
+- **Partial Fourier fraction**: A fraction between 0.5 and 1 to select the portion of slices to acquire.  
+- **Unlock image orientation**: Set to `1` to show images in their raw orientation or `0` for the standard scanner orientation.  
+- **Full plot**: Set to `True` to plot odd and even images separately.  
+- **Filling method**: Select the reconstruction filling method:
+  - `ZP`: Zero Padding  
+  - `POCS`: Projection Onto Convex Sets  
+- **Input echoes to Tyger**: Specify which echoes to send for Tyger denoising (`odd`, `even`, or `all`).  
+- **Tyger denoising**: Enable Tyger-specific denoising (SNRAware). (`0`: Disabled, `1`: Enabled)  
+- **Distortion correction**: Enable distortion correction using a B0 map acquired with SPDS. (`0`: Disabled, `1`: Enabled)  
+- **Reconstruction type**: Type of reconstruction to perform (`cp` or `artpk`).  
+- **Bo Fit file**: Path to the Bo Fit file inside the `[b0_maps]` folder.  
+- **Rd direction**: Set the readout direction to positive (`1`) or negative (`-1`).  
+- **Oversampling factor**: Factor applied during readout to oversample the signal.  
+- **Decimation factor**: Factor applied to decimate acquired data.  
+- **Add RD points**: Number of additional readout points to avoid CIC and FIR filter artifacts.  
+
   
 ## Outputs
 The analysis generates the following outputs:
