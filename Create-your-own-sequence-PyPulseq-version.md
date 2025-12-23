@@ -4,7 +4,7 @@ Starting with version **v0.6.0**, MaRGE allows users to implement custom MRI seq
 Writing sequences compatible with MaRGE follows a structure similar to the `mriBlankSeq` framework.
 All sequences still inherit from `mriBlankSeq`, which now provides methods to convert PyPulseq sequences into `mriBlankSeq` arrays.
 
-A ready-to-use sequence template is available at *marge/seq/seq_template.py*
+Sequence script must be saved in *marge/seq* folder. A ready-to-use sequence template is available at *marge/seq/seq_template.py*
 
 This template includes instructions for making your sequence compatible with **MaRGE**, allowing it to be executed directly from the graphical user interface (GUI).
 
@@ -14,7 +14,7 @@ The overall structure remains the same as in the standard `mriBlankSeq` framewor
 - `sequenceTime`
 - `sequenceAtributes`
 - `sequenceRun`
-- `sequenceAnalysis`
+- `sequenceAnalysis` (optional if a standalone analysis is created)
 
 The primary difference is in the `sequenceRun` method, where the sequence is implemented using **PyPulseq**.
 
@@ -241,14 +241,16 @@ This approach ensures that long sequences are safely split into hardware-compati
 ## Step 8: Run the batches
 
 This step executes the batches and retrieves the acquired data.
-The oversampled data will be available in `self.mapVals['data_over']`.
+The oversampled data will be available in `self.mapVals['data_over']`, and the decimated data in `self.mapVals['data_decimated`
 
 ```python
-waveforms, n_readouts = createBatches()
-return self.runBatches(waveforms,
-                       n_readouts,
+waveforms, n_readouts, n_adc = createBatches()
+return self.runBatches(waveforms=waveforms,
+                       n_readouts=n_readouts,
+                       n_adc=n_adc,
                        frequency=hw.larmorFreq,  # MHz
-                       bandwidth=bw_ov  # MHz
+                       bandwidth=bw,  # MHz
+                       decimate='Normal',
                        )
 ```
 
