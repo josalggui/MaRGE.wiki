@@ -8,9 +8,9 @@ Running a custom sequence in the GUI involves several steps to ensure a smooth w
 
 Before running any custom sequence, complete both:
 
-- **Autocalibration** <img src="images/icons/calibration-light.png" alt="Autocalibration" width="15" height="15">
+- **Autocalibration** <img src="images/icons/calibration-light.png" alt="Autocalibration" width="15" height="15"> (Required)
 
-- **Localizer** <img src="images/icons/localizer-light.png" alt="Localizer" width="15" height="15">
+- **Localizer** <img src="images/icons/localizer-light.png" alt="Localizer" width="15" height="15"> (Recommended)
 
 These steps ensure the system is fully prepared for accurate imaging.
 
