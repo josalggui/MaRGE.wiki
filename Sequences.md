@@ -10,6 +10,8 @@ This section shows a description of the different input parameters for sequences
 ### [RabiFlops](https://github.com/josalggui/MaRGE/wiki/RabiFlops)
 ### [AutoTuning](https://github.com/josalggui/MaRGE/wiki/AutoTuning)
 ### [Sweep](https://github.com/josalggui/MaRGE/wiki/Sweep)
+### [TSE](https://github.com/josalggui/MaRGE/wiki/TSE)
 ### [RARE PyPulseq](https://github.com/josalggui/MaRGE/wiki/RARE_PyPulseq)
 ### [RARE Double Image](https://github.com/josalggui/MaRGE/wiki/RARE-Double-Image)
 ### [Localizer](https://github.com/josalggui/MaRGE/wiki/Localizer)
+
