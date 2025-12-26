@@ -1,161 +1,161 @@
 # MRI Sequence Documentation: Turbo Spin Echo (TSE)
 
-## Overview
-The Turbo Spin Echo (TSE) sequence is designed to acquire a train of spin echoes following a single excitation pulse.
-It is primarily used for **T2 relaxation measurements**, where signal decay across the echo train is analyzed to estimate T2 values.
+## Description
 
-The sequence repeatedly applies refocusing RF pulses after excitation, generating multiple echoes at increasing echo times.
+The Turbo Spin Echo (TSE) sequence acquires a train of spin echoes following a
+single excitation pulse. A refocusing RF pulse is applied before each echo,
+allowing multiple echoes to be collected within a single repetition time (TR).
+The echo amplitudes decay along the echo train due to transverse relaxation
+effects.
 
-![RARE](../images/tse.png)
+![](../images/tse.png)
 
-## Sequence Description
+Different phase cycling strategies (CP, CPMG, APCP, APCPMG) can be selected to
+control coherence pathways and echo stability.
 
-The TSE sequence acquires a one-dimensional signal or low-dimensional dataset by sampling multiple echoes within a single repetition.
-The signal intensity decay along the echo train reflects T2 relaxation effects.
+This implementation acquires a one-dimensional echo train without spatial
+encoding and is mainly used for relaxation measurements, signal characterization,
+and system validation.
 
-### Key Components of the Sequence:
-1. **Excitation and Refocusing Pulses**: A single excitation pulse is followed by a train of refocusing pulses.
-2. **Echo Train Acquisition**: Each refocusing pulse generates an echo, sampled at a fixed echo spacing.
-3. **Phase Cycling**: Multiple phase modes are supported to stabilize echo amplitudes and reduce artifacts.
+---
 
-### Sequence Steps:
-1. **Excitation**: An RF excitation pulse flips the magnetization into the transverse plane.
-2. **Refocusing Train**: A series of refocusing pulses generates echoes at regular time intervals.
-3. **Echo Sampling**: Each echo is sampled and stored to analyze signal decay.
-4. **Repetition**: The sequence is repeated according to the repetition time and number of scans.
+## Sequence Workflow
 
-## Parameters
+1. **Initialization**
+   - System shimming is applied.
+   - RF, timing, and acquisition parameters are configured.
 
-The following parameters control the behavior of the TSE sequence:
+2. **Excitation**
+   - A single RF excitation pulse tips magnetization into the transverse plane.
 
-- **Sequence name**: Name of the sequence. Default is `TSE`.  
-- **To MaRGE**: Set to `True` to send the acquired data to MaRGE.  
-- **Number of scans**: Number of repetitions to average for improved SNR.  
-- **Larmor frequency (MHz)**: Operating Larmor frequency of the scanner.  
-- **RF excitation amplitude (a.u.)**: Amplitude of the excitation RF pulse.  
-- **RF refocusing amplitude (a.u.)**: Amplitude of the refocusing RF pulses.  
-- **RF excitation time (µs)**: Duration of the excitation RF pulse.  
-- **RF refocusing time (µs)**: Duration of the refocusing RF pulses.  
-- **Echo spacing (ms)**: Time interval between consecutive echoes.  
-- **Repetition time (ms)**: Time between successive excitations.  
-- **Number of acquired points**: Number of readout samples acquired per echo.  
-- **Echo train length**: Number of echoes acquired after a single excitation.  
-- **Acquisition time (ms)**: Duration of the acquisition window for each echo.  
-- **Shimming**: Static field correction applied along the three gradient axes.  
-- **Echo observation**: Index of the echo to observe or emphasize during acquisition.  
-- **Phase mode**: Phase cycling scheme used during refocusing. Available options:
-  - `CP`
-  - `CPMG`
-  - `APCP`
-  - `APCPMG`
+3. **Echo Train**
+   - A refocusing RF pulse is applied before each echo.
+   - Echoes are separated by a fixed echo spacing (`echoSpacing`).
 
-### Important Notes:
-- The **echo train length (etl)** and **echo spacing** define the maximum echo time and directly impact T2 sensitivity.
-- Phase mode selection (e.g., **CPMG**) is critical for stable echo amplitudes and reliable T2 estimation.
-- Long repetition times are recommended to minimize T1 weighting.
+4. **Signal Acquisition**
+   - The received signal is gated and sampled around each echo.
+   - Oversampled data are acquired and digitally decimated.
 
-## SequenceRun and SequenceAnalysis
+5. **Averaging**
+   - If multiple scans are performed, signals are averaged to improve SNR.
 
-### sequenceRun:
-The `sequenceRun` method executes the excitation and refocusing pulse train, acquiring one echo per refocusing pulse.
-The acquisition is repeated based on the selected number of scans and repetition time.
+---
 
-### sequenceAnalysis
+## Input Parameters
 
-Once the data is acquired, `sequenceAnalysis` processes the echo train:
+The following parameters are configured by the user before running the TSE
+sequence. They control RF pulses, timing, acquisition, and system behavior.
 
-1. **Echo Extraction**: Individual echoes are separated based on acquisition timing.
-2. **Signal Analysis**: Echo amplitudes are analyzed as a function of echo time.
-3. **T2 Estimation**: Optional fitting of the signal decay to an exponential model to estimate T2 relaxation times.
-4. **Visualization**: Echo trains and decay curves may be plotted for inspection.
+- **Number of scans (`nScans`)**: Number of repetitions used to average the signal and improve SNR.  
+
+- **Repetition time (`repetitionTime`, ms)**: Time between consecutive excitations.  
+
+- **Echo spacing (`echoSpacing`, ms)**: Time interval between consecutive echoes in the echo train.  
+
+- **Echo train length (`etl`)**: Number of echoes acquired after a single excitation pulse.  
+
+- **Acquisition time (`acqTime`, ms)**: Duration of the readout window for each echo.  
+
+- **Phase mode (`phase_mode`)**: Phase cycling scheme applied to the refocusing RF pulses.
+Possible values: `"CPMG"`, `"CP"`, `"ACP"`, `"ACPMG"`
+
+- **Larmor frequency (`larmorFreq`, MHz)**: Resonance frequency of the spins.  
+
+- **RF excitation amplitude (`rfExAmp`, a.u.)**: Amplitude of the excitation RF pulse.  
+
+- **RF refocusing amplitude (`rfReAmp`, a.u.)**: Amplitude of the refocusing RF pulses.  
+
+- **RF excitation time (`rfExTime`, µs)**: Duration of the excitation RF pulse.  
+
+- **RF refocusing time (`rfReTime`, µs)**: Duration of the refocusing RF pulses.  
+
+- **Number of acquired points (`nPoints`)**: Number of sampled points per echo before oversampling.  
+
+- **Shimming (`shimming`)**: Offset applied to the gradient axes to improve field homogeneity.  
+
+---
 
 ## Output and Results
 
-The TSE sequence produces time-domain echo train data used to characterize transverse relaxation (T2).
-Instead of reconstructed images, the final output consists of echo amplitudes measured at different echo times,
-along with fitted relaxation parameters.
+The sequence produces a complex-valued signal containing the full echo train.
+Each echo corresponds to a different effective echo time and can be used to
+estimate transverse relaxation parameters.
 
-The sequence outputs:
-- The full acquired echo train signal  
-- Echo amplitude evolution versus echo time  
-- Monoexponential T2 fitting results  
-- Diagnostic plots for signal quality and fitting accuracy  
+During post-processing, the echo amplitudes are extracted and fitted to a
+monoexponential decay model to estimate **T2** and equilibrium magnetization.
 
-All relevant acquisition parameters, raw signals, and analysis results are stored in the `mapVals` dictionary
-and saved to disk for offline inspection and post-processing.
+All fitted parameters and processed signals are stored in the same `.mat` file
+together with the acquisition parameters.
 
 ---
 
 ## Raw Data
 
-- **acqTime**: Acquisition window duration for each echo (ms)
+The following variables are saved in the output `.mat` file.
 
-- **bw**: Acquisition bandwidth (MHz)
+- **seqName**: Sequence name.
 
-- **dataFull**:  
-  Complex-valued raw acquired signal before decimation and averaging.  
-  Includes all scans, echoes, and oversampled readout points.
+- **nScans**: Number of scans averaged.
 
-- **data**:  
-  Complex-valued signal after:
-  - FIR decimation  
-  - Zero-phase filtering  
-  - Averaging across scans  
-  Stored as a 1D array corresponding to the concatenated echo train.
+- **repetitionTime**: Repetition time (ms).
 
-- **echoSpacing**: Echo spacing (ms)
+- **echoSpacing**: Time between consecutive echoes (ms).
 
-- **etl**: Echo train length (number of echoes per repetition)
+- **etl**: Echo train length (number of echoes).
 
-- **fileName**: Saved raw data file name (`.mat`)
+- **acqTime**: Acquisition window per echo (ms).
 
-- **larmorFreq**: Larmor frequency (MHz)
+- **bw**: Acquisition bandwidth (Hz).
 
-- **nPoints**: Number of acquired points per echo (before oversampling)
+- **larmorFreq**: Larmor frequency (MHz).
 
-- **nScans**: Number of scans averaged
+- **rfExAmp**: RF excitation pulse amplitude (a.u.).
 
-- **repetitionTime**: Repetition time (ms)
+- **rfReAmp**: RF refocusing pulse amplitude (a.u.).
 
-- **rfExAmp**: Amplitude of the excitation RF pulse (a.u.)
+- **rfExTime**: RF excitation pulse duration (µs).
 
-- **rfExTime**: RF excitation pulse duration (µs)
+- **rfReTime**: RF refocusing pulse duration (µs).
 
-- **rfReAmp**: Amplitude of the refocusing RF pulse (a.u.)
+- **phase_mode**: Phase cycling mode for refocusing pulses.
 
-- **rfReTime**: RF refocusing pulse duration (µs)
+- **shimming**: Shimming values applied during the sequence.
 
-- **phase_mode**:  
-  Phase cycling mode used during the echo train.  
-  Options: `CP`, `CPMG`, `APCP`, `APCPMG`
+- **gradRiseTime**: Gradient rise time (µs).
 
-- **shimming**:  
-  Shimming offsets applied along the three gradient axes to improve field homogeneity
+- **gSteps**: Number of discrete gradient steps during ramp.
 
-- **scanTime**:  
-  Approximate total scan duration (minutes), computed as `repetitionTime x nScans / 60`
+- **dataFull**: Complex-valued acquired signal before decimation. Dimensions: `[nScans * etl * nPoints * oversamplingFactor]`
 
-- **signal_vs_time**:  
-  Full echo train signal as a function of time.  
-  `example`: `[time (ms), |signal|]` with shape `[etl × nPoints, 2]`
+- **data**: Decimated and scan-averaged complex signal containing the full echo
+  train. Dimensions: `[etl * nPoints]`
 
-- **echo_amplitude_vs_time**:  
-  Echo amplitude sampled at the center of each echo versus echo time.  
-  `example`: `[echo_time (ms), |signal|]` with shape `[etl, 2]`
+- **T21**: Estimated transverse relaxation time T2 (ms), obtained from
+  monoexponential fitting of echo amplitudes.
 
-- **sampledPoint**:  
-  Complex signal value at the center of the first echo.  
-  Used by the sweep framework for parameter optimization.
+- **M1**: Estimated equilibrium magnetization amplitude from the fit.
 
-- **T21**:  
-  Estimated transverse relaxation time T2 (ms) obtained from monoexponential fitting:  
-  `example`: `M(TE) = M0 · exp(-TE / T2)`
+- **sampledPoint**: Complex signal value sampled at the center of the first echo.
 
-- **M1**:  
-  Estimated initial magnetization amplitude (M₀) from the T2 fit
+- **signal_vs_time**: Time-domain representation of the full echo train.
+  Two-column array:
+  - column 1: time (ms)
+  - column 2: signal amplitude (mV)
+  - example shape: `[etl * nPoints, 2]`
 
-## **output**:  
-  List of plotting widgets generated during `sequenceAnalysis`, including:
-  - Echo amplitude vs echo time with monoexponential fit  
-  - Full echo train visualization  
-  Used for interactive and iterative execution modes.
+- **echo_amplitude_vs_time**: Echo amplitudes sampled at the echo center as a
+  function of echo time.
+  Two-column array:
+  - column 1: echo time (ms)
+  - column 2: echo amplitude (mV)
+  - example shape: `[etl, 2]`
+
+---
+
+## Notes
+
+- This sequence does not apply spatial encoding gradients.
+- Echo amplitudes are extracted at the center of each echo.
+- Relaxation fitting assumes a monoexponential decay model.
+- All fitted parameters are stored in the same `.mat` file as the acquisition
+  parameters to ensure full reproducibility.
