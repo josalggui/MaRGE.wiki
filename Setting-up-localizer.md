@@ -13,8 +13,9 @@ The **Localizer** sequence provides a quick, low-resolution overview of the fiel
 
 ## Step 2: Configure the Localizer Sequence
 
-1. Adjust the Localizer parameters according to your imaging requirements.  
-   Be sure to consider the needs of your study when selecting FOV, resolution, and timing parameters.
+1. Adjust the Localizer parameters according to your imaging requirements.
+2. Be sure to consider the needs of your study when selecting FOV, resolution, and timing parameters.
+3. When selecting the FoV, remember it must be at the center. Do not displace the FoV.
 
 ---
 
