@@ -3,9 +3,9 @@
 ## Overview
 This sequence is designed to acquire 3D images using the Rapid Acquisition with Relaxation Enhancement (RARE) technique.
 The sequence involves multiple echo trains.
-The acquisition process includes noise measurement before each excitation to ensure optimal signal-to-noise ratio (SNR). 
+The acquisition process includes noise measurement before each excitation to ensure optimal signal-to-noise ratio (SNR).
 
-![](../images/RARE_1.png)
+![](/images/RARE_1.png)
 
 ## Sequence Description
 
