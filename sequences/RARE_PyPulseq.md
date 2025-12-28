@@ -5,7 +5,7 @@ This sequence is designed to acquire 3D images using the Rapid Acquisition with 
 The sequence involves multiple echo trains.
 The acquisition process includes noise measurement before each excitation to ensure optimal signal-to-noise ratio (SNR). 
 
-![RARE](../images/RARE_1.png)
+![](/images/RARE_1.png)
 
 ## Sequence Description
 
