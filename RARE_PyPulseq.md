@@ -13,17 +13,6 @@ The sequence generates 3D images by acquiring data in the k-space for all three 
 The scan is repeated multiple times and averaged to improve image quality.
 The acquisition involves both a pre-excitation and inversion recovery pulse, with refocusing pulses interleaved in each repetition.
 
-### Key Components of the Sequence:
-1. **Noise Measurement**: A noise measurement is performed before each excitation to estimate the baseline noise level.
-2. **Matrix Size**: The matrix size must be even for all directions (readout, phase, slice).
-
-### Sequence Steps:
-1. **Excitation and Refocusing**: Each scan starts with an excitation RF pulse, followed by one or more refocusing pulses to generate echoes.
-The angle of excitation and refocusing pulses can be adjusted to optimize image contrast.
-2. **Echo Train Acquisition**: The sequence acquires multiple echoes per repetition, and the length of the echo train is user-configurable.
-3. **Phase Encoding and Readout**: The sequence uses phase encoding for spatial localization in the phase direction,
-while the readout gradient determines the k-space sampling along the readout direction.
-
 ## Input Parameters
 
 The following parameters are defined by the user before running the **3D RARE (Rapid Acquisition with Relaxation Enhancement)** sequence. They control RF pulses, timing, k-space traversal, geometry, and reconstruction options.
@@ -150,37 +139,30 @@ The following parameters are defined by the user before running the **3D RARE (R
 - **B₀ fit file (`boFit_file`)**: B₀ field map used for Tyger reconstruction. It must be acquired with `SPDS`. 
   - example: `"boFit_default.txt"`
 
-
 ### Important Notes:
 - **nPoints** must always be even numbers for consistency in the Fourier transform process.
 - The **echo train length (etl)** should be chosen such that the number of phases divided by etl is an even number.
 - An exception occurs when the etl equals the number of phases.
 - A schematic of the **sweep modes** along the phase direction can be seen in the image above.
 
-## SequenceRun and SequenceAnalysis
-
-### sequenceRun:
-The `sequenceRun` function is responsible for executing the MRI sequence.
-The function controls the flow of data collection, managing the timing and
-synchronization of RF pulses, gradients, and acquisitions. The run is repeated based on the user-defined number of
-scans and other parameters like repetition time and echo train length.
-
-### sequenceAnalysis
-
-Once the data is acquired, `sequenceAnalysis` processes the raw data. The primary steps in the analysis include:
-
-1. **Fourier Transform**: The k-space data is transformed into the image domain via a Fourier transform.  
-
-2. **Reconstruction**: After the FFT, the image is reconstructed. If Tyger reconstruction is applied, additional processing steps such as distortion correction, filtering, or denoising are performed automatically. This ensures that the final image has improved quality and reduced artifacts.  
-
-3. **Post-processing**: Optional steps may include intensity normalization, cropping, or generating plots for visualization, depending on the selected sequence parameters and Standalone mode settings.
-
-
 ## Output and Results
 
 The final output consists of 3D images that represent the scanned object. These images are saved in standard formats
 like DICOM, which include detailed metadata such as slice thickness, field of view, and other scanning parameters.
 Additionally, intermediate data like k-space matrices and reconstruction logs may be stored for further analysis.
+
+Visualization outputs are returned as a list of dictionaries `output`:
+
+- **1D Acquisition (Signal & Spectrum)**:
+  - `result_1`: Signal amplitude vs. time.
+  - `result_2`: Frequency spectrum magnitude.
+
+- **3D Acquisition (Images)**:
+  - `result_1`: Magnitude image in i-space (corrected orientation if unlocked).
+  - `result_2`: Logarithmic or linear k-space image for acquisition inspection.
+
+Each result contains metadata for plotting: `xLabel`, `yLabel`, `title`, `legend`, and GUI position (`row`, `col`).
+
 
 ## Raw Data
 - **seqName**: Sequence name
