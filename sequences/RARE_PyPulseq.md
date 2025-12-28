@@ -15,8 +15,7 @@ The acquisition involves both a pre-excitation and inversion recovery pulse, wit
 
 ### Key Components of the Sequence:
 1. **Noise Measurement**: A noise measurement is performed before each excitation to estimate the baseline noise level.
-2**Matrix Size**: The matrix size must be even for all directions (readout, phase, slice).
-3**Rotation and Axis Configuration**: The sequence provides flexibility in selecting the rotation axis and defining the direction of readout, phase, and slice axes (TODO).
+2. **Matrix Size**: The matrix size must be even for all directions (readout, phase, slice).
 
 ### Sequence Steps:
 1. **Excitation and Refocusing**: Each scan starts with an excitation RF pulse, followed by one or more refocusing pulses to generate echoes.
@@ -25,56 +24,131 @@ The angle of excitation and refocusing pulses can be adjusted to optimize image 
 3. **Phase Encoding and Readout**: The sequence uses phase encoding for spatial localization in the phase direction,
 while the readout gradient determines the k-space sampling along the readout direction.
 
-## Parameters
+## Input Parameters
 
-The following parameters control the behavior of the MRI sequence. Adjusting these settings affects the quality and speed of the imaging process.
+The following parameters are defined by the user before running the **3D RARE (Rapid Acquisition with Relaxation Enhancement)** sequence. They control RF pulses, timing, k-space traversal, geometry, and reconstruction options.
 
-- **Sequence name**: Name of the sequence. Default is `RAREInfo`.  
-- **To MaRGE**: Set to `True` to send the acquired data to MaRGE.  
-- **PyPulseq**: Set to `True` to generate the sequence using PyPulseq.  
-- **Number of scans**: The number of scans to average for improving image quality. More scans lead to a higher SNR.  
-- **Larmor frequency offset (kHz)**: Frequency offset in kHz from the calibrated Larmor frequency (stored in `configs/hw_config.py`).  
-- **Excitation flip angle (º)**: The flip angle for the excitation pulse.  
-- **Refocusing flip angle (º)**: The flip angle for the refocusing pulse.  
-- **RF excitation time (us)**: Duration of the excitation RF pulse in microseconds.  
-- **RF refocusing time (us)**: Duration of the refocusing RF pulse in microseconds.  
-- **Echo spacing (ms)**: Time between echoes in milliseconds.  
-- **Echoes mode**: Select which echoes to acquire (`All`, `Odd`, `Even`).  
-- **Pre-excitation time (ms)**: Time between a 90º pulse and the excitation pulse in milliseconds. Set to 0 to skip this RF pulse.  
-- **Inversion time (ms)**: Time between the 180º pulse and the excitation pulse in milliseconds. Set to 0 to skip this RF pulse.  
-- **Repetition time (ms)**: Time between excitations in milliseconds.  
-- **FOV[x, y, z] (cm)**: Defines the field of view along the x, y, and z axes of the scanner in centimeters.  
-- **dFOV[x, y, z] (mm)**: Displacement of the field of view from the center of the previously selected image in millimeters.  
-- **nPoints[rd, ph, sl]**: Matrix size along readout (rd), phase (ph), and slice (sl) directions. These must be even numbers.  
-- **Echo train length**: The number of echoes acquired per repetition.  
-- **Acquisition time (ms)**: The total acquisition window duration in milliseconds.  
-- **Axes [rd, ph, sl]**: Defines the axis for readout, phase, and slice directions. For example, `[2, 1, 0]` means z is for readout, y for phase, and x for slice.  
-- **Axes enable**: Enable flags for each axis. Use `0` for dimensions with size 1, and `1` otherwise.  
-- **Sweep mode**: Select phase acquisition order:
-  - `0` -> From -kmax to kmax  
-  - `1` -> From 0 to kmax  
-  - `2` -> From kmax to 0  
-- **Rd gradient time (ms)**: Duration of the readout gradient in milliseconds. Recommended to be slightly longer than the acquisition time.  
-- **Rd dephasing time (ms)**: Duration of the dephasing readout gradient in milliseconds.  
-- **Ph gradient time (ms)**: Duration of phase and slice gradient pulses for de-phasing and re-phasing.  
-- **Rd preemphasis**: Factor by which the de-phasing readout gradient is multiplied to center the echoes.  
-- **RF phase (º)**: The phase of the excitation RF pulse in degrees.  
-- **Dummy pulses**: The number of dummy pulses used to reach a steady state.  
-- **Noise acquisitions**: Number of noise acquisitions for system calibration.  
-- **Shimming**: Offset applied to the three gradient axes for field uniformity correction.  
-- **Partial Fourier fraction**: A fraction between 0.5 and 1 to select the portion of slices to acquire.  
-- **Echo time shift (µs)**: A shift of the acquisition window relative to the spin echo time in microseconds.  
-- **Unlock image orientation**: Set to `1` to show images in their raw orientation or `0` for the standard scanner orientation.  
-- **Full plot**: Set to `True` to plot odd and even images separately.  
-- **Filling method**: Select reconstruction filling method (`ZP`: Zero Padding, `POCS`: Projection Onto Convex Sets).  
-- **Tyger reconstruction**: Enable Tyger reconstruction (`0`: Disabled, `1`: Enabled).  
-- **Tyger denoising**: Enable Tyger denoising (`0`: Disabled, `1`: Enabled).  
-- **Reconstruction type**: Type of reconstruction to perform (`cp` or `artpk`).  
-- **Bo Fit file**: Path to the Bo Fit file inside the `[b0_maps]` folder.  
-- **Rd direction**: Set the readout direction to positive (`1`) or negative (`-1`).  
-- **Oversampling factor**: Factor applied during readout to oversample the signal.  
-- **Decimation factor**: Factor applied to decimate acquired data.  
-- **Add RD points**: Number of additional readout points to avoid CIC and FIR filter artifacts.  
+- **Number of scans (`nScans`)**: Number of signal averages.  
+  - example: `1`
+
+- **Larmor frequency offset (`freqOffset`, kHz)**: Frequency offset applied to the RF carrier relative to the system Larmor frequency.  
+  - example: `0.0`
+
+- **Excitation flip angle (`rfExFA`, º)**: Flip angle of the excitation RF pulse.  
+  - example: `90`
+
+- **Refocusing flip angle (`rfReFA`, º)**: Flip angle of the refocusing RF pulses.  
+  - example: `180`
+
+- **RF excitation time (`rfExTime`, µs)**: Duration of the excitation RF pulse.  
+  - example: `50.0`
+
+- **RF refocusing time (`rfReTime`, µs)**: Duration of the refocusing RF pulses.  
+  - example: `100.0`
+
+- **Echo spacing (`echoSpacing`, ms)**: Time between consecutive echoes in the echo train.  
+  - example: `10.0`
+
+- **Repetition time (`repetitionTime`, ms)**: Time between consecutive repetitions.
+  - example: `300.0`
+
+- **Pre-excitation time (`preExTime`, ms)**. Delay before excitation to apply an optional preparation pulse. Use `0` to omit the preparation pulse.
+  - example: `0.0`
+
+- **Inversion time (`inversionTime`, ms)**: Time between inversion and excitation pulses. Use `0` to omit the inversion pulse.  
+  - example: `0.0`
+
+- **Echo train length (`etl`)**: Number of echoes acquired per excitation.  
+  - example: `4`
+
+- **Echo mode (`echoMode`)**: Echoes used for k-space filling. Options: `'All'`, `'Odd'`, `'Even'`  
+  - example: `"All"`
+
+- **Sweep mode (`sweepMode`)**: Phase-encoding traversal order.  
+  - `0`: from −kmax to +kmax  
+  - `1`: from 0 to +kmax  
+  - `2`: from +kmax to 0  
+  - example: `1`
+
+- **Partial Fourier fraction (`parFourierFraction`)**: Fraction of k-space acquired along the slice direction.  
+  - example: `0.7`
+
+- **Acquisition time (`acqTime`, ms)**: Readout duration for each echo.  
+  - example: `4.0`
+
+- **Matrix size (`nPoints`)**: Number of points in readout, phase, and slice directions. It must be even numbers.
+  - example: `[40, 40, 10]`
+
+- **Field of view (`fov`, cm)**. Spatial field of view in `x`, `y`, and `z` directions.
+  - example: `[12.0, 12.0, 12.0]`
+
+- **FOV offset (`dfov`, mm)**: Displacement of the fov along `x`, `y`, and `z` directions.
+  - example: `[0.0, 0.0, 0.0]`
+
+- **Axes orientation (`axesOrientation`)**: Mapping of readout, phase, and slice axes.  
+  - `0 = x`
+  - `1 = y`
+  - `2 = z`  
+  - example: `[2, 1, 0]` indicates readout along `z`, phase along `y`, and slice along `x`
+
+- **Readout gradient time (`rdGradTime`, ms)**: Duration of the readout gradient plateau.
+  - example: `5.0`
+
+- **Readout dephasing time (`rdDephTime`, ms)**: Duration of the readout dephasing gradient.  
+  - example: `1.0`
+
+- **Phase gradient time (`phGradTime`, ms)**: Duration of phase and slice gradient lobes.  
+  - example: `1.0`
+
+- **Readout direction (`rd_direction`)**: Direction of readout gradient polarity.  
+  - `1`: positive  
+  - `-1`: negative  
+  - example: `1`
+
+- **Dummy pulses (`dummyPulses`)**: Number of dummy excitations before data acquisition.  
+  - example: `1`
+
+- **Noise acquisitions (`nNoise`)**: Number of noise-only ADC acquisitions.
+  - example: `1`
+
+- **Shimming (`shimming`)**: Shim offsets applied to gradient axes along `x`, `y`, and `z` in arbitrary units.
+  - example: `[0.0, 0.0, 0.0]`
+
+- **Oversampling factor (`oversampling_factor`)**: Oversampling applied during readout.  
+  - example: `6`
+
+- **Decimation factor (`decimation_factor`)**: Decimation applied after acquisition.  
+  - example: `3`
+
+- **Additional readout points (`add_rd_points`)**: Extra points added to avoid CIC and FIR filter artifacts.  
+  - example: `10`
+
+- **Unlock image orientation (`unlock_orientation`)**: Controls image orientation in reconstruction.  
+  - `0`: standard orientation  
+  - `1`: raw orientation  
+  - example: `0`
+
+- **Filling method (`k_fill`)**: Method used to fill missing k-space lines.  
+  - `'ZP'`: Zero Padding
+  - `'POCS'`: Projection Onto Convect Sets  
+  - example: `"ZP"`
+
+- **Tyger reconstruction (`tyger_recon`)**: Enable Tyger-based reconstruction.  
+  - `0`: disabled  
+  - `1`: enabled  
+  - example: `0`
+
+- **Tyger denoising (`tyger_denoising`)**: Enable SNR-aware denoising.  
+  - `0`: disabled  
+  - `1`: enabled  
+  - example: `0`
+
+- **Reconstruction type (`recon_type`)**: Tyger reconstruction algorithm.  
+  Options: `'cp'`, `'artpk'`  
+  - example: `"cp"`
+
+- **B₀ fit file (`boFit_file`)**: B₀ field map used for Tyger reconstruction. It must be acquired with `SPDS`. 
+  - example: `"boFit_default.txt"`
 
 
 ### Important Notes:
@@ -109,60 +183,78 @@ like DICOM, which include detailed metadata such as slice thickness, field of vi
 Additionally, intermediate data like k-space matrices and reconstruction logs may be stored for further analysis.
 
 ## Raw Data
-- **acqTime**: Acquisition time (ms)
-- **addRdPoints**: Initial rd points to avoid artifact at the beginning of rd
-- **angle**: Rotation angle (º)            
-- **axesEnable**: Axes enable. Use 0 for directions with matrix size 1, use 1 otherwise
-- **axesOrientation**: Axes[rd,ph,sl]
-- **bw**: Acquisition bandwidth (MHz)
-- **dataFull**: numpy array with dimensions [nScans, nSlices * partialFourierFraction, nPhases, nReadouts]. It contains acquired data.
-- **dfov**: Position of the gradient isocenter (mm), dFOV[x,y,z]
-- **dummyData**: Datas acquired along one echo train after first dummy pulse [number of batches, number of acquired points]
-- **dummyPulses**: Number of dummy pulses.
-- **echo_shift**: Echo time shift (us), Shift the gradient echo time respect to the spin echo time
-- **echoSpacing**: Echo spacing (ms)
-- **etl**: Echo train length                       
-- **fileName**: File name (.mat).
+- **seqName**: Sequence name
+- **dfov**: Displacement of the fov
 - **fov**: Field of View [x,y,z] (cm)
-- **freqCal**: Calibrate frequency, 0 or 1 (useless, to be deleted)
-- **freqOffset**: Larmor frequency offset (kHz)
-- **gradRiseTime**: Gradient Rise Time (s)
-- **gradSteps**: Gradient steps 
-- **image3D**: numpy array with the resulting image with dimensions [nSlices, nPhases, nReadouts]
-- **inversionTime**: Inversion time (ms)
-- **kMax**: Maximum value of acquired k coordinate [kMax_readout, kMax_phase, kMax_slice] (1/m)
-- **kSpace3D**: numpy array with the acquired k-space with dimensions [nSlices, nPhases, nReadouts]
-- **larmorFreq**: Larmor frequency (MHz)
-- **noiseData**: noise measurement obtained before the first acquisition, saved without decimation. The number of elements is nReadouts * nScans * nBatches * oversampling
-- **nPoints**: Number of points, nPoints[rd, ph, sl]
+- **pypulseq**: Boolean parameter
+- **toMaRGE**: Boolean parameter
 - **nScans**: Number of scans
-- **overData**: All measurements except noise and dummpy pulses measurements prior to decimation. It contains the added readout points before and after the desired acquisition window (config/hw_config.addRdPoints)
-- **parFourierFraction**: Partial fourier fraction. Fraction of k planes acquired in slice direction
-- **partialAcquisition**: While doing partial acquisition, this is the number of extra slices acquired next to half nSlices / 2
-- **phGradAmplitude**: Máximum applied gradient along phase direction in T/m
-- **phGradTime**: Ph gradient time (ms)
-- **phGradients**: List of applied phase gradient along the sequence in T/m
-- **preExTime**: Pre-excitation time (ms)
-- **randFactor**: Random amplitude to add to the phase gradients (0e-3)
-- **rdDephAmplitude**: Amplitude of the de-phasing gradient applied along readout direction in T/m
-- **rdDephTime**: Rd de-phasing time (ms)                  
-- **rdGradAmplitude**: Amplitude of the readout gradient in T/m
-- **rdGradTime**: Rd gradient time (ms)                 
-- **rdPreemphasis**: Rd pre-emphasis
-- **repetitionTime**: Repetition time (ms)
-- **resolution**: Nominal pixel size along readout, phase and slice direction
-- **rfExAmp**: Amplitude of the excitation rf pulse in a.u. of red pitaya.
+- **freqOffset**: Larmor frequency offset (kHz)
 - **rfExFA**: Excitation flip angle (º)
-- **rfExTime**: RF excitation time (us)
-- **rfReAmp**: Amplitude of the rf refocusing pulse in a.u. of red pitaya.
 - **rfReFA**: Refocusing flip angle (º)
+- **rfExTime**: RF excitation time (us)
 - **rfReTime**: RF refocusing time (us)
+- **echoSpacing**: Echo spacing (ms)
+- **echoMode**: Echoes used for k-space filling. Options: `'All'`, `'Odd'`, `'Even'`
+- **preExTime**: Pre-excitation time (ms)
+- **inversionTime**: Inversion time (ms)
+- **repetitionTime**: Repetition time (ms)
+- **nPoints**: Number of points, nPoints[rd, ph, sl]
+- **etl**: Echo train length
+- **acqTime**: Acquisition time (ms)
+- **axesOrientation**: Axes[rd,ph,sl]
+- **axes_enable**: Axes enable. Use 0 for directions with matrix size 1, use 1 otherwise
+- **sweepMode**: Sweep mode, 0: sweep from -kmax to kmax. 1: sweep from 0 to kmax. 2: sweep from kmax to 0, val=1
+- **rdGradTime**: Rd gradient time (ms)                 
+- **rdDephTime**: Rd de-phasing time (ms)                  
+- **phGradTime**: Ph gradient time (ms)
+- **rdPreemphasis**: Rd pre-emphasis
+- **rfPhase**: Phase of the 
+- **dummyPulses**: Number of dummy pulses.
+- **nNoise**: Number of noise readouts acquired in the first batch.
+- **shimming**: Shimming values used along the sequence to homogenize magnetic field, val=[0.0, 0.0, 0.0]
+- **parFourierFraction**: Partial fourier fraction. Fraction of k planes acquired in slice direction
+- **echo_shift**: Echo time shift (us), Shift the gradient echo time respect to the spin echo time 
+- **unlock_orientation**: `0` or `1` that indicates how to display image. 0: Native `xyz` display; 1: radiological convention.
+- **full_plot**: Show the image withing the fov determined by the decimation and oversamplnig factors.
+- **k_fill**: Parameter indicating how the missing k-space is filled.
+- **tyger_recon**: Boolean parameter indicating if reconstruction is done through Tyger.
+- **tyger_denoising**: Boolean parameter indicating if denoising is done through Tyger TEP.
+- **recon_type**: Indicates the type of reconstruction run in Tyger
+- **boFit_file**: Path indicating where the b0 map is located.
+- **rd_direction**: Polarity of the gradient readout.
+- **oversampling_factor**: Oversampling factor used during readout.
+- **decimation_factor**: Decimation factor used during decimation.
+- **add_rd_points**: Additional readout points in each acquisition windows.
+- **input_keys**: keys indicating the input fileds.
+- **input_strings**: list of input strings.
+- **rf_ex_amp**: Amplitude of the excitation rf pulse in a.u. of red pitaya.
+- **rf_re_amp**: Amplitude of the rf refocusing pulse in a.u. of red pitaya.
+- **resolution**: Nominal pixel size along readout, phase and slice direction
+- **grad_rise_time**: Gradient Rise Time (s)
+- **larmorFreq**: Larmor frequency (MHz)
+- **partialAcquisition**: While doing partial acquisition, this is the number of extra slices acquired next to half nSlices / 2
+- **rd_grad_amplitude**: Amplitude of the readout gradient in T/m
+- **ph_grad_amplitude**: Máximum applied gradient along phase direction in T/m
+- **sl_grad_amplitude**: Máximum applied gradient along slice direction in T/m
+- **rd_deph_amplitude**: Amplitude of the de-phasing gradient applied along readout direction in T/m
+- **sweepOrder**: Array with the index representing the order of acquired phase lines.
+- **ph_gradients**: List of applied phase gradient along the sequence in T/m
+- **sl_gradients**: List of applied slice gradient along the sequence in T/m           
+- **bw_MHz**: Acquisition bandwidth (MHz)
+- **sampling_period_us**: Sampling period (us)
+- **sampling_time_s**: Sampling time (s)
+- **n_readouts**: list containing the number of readout windows for each batch.
+- **n_batches**: number of batches.
+- **data_over**: oversampled data as acquired from the red pitaya according to the decimation factor.
+- **data_decimated**: decimated data according to the decimation factor.
+- **data_noise**: noise acquisitions.
+- **data_dummy**: Datas acquired along one echo train after first dummy pulse.
+- **data_signal**: data acquired withing the pulse sequence. without noise or dummy acquisitions with dimension
+- **data_full**: numpy array with dimensions [nScans, nSlices * partialFourierFraction, nPhases, nReadouts]. It contains acquired data properly reorganized.
+- **kSpace3D**: numpy array with the acquired k-space with dimensions [nSlices, nPhases, nReadouts]
+- **image3D**: numpy array with the resulting image with dimensions [nSlices, nPhases, nReadouts]
+- **kMax_1/m**: numpy array with the maximum k value for readout, phase and slice.
 - **sampled** numpy array with four columns for [k_readout, k_phase, k_slices, data] (1/m, 1/m, 1/m, mV).
 - **sampledCartesian**: numpy array with four columns resampled to cartesian grid.
-- **scanTime**: Approximate value of the total sequence scan time in seconds.
-- **seqName**: Sequence name. In this case: *RARE* which stands for Rapid Acquisition with Relaxation Enhancement.                
-- **shimming**: Shimming values used along the sequence to homogenize magnetic field, val=[0.0, 0.0, 0.0]
-- **slGradAmplitude**: Máximum applied gradient along slice direction in T/m
-- **slGradients**: List of applied slice gradient along the sequence in T/m           
-- **sweepMode**: Sweep mode, 0: sweep from -kmax to kmax. 1: sweep from 0 to kmax. 2: sweep from kmax to 0, val=1
-- **sweepOrder**: Array with the index representing the order of acquired phase lines.
+- **fileName**: File name (.mat).

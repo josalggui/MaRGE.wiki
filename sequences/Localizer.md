@@ -4,7 +4,6 @@
 The Localizer sequence is designed to quickly acquire low-resolution images along the three orthogonal planes (sagittal, transverse, and coronal) to aid in positioning and planning subsequent high-resolution scans.  
 This sequence inherits most of its configuration and functionality from the `RARE` PyPulseq base sequence, but introduces additional parameters for plane selection and readout orientation.  
 
-
 ## Sequence Description
 
 The Localizer acquires a single low-resolution image for each selected plane.  

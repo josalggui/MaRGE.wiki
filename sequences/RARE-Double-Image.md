@@ -50,6 +50,9 @@ This sequence runs a RARE protocol to get two different images corresponding to 
 - **Decimation factor**: Factor applied to decimate acquired data.  
 - **Add RD points**: Number of additional readout points to avoid CIC and FIR filter artifacts.  
 
+### Notes
+1. ETL must be and even number.
+2. The number of phases over the ETL must be an even number.
   
 ## Outputs
 The analysis generates the following outputs:
