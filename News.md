@@ -1,8 +1,60 @@
-## News
+# News
 
-### December 1, 2024 - v0.8.0 Release Notes
+## January 5, 2026 - v0.9.0 Release Notes
 
-#### **New Features**
+### **New Features***
+- RARE Double Image sequence
+- RARE with only odd, or even echoes.
+- Iterative connection to nanoVNA in case connection fails.
+- Automatic detection of sequence to be shown by `toMaRGE` input parameter.
+- Sequences sorted alphabetically.
+- Hardware configuration from the graphical interface.
+- gFactor may be negative to modify gradient polarity.
+- Nifi files added to the outputs.
+- Session and hardware information is saved into the session folder.
+- Processing/Tyger tab.
+- Distortion correction for rare_pp and rareDoubleImage.
+- Logs file.
+- Capability to generate reports with selected results.
+- Capability to add comments to the items from history list.
+- Switch theme to light mode.
+- Automatic update of the image display after sequence finish.
+- Automatic screenshots created after autocalibration sequences.
+- Sequence run and analysis are executed in parallel threads. So analysis of one sequence is executed during execution of next one.
+- `pypi` installation.
+- MaRCoS setup file for easy installation.
+- `Tyger` compatibility.
+- Different `SNR` estimation methods implemented in postprocessing toolbox.
+- Decimation factor is now uncoupled from oversampling factor in rare pypulseq and rare double image.
+### **Deleted Feature**
+- Angulation
+
+### **Modifications**
+- BM4D filter calculate std on lowest level of mean value.
+- SPDS sequence modified.
+- MaRCoS integrated into MaRGE. No more separate installation required.
+- Standalone reconstruction method called by sequenceAnalysis.
+
+### **Bugs fixed**
+- Bugs in RARE sequence.
+- Bugs in SWEEP calls.
+- Bugs in SPDS gradient going to zero abruptly.
+- Fixed the unwrapping issues for SPDS maps
+- Bugs in FoV positioning
+- Bugs in eddy currents sequence.
+- Bugs deleting tasks from the history list.
+- Voltage levels measured in the baseband.
+- DICOM tags.
+- Bugs in autotuning.
+- Bugs with protocols.
+- Bugs in shimming.
+- Bugs with arduino communication for RFAutoMaTE.
+- Bigs in inversion recovery.
+
+
+## December 1, 2024 - v0.8.0 Release Notes
+
+### **New Features**
 - **SPDS**: Introduced Single Point Double Shot for B₀ measurement.
 - **RARE_T2prep_pp**: Added a new RARE sequence with a T2 preparation pulse.
 - **PyPulseq Enhancements**:  
@@ -12,21 +64,21 @@
 - **runBatches**: Introduced the `runBatches` method in `mriBlankSeq.py` for batch processing and signal decimation.
 - **MARGA Pulseq Interpreter**: Replaced `flocra-pulseq` with `marga_pulseq`, which can now be installed via `pip install marga_pulseq`.
 
-#### **Modifications**
+### **Modifications**
 - **Decimation**: Updated with additional input parameters for improved functionality.
 - **Autotuning**: Added a new parameter enabling frequency sweep with the SWEEP method.
 - **PETRA Sequence**: Disabled reconstruction to avoid regridding-related issues.
 - **Parameter Updates**: Minor changes to parameter names for consistency.
 - **Deprecated Components**: Removed `flocra_pulseq` and `pypulseq` folders.
 
-#### **Bug Fixes**
+### **Bug Fixes**
 - **Open Folder**: Resolved an issue with the "Open Session Folder" feature on Windows systems.
 - **rare_pp.py**: Fixed issues related to inversion pulses.
 - **main.py**: Eliminated unnecessary imports from the `main.py` script.
 - **rfSincPulse**: Corrected a missing `channel` parameter in the method definition.
 
 
-### October 23, 2024 - v0.7.0 Release
+## October 23, 2024 - v0.7.0 Release
 
 **New Features:**
 - **RFAutoMaTE:** Compatibility with new version of RFAutoMATE
@@ -41,7 +93,7 @@
 - **MSE_PyPulseq:** Fixed minor bugs in the sequence
 - **MSE:** Deleted the echo index inherited from RARE that is useless for MSE
 
-### October 09, 2024 - v0.6.0 Release
+## October 09, 2024 - v0.6.0 Release
 
 **New Features:**
 - **Sequence template:** Added sequence template to create sequence with PyPulseq compatible with MaRGE
@@ -52,7 +104,7 @@
 - **MSE PyPulseq:** Fixed some bugs in MSE coded with PyPulseq
 - **PulseqReader:** Fixed issues in PulseqReader and mriBlankSeq to run .seq files
 
-### September 19, 2024 - v0.5.0 Release
+## September 19, 2024 - v0.5.0 Release
 
 **New Features:**
 - **Multi Spin Echo (MSE):** A new MSE sequence has been coded in PyPulseq by Prof. Dr. Maxim Zaitsev.
@@ -73,7 +125,7 @@ August 29, 2024 - v0.4.1 Release
 - **FixGain Sequence:** Added enhanced error management.
 - **ConsoleController:** Resolved text management issues.
 
-### 28/08/2024 - v0.4.0 Release
+## 28/08/2024 - v0.4.0 Release
 **New Features:**
 - **FixGain Sequence:** Introduced a sequence for adjusting the gain of the RF chain.
 - **LarmorPyPulseq Sequence:** Added a sequence using PyPulseq to find the Larmor frequency with a spin echo.
@@ -92,7 +144,7 @@ August 29, 2024 - v0.4.1 Release
 - Resolved several issues related to PyPulseq.
 - Added the missing spin echo sequence for determining the Larmor frequency, coded with PyPulseq, to the sequence list.
 
-### 27/08/2024 - v0.3.0 release
+## 27/08/2024 - v0.3.0 release
 New features:
 - GRE and RARE saves data in ISMRMRD format
 - Postprocessing toolbox is able to open ISMRMRD files
@@ -109,7 +161,7 @@ Bugs:
 - Error exception management for SequenceRun and SequenceAnalysis
 - Added reference_time to hw_config.py to fix rabi flops time while autocalibration
 
-### 23/07/2024 - v0.2.0 release
+## 23/07/2024 - v0.2.0 release
 New features:
 - Now in the postprocessing toolbox, specific scans can be selected for processing
 
@@ -118,7 +170,7 @@ Bugs:
 - Screenshot folder moved to session folder
 - Removed axesEnable input from RARE and GRE3D
 
-### 18/07/2024 - v0.1.0 release
+## 18/07/2024 - v0.1.0 release
 New features:
 - Added trial mode button.
 
