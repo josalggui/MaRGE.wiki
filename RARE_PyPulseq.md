@@ -1,5 +1,7 @@
 # MRI Sequence Documentation: 3D Imaging with RARE
 
+---
+
 ## Overview
 This sequence is designed to acquire 3D images using the Rapid Acquisition with Relaxation Enhancement (RARE) technique.
 The sequence involves multiple echo trains.
@@ -7,18 +9,19 @@ The acquisition process includes noise measurement before each excitation to ens
 
 ![RARE](images/RARE_1.png)
 
+---
+
 ## Sequence Description
 
 The sequence generates 3D images by acquiring data in the k-space for all three spatial dimensions (x, y, z).
 The scan is repeated multiple times and averaged to improve image quality.
 The acquisition involves both a pre-excitation and inversion recovery pulse, with refocusing pulses interleaved in each repetition.
 
+---
+
 ## Input Parameters
 
-The following parameters are defined by the user before running the **3D RARE (Rapid Acquisition with Relaxation Enhancement)** sequence. They control RF pulses, timing, k-space traversal, geometry, and reconstruction options.
-
-- **Number of scans (`nScans`)**: Number of signal averages.  
-  - example: `1`
+### RF Parameters
 
 - **Larmor frequency offset (`freqOffset`, kHz)**: Frequency offset applied to the RF carrier relative to the system Larmor frequency.  
   - example: `0.0`
@@ -29,121 +32,140 @@ The following parameters are defined by the user before running the **3D RARE (R
 - **Refocusing flip angle (`rfReFA`, º)**: Flip angle of the refocusing RF pulses.  
   - example: `180`
 
-- **RF excitation time (`rfExTime`, µs)**: Duration of the excitation RF pulse.  
+- **Excitation RF duration (`rfExTime`, µs)**: Duration of the excitation RF pulse.  
   - example: `50.0`
 
-- **RF refocusing time (`rfReTime`, µs)**: Duration of the refocusing RF pulses.  
+- **Refocusing RF duration (`rfReTime`, µs)**: Duration of the refocusing RF pulses.  
   - example: `100.0`
+
+### Sequence Timing
 
 - **Echo spacing (`echoSpacing`, ms)**: Time between consecutive echoes in the echo train.  
   - example: `10.0`
 
-- **Repetition time (`repetitionTime`, ms)**: Time between consecutive repetitions.
+- **Echo selection mode (`echoMode`)**: Defines which echoes are acquired.  
+  - example: `All`  
+  - options: `All`, `Odd`, `Even`
+
+- **Pre-excitation time (`preExTime`, ms)**: Delay before the excitation pulse.  
+  - example: `0.0`
+
+- **Inversion time (`inversionTime`, ms)**: Delay between inversion pulse and excitation pulse (0 disables inversion).  
+  - example: `0.0`
+
+- **Repetition time (`repetitionTime`, ms)**: Time between consecutive sequence repetitions (TR).  
   - example: `300.0`
-
-- **Pre-excitation time (`preExTime`, ms)**. Delay before excitation to apply an optional preparation pulse. Use `0` to omit the preparation pulse.
-  - example: `0.0`
-
-- **Inversion time (`inversionTime`, ms)**: Time between inversion and excitation pulses. Use `0` to omit the inversion pulse.  
-  - example: `0.0`
 
 - **Echo train length (`etl`)**: Number of echoes acquired per excitation.  
   - example: `4`
 
-- **Echo mode (`echoMode`)**: Echoes used for k-space filling. Options: `'All'`, `'Odd'`, `'Even'`  
-  - example: `"All"`
-
-- **Sweep mode (`sweepMode`)**: Phase-encoding traversal order.  
-  - `0`: from −kmax to +kmax  
-  - `1`: from 0 to +kmax  
-  - `2`: from +kmax to 0  
-  - example: `1`
-
-- **Partial Fourier fraction (`parFourierFraction`)**: Fraction of k-space acquired along the slice direction.  
-  - example: `0.7`
-
-- **Acquisition time (`acqTime`, ms)**: Readout duration for each echo.  
+- **Acquisition time (`acqTime`, ms)**: Duration of the readout window per echo.  
   - example: `4.0`
 
-- **Matrix size (`nPoints`)**: Number of points in readout, phase, and slice directions. It must be even numbers.
-  - example: `[40, 40, 10]`
+### Imaging Parameters
 
-- **Field of view (`fov`, cm)**. Spatial field of view in `x`, `y`, and `z` directions.
+- **Number of scans (`nScans`)**: Number of repetitions used for signal averaging.  
+  - example: `1`
+
+- **Field of view (`fov`, cm)**: Imaging field of view along readout, phase, and slice directions.  
   - example: `[12.0, 12.0, 12.0]`
 
-- **FOV offset (`dfov`, mm)**: Displacement of the fov along `x`, `y`, and `z` directions.
+- **Displacement field of view (`dfov`, mm)**: Offset of the imaging volume relative to the gradient isocenter.  
   - example: `[0.0, 0.0, 0.0]`
 
-- **Axes orientation (`axesOrientation`)**: Mapping of readout, phase, and slice axes.  
-  - `0 = x`
-  - `1 = y`
-  - `2 = z`  
-  - example: `[2, 1, 0]` indicates readout along `z`, phase along `y`, and slice along `x`
+- **Number of points (`nPoints`)**: Number of samples in readout, phase, and slice directions.  
+  - example: `[40, 40, 10]`
 
-- **Readout gradient time (`rdGradTime`, ms)**: Duration of the readout gradient plateau.
+- **Axes orientation (`axesOrientation`)**: Mapping of readout, phase, and slice axes.  
+  - example: `[2, 1, 0]`  
+  - note: `0 = x`, `1 = y`, `2 = z`
+
+### Gradient and Readout
+
+- **Sweep mode (`sweepMode`)**: Ordering of k-space traversal in phase encoding.  
+  - example: `1`  
+  - options:  
+    - `0`: −kmax → +kmax  
+    - `1`: 0 → +kmax  
+    - `2`: +kmax → 0
+
+- **Readout gradient duration (`rdGradTime`, ms)**: Duration of the readout gradient.  
   - example: `5.0`
 
 - **Readout dephasing time (`rdDephTime`, ms)**: Duration of the readout dephasing gradient.  
   - example: `1.0`
 
-- **Phase gradient time (`phGradTime`, ms)**: Duration of phase and slice gradient lobes.  
+- **Phase gradient duration (`phGradTime`, ms)**: Duration of the phase encoding gradient.  
   - example: `1.0`
 
-- **Readout direction (`rd_direction`)**: Direction of readout gradient polarity.  
-  - `1`: positive  
-  - `-1`: negative  
+- **Readout preemphasis (`rdPreemphasis`)**: Scaling factor applied to the readout gradient.  
+  - example: `1.0`
+
+- **Readout direction (`rd_direction`)**: Direction of the readout gradient polarity.  
+  - example: `1`  
+  - options: `1` (positive), `-1` (negative)
+
+### Calibration and Noise
+
+- **Dummy pulses (`dummyPulses`)**: Number of dummy excitations applied before acquisition.  
   - example: `1`
 
-- **Dummy pulses (`dummyPulses`)**: Number of dummy excitations before data acquisition.  
+- **Noise acquisitions (`nNoise`)**: Number of noise-only acquisitions.  
   - example: `1`
 
-- **Noise acquisitions (`nNoise`)**: Number of noise-only ADC acquisitions.
-  - example: `1`
-
-- **Shimming (`shimming`)**: Shim offsets applied to gradient axes along `x`, `y`, and `z` in arbitrary units.
+- **Shimming (`shimming`)**: Static shimming values applied to the system (*×1e4).  
   - example: `[0.0, 0.0, 0.0]`
+
+### Reconstruction and Processing
+
+- **Partial Fourier fraction (`parFourierFraction`)**: Fraction of k-space acquired along the slice direction.  
+  - example: `0.7`
+
+- **Echo time shift (`echo_shift`, µs)**: Temporal shift between gradient echo and spin echo.  
+  - example: `0.0`
+
+- **Unlock image orientation (`unlock_orientation`)**: Disable automatic image reorientation.  
+  - example: `0`  
+  - options: `0` (standard orientation), `1` (raw orientation)
+
+- **Full plot (`full_plot`)**: Plot odd and even echoes separately.  
+  - example: `False`
+
+- **K-space filling method (`k_fill`)**: Method used to complete missing k-space data.  
+  - example: `ZP`  
+  - options: `ZP`, `POCS`
+
+- **Tyger reconstruction (`tyger_recon`)**: Enable Tyger reconstruction.  
+  - example: `0`
+
+- **Tyger denoising (`tyger_denoising`)**: Enable SNRAware denoising using Tyger.  
+  - example: `0`
+
+- **Reconstruction type (`recon_type`)**: Reconstruction algorithm used.  
+  - example: `cp`  
+  - options: `cp`, `artpk`
+
+- **B₀ fit file (`boFit_file`)**: File used for B₀ inhomogeneity correction.  
+  - example: `boFit_default.txt`
+
+### Sampling Control
 
 - **Oversampling factor (`oversampling_factor`)**: Oversampling applied during readout.  
   - example: `6`
 
-- **Decimation factor (`decimation_factor`)**: Decimation applied after acquisition.  
+- **Decimation factor (`decimation_factor`)**: Decimation factor applied after acquisition.  
   - example: `3`
 
-- **Additional readout points (`add_rd_points`)**: Extra points added to avoid CIC and FIR filter artifacts.  
+- **Additional readout points (`add_rd_points`)**: Extra points added to the readout to avoid filter artifacts.  
   - example: `10`
-
-- **Unlock image orientation (`unlock_orientation`)**: Controls image orientation in reconstruction.  
-  - `0`: standard orientation  
-  - `1`: raw orientation  
-  - example: `0`
-
-- **Filling method (`k_fill`)**: Method used to fill missing k-space lines.  
-  - `'ZP'`: Zero Padding
-  - `'POCS'`: Projection Onto Convect Sets  
-  - example: `"ZP"`
-
-- **Tyger reconstruction (`tyger_recon`)**: Enable Tyger-based reconstruction.  
-  - `0`: disabled  
-  - `1`: enabled  
-  - example: `0`
-
-- **Tyger denoising (`tyger_denoising`)**: Enable SNR-aware denoising.  
-  - `0`: disabled  
-  - `1`: enabled  
-  - example: `0`
-
-- **Reconstruction type (`recon_type`)**: Tyger reconstruction algorithm.  
-  Options: `'cp'`, `'artpk'`  
-  - example: `"cp"`
-
-- **B₀ fit file (`boFit_file`)**: B₀ field map used for Tyger reconstruction. It must be acquired with `SPDS`. 
-  - example: `"boFit_default.txt"`
 
 ### Important Notes:
 - **nPoints** must always be even numbers for consistency in the Fourier transform process.
 - The **echo train length (etl)** should be chosen such that the number of phases divided by etl is an even number.
 - An exception occurs when the etl equals the number of phases.
 - A schematic of the **sweep modes** along the phase direction can be seen in the image above.
+
+---
 
 ## Output and Results
 
@@ -163,13 +185,12 @@ Visualization outputs are returned as a list of dictionaries `output`:
 
 Each result contains metadata for plotting: `xLabel`, `yLabel`, `title`, `legend`, and GUI position (`row`, `col`).
 
+---
 
 ## Raw Data
 - **seqName**: Sequence name
 - **dfov**: Displacement of the fov
 - **fov**: Field of View [x,y,z] (cm)
-- **pypulseq**: Boolean parameter
-- **toMaRGE**: Boolean parameter
 - **nScans**: Number of scans
 - **freqOffset**: Larmor frequency offset (kHz)
 - **rfExFA**: Excitation flip angle (º)
