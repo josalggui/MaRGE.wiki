@@ -19,4 +19,4 @@ Parameters:
 
 After running the sequence, the optimal shimming values are displayed in the console and applied to all subsequent sequences.
 
-![Shimming](../images/Shimming.png)
+![Shimming](images/Shimming.png)

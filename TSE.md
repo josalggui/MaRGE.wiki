@@ -8,7 +8,7 @@ allowing multiple echoes to be collected within a single repetition time (TR).
 The echo amplitudes decay along the echo train due to transverse relaxation
 effects.
 
-![](../images/tse.png)
+![](images/tse.png)
 
 Different phase cycling strategies (CP, CPMG, APCP, APCPMG) can be selected to
 control coherence pathways and echo stability.

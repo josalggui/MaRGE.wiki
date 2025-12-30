@@ -11,4 +11,4 @@ After execution, the console displays the obtained RMS noise value and the expec
 
 **NOTE**: No information about the coil is required to estimate the expected noise, as the noise is coil-independent after tuning and matching.
 
-![Noise](../images/Noise.png)
+![Noise](images/Noise.png)

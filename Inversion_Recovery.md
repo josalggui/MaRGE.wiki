@@ -6,7 +6,7 @@ The **Inversion Recovery (IR)** sequence is a spin-echo–based experiment desig
 The sequence applies an inversion pulse followed by a variable inversion time (TI) before excitation and signal acquisition.
 By sweeping TI and measuring the signal amplitude at a fixed echo time, the T1 relaxation constant can be estimated.
 
-![](../images/inversion_recovery_01.png)
+![](images/inversion_recovery_01.png)
 
 This sequence is intended for **non-imaging experiments** and produces time-domain signals that are later analyzed using a
 dedicated reconstruction and fitting routine.
