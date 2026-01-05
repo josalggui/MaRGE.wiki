@@ -28,5 +28,5 @@ Please, note that the wiki and the webpage are under development.
 ### [Create your own sequence (no longer under maintenance)](https://github.com/josalggui/MaRGE/wiki/Create-your-own-sequence)
 ### Image postprocessing
 ### [Raw Data structure](https://github.com/josalggui/MaRGE/wiki/Raw-Data-structure)
-### Additional notes
+### [Additional notes](https://github.com/josalggui/MaRGE/wiki/Additional-notes)
 ### [NEWS](https://github.com/josalggui/MaRGE/wiki/News)
