@@ -6,8 +6,6 @@ MaRGE communicates with Barthel GPA and RFPA devices via an Arduino, if indicate
 
 During initialization, the system outputs status codes for both GPA and RFPA modules. These codes provide diagnostic information about device availability, remote communication, interlock handling, and power control.
 
----
-
 ### GPA Module
 
 The GPA status output is a 5-digit list with the following meaning:
@@ -36,9 +34,6 @@ If all operations are successful, the expected output is:
 
 `[1, 1, 1, 1, 1]`
 
-
----
-
 ### RFPA Module
 
 The RFPA status output is a 4-digit list with the following meaning:
@@ -62,3 +57,5 @@ The RFPA status output is a 4-digit list with the following meaning:
 If all operations are successful, the expected output is:
 
 `[1, 1, 1, 1]`
+
+---

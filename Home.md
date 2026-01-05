@@ -21,6 +21,7 @@ Please, note that the wiki and the webpage are under development.
 ### 9. [Create your own sequence - PyPulseq version](https://github.com/josalggui/MaRGE/wiki/Create-your-own-sequence-PyPulseq-version)
 ### 10. [Create your own sequence analysis](https://github.com/josalggui/MaRGE/wiki/Create-your-own-sequence-analysis)
 ### 11. [Sequences](https://github.com/josalggui/MaRGE/wiki/Sequences)
+### 12. [Additional notes](https://github.com/josalggui/MaRGE/wiki/Additional-notes)
 ### [Multichannel Notes (NEW!)](https://github.com/josalggui/MaRGE/wiki/Multichannel-notes)
 ### [Setting up a Red Pitaya (Old)](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya)
 ### [Setting up MaRGE (Old)](https://github.com/josalggui/MaRGE/wiki/Setting-up-MaRGE)
@@ -28,5 +29,4 @@ Please, note that the wiki and the webpage are under development.
 ### [Create your own sequence (no longer under maintenance)](https://github.com/josalggui/MaRGE/wiki/Create-your-own-sequence)
 ### Image postprocessing
 ### [Raw Data structure](https://github.com/josalggui/MaRGE/wiki/Raw-Data-structure)
-### [Additional notes](https://github.com/josalggui/MaRGE/wiki/Additional-notes)
 ### [NEWS](https://github.com/josalggui/MaRGE/wiki/News)
