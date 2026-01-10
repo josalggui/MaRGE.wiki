@@ -1,6 +1,8 @@
 # Additional Notes
 
 [runBatches](https://github.com/josalggui/MaRGE/wiki/runBatches)
+[decimation](https://github.com/josalggui/MaRGE/wiki/decimation)
+[Experiment class](https://github.com/josalggui/MaRGE/wiki/Experiment-class)
 
 ## GPA and RFPA Communication with Barthel Devices
 
