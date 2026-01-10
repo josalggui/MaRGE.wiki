@@ -1,5 +1,7 @@
 # Additional Notes
 
+[runBatches](https://github.com/josalggui/MaRGE/wiki/runBatches)
+
 ## GPA and RFPA Communication with Barthel Devices
 
 MaRGE communicates with Barthel GPA and RFPA devices via an Arduino, if indicated in the corresponding tab of the hardware configuration. This communication occurs during software initialization of the GPA board (OCRA1 or FHDO).
