@@ -6,7 +6,7 @@
 
 [Experiment class](https://github.com/josalggui/MaRGE/wiki/Experiment-class)
 
-[utils.py](https:/github.com/josalggui/MaRGE/wiki/utils)
+[utils.py](https://github.com/josalggui/MaRGE/wiki/utils)
 
 ## GPA and RFPA Communication with Barthel Devices
 
