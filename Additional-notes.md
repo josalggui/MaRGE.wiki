@@ -6,6 +6,8 @@
 
 [Experiment class](https://github.com/josalggui/MaRGE/wiki/Experiment-class)
 
+[utils.py](https:/github.com/josalggui/MaRGE/wiki/utils)
+
 ## GPA and RFPA Communication with Barthel Devices
 
 MaRGE communicates with Barthel GPA and RFPA devices via an Arduino, if indicated in the corresponding tab of the hardware configuration. This communication occurs during software initialization of the GPA board (OCRA1 or FHDO).

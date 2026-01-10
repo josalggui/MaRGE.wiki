@@ -2,7 +2,7 @@
 
 ## Description
 
-The `decimate` method converts oversampled MRI readout data to the desired bandwidth using a **two-stage decimation approach**:
+The `decimate` method from `marge_utils` converts oversampled MRI readout data to the desired bandwidth using a **two-stage decimation approach**:
 
 1. **FIR-based decimation** with an anti-aliasing filter  
 2. **Optional averaging-based decimation** to complete the effective decimation while preserving phase and improving SNR
