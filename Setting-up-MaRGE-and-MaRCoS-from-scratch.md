@@ -24,7 +24,7 @@ Make sure you have `pip` installed.
 Then, run:
 
 ```bash
-  pip install marge-mri==0.0.12b2
+  pip install marge-mri==0.9.1b1
 ````
 
 ### Running the GUI

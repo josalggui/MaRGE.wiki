@@ -1,10 +1,10 @@
-## Step-by-Step Tutorial for Running a Custom Sequence
+# Step-by-Step Tutorial for Running a Custom Sequence
 
 Running a custom sequence in the GUI involves several steps to ensure a smooth workflow and reliable data acquisition.
 
 ---
 
-### Step 1: Prerequisite — Autocalibration and Localizer
+## Step 1: Prerequisite — Autocalibration and Localizer
 
 Before running any custom sequence, complete both:
 
@@ -16,7 +16,7 @@ These steps ensure the system is fully prepared for accurate imaging.
 
 ---
 
-### Step 2: After Localizer Completion
+## Step 2: After Localizer Completion
 
 - **Console Notification**: When the Localizer finishes, a message appears in the console, and the corresponding item in the waiting list updates to its full name.  
 - **View Images**:  
@@ -30,14 +30,14 @@ These steps ensure the system is fully prepared for accurate imaging.
 
 ---
 
-### Step 3: Sequence Selection and Modification
+## Step 3: Sequence Selection and Modification
 
 1. Select the desired imaging sequence (e.g., **RARE**, **RarePyPulseq**, **RareDoubleImage**, **GRE**, **PETRA**).  
 2. Adjust parameters to meet the requirements of your specific imaging task.
 
 ---
 
-### Step 4: Running the Sequence
+## Step 4: Running the Sequence
 
 You can run a sequence in two ways:
 
@@ -49,7 +49,7 @@ A completion message will appear in the console when the sequence is done, and t
 
 ---
 
-### Sequence Parameter Categories
+## Sequence Parameter Categories
 
 1. **RF** — Pulse amplitude, duration, frequency, and related RF settings.  
 2. **Image** — Field of view, resolution, and matrix size.  
@@ -58,17 +58,17 @@ A completion message will appear in the console when the sequence is done, and t
 5. **Tyger** — (NEW) Tools related to reconstruction and Tyger.
 ---
 
-### File Management
+## File Management
 
 Each time a sequence is executed, several files are automatically created to ensure reproducibility and proper record-keeping.
 
-#### **Automatic Parameter Save**
+### **Automatic Parameter Save**
 A `.csv` file is stored in:  
 **experiments/parameterization/SequenceName_last_parameters.csv**
 
 - These files allow the GUI to reload the last-used parameters at startup for session continuity.
 
-#### **Generated Files**
+### **Generated Files**
 Running a sequence produces four files inside the session folder under:  
 **experiments/acquisitions**
 
@@ -95,6 +95,7 @@ Running a sequence produces four files inside the session folder under:
 
 ---
 
-By following these steps, you can run custom sequences efficiently and confidently, ensuring accurate acquisition and well-organized data management within MaRGE.
+## Sequece workflow
+![](images/MaRGE_diagram.jpg)
 
 
