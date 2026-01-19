@@ -181,7 +181,7 @@ The sequence supports:
 - **nPoints** must always be even numbers for consistency in the Fourier transform process.
 - The **echo train length (ETL)** should be chosen such that the number of phases divided by ETL is an even number.
 - An exception occurs when the ETL equals the number of phases.
-- The ETL must be and odd number to accommodate both k-spaces.
+- The ETL must be and even number to accommodate both k-spaces.
 - A schematic of the **sweep modes** along the phase direction can be seen in the image above.
 
 ---
