@@ -1,5 +1,15 @@
 # News
 
+## January 29, 2026 - v0.9.2 Release Notes
+
+### **Bugs**
+- Dicom tags
+- FOV management
+- RF coil efficiency calibration
+- Decimation
+- Parameters shown in display table
+- Sweep image plot_seq -> plotSeq
+
 ## January 5, 2026 - v0.9.0 Release Notes
 
 ### **New Features***
