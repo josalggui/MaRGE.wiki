@@ -53,12 +53,3 @@ MaRGE allows you to run **predefined protocols**, which are collections of seque
 
 - Click the **`Delete Protocol`** button <img src="images/icons/deleteProtocol.png" width="15" height="15">  
 - In the dialog, choose the protocol you wish to delete.
-
----
-
-### Notes
-
-- In the current version of MaRGE, protocols use the **FOV defined in the session window**.  
-- To run a sequence from a protocol with a **custom FOV**:  
-  1. Right-click the sequence and load its parameters.  
-  2. Go to the **Custom** tab and modify the FOV as needed.
