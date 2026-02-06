@@ -80,7 +80,7 @@ This option allows you to modify existing sequences, extend the GUI, contribute 
 
 1. Clone MaRGE repository into the desired folder:
    ```sh
-   git clone --branch pypi_integration --single-branch https://github.com/josalggui/MaRGE.git
+   git clone https://github.com/josalggui/MaRGE.git
    ```
 2. Open the folder and create a virtual environment following your preferred method.
 3. Install all required modules:
