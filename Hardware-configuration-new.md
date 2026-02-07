@@ -1,12 +1,11 @@
 # System Configuration Notes
 
 This section describes how to set up the system when running MaRGE for the first time.
-Currently, this tool is only available in the pypi_integration branch, with a planned release to the master branch soon.
 Before proceeding, ensure that the Red Pitaya and the Host computer are configured properly by following [this guide](https://github.com/josalggui/MaRGE/wiki/Setting-up-MaRGE-and-MaRCoS-from-scratch).
 
 ## First Launch of MaRGE
 
-When you open MaRGE for the first time, the session window appears:
+When running MaRGE for the first time, the session window is displayed. For a detailed description of the GUI, go to this [link](https://github.com/josalggui/MaRGE/wiki/Interface-description).
 
 ![](images/hardware_configuration/hw%20(1).png)
 

@@ -10,18 +10,18 @@ The session tab contains information relevant for the current session, like the 
 
 ![](images/interface_description/session_session_01.png)
 
-- **Project**: Allows user to add/delete projects.
-- **Study**: Allows user to add/delete studies (e.g. phantom or knee).
+- **Project**: Allows user to add/delete/select projects.
+- **Study**: Allows user to add/delete/select studies (e.g. phantom or knee).
 - **Side**: Select between `None`, `Left`, and `Right`.
-- **Orientation**: Select patient orientation `Feet First Supine (FFS)` or `Head First Supine (HFS)`. Other orientations are not already implemented.
+- **Orientation**: Select patient orientation `Feet First Supine (FFS)`. Other orientations are not already implemented.
 - **Subject ID**: Input an ID for the subject. If empty, a default value will be used based on date and time.
-- **Study ID**: Input an ID for the study.
-- **Subject name**:
+- **Study ID**: Input an ID for the study. If empty, a default value will be used based on date and time.
+- **Subject name**: If empty, it uses the **subject ID**
 - **Subject birthday**:
 - **Subject weight**:
 - **Subject height**:
 - **RF coil**: Select the RF coil used for the study (see `RF tab` section).
-- **User**: Allows to input the username (optional).
+- **User**:
 - **Software version**: Shows the GitHub version.
 
 ### Console tab
@@ -46,7 +46,7 @@ The Gradients tab contains hardware information related to the gradients.
 - **Gz max (mT/m)**: maximum gradient along z axis.
 - **Max slew rate (mT/m/ms)**: maximum slew rate used in pypulseq sequences.
 - **Gradient raster time (us)**: time step for the gradients in pypulseq sequences.
-- **Gradient rise time (us)**: Time or the gradient ramps in pypulseq sequences. It must be a multiple of the gradient raster time.
+- **Gradient rise time (us)**: Time of the gradient ramps in pypulseq sequences. It must be a multiple of the gradient raster time.
 - **Gradient steps**: Number of steps for the gradient ramps in RareProtocols.
 - **Gradient delay (us)**: Delay between the input voltage and the output current waveforms of the GPA.
 - **GPA model**: Only `Barthel` if used. Otherwise, live it empty (specific hardware required to communicate with `Barthel`).
@@ -61,7 +61,7 @@ The RF tab contains hardware information related to the gradients.
 - **RF dead time (us)**: time for ring-down signal after RF output.
 - **Gyromagnetic ratio (MHz/T)**:
 - **Larmor frequency (MHz)**: working frequency of the setup.
-- **Reference time (us)**: Used to adjust the RF amplitude for rabi-flop calibration.
+- **Reference time (us)**: Used to adjust the RF amplitude for B1 calibration in rabi flop sequence.
 - **Oversampling factor**: Scaling factor for the rf acquisition bandwidth to avoid non-flat frequency response of the CIC filter.
 - **Max readout points**: Maximum number of readout points acquired per batch. Larger numbers increases the probability of loosing points during acquisition.
 - **Add readout points**: Number of additional readout points per acquisition window.
@@ -95,7 +95,8 @@ From left to right:
 
 ## Main Window
 
-The main window becomes accessible after clicking the <img src="images/icons/home.png" width="15" height="15"> button in the session window. This is where most of the essential tasks are performed, including system calibration, configuration of sequence parameters, visualization of results, and more.
+The main window becomes accessible after clicking the <img src="images/icons/home.png" width="15" height="15"> or 
+<img src="images/icons/demo.png" width="15" height="15"> button in the session window. This is where most of the essential tasks are performed, including system calibration, configuration of sequence parameters, visualization of results, and more.
 
 ![Main Window](images/interface_description/main_window.png)
 
@@ -109,8 +110,8 @@ The main window becomes accessible after clicking the <img src="images/icons/hom
     - <img src="images/icons/calibration-light.png" width="15" height="15"> Run system calibration protocol.
     - <img src="images/icons/localizer-light.png" width="15" height="15"> Run Localizer protocol.
     - <img src="images/icons/clipboard-list-check.png" width="15" height="15"> Add selected sequence to the waiting list.  
-    - <img src="images/icons/acquire.png" width="15" height="15"> Run selected sequence.
-    - <img src="images/icons/iterate.png" width="15" height="15"> Set iterative mode ON. To be used together with - <img src="images/icons/acquire.png" width="15" height="15">
+    - <img src="images/icons/acquire.png" width="15" height="15"> Run selected sequence (not preferred, it will freeze the GUI until sequence finish).
+    - <img src="images/icons/iterate.png" width="15" height="15"> Set iterative mode ON. To be used together with <img src="images/icons/acquire.png" width="15" height="15">
     - <img src="images/icons/bender.png" width="15" height="15"> Run all the sequences on the selected protocol.
     - <img src="images/icons/plotSequence.png" width="15" height="15"> Plot the selected sequence.
     - <img src="images/icons/saveParameters.png" width="15" height="15"> Save the parameters corresponding to the current sequence configuration.

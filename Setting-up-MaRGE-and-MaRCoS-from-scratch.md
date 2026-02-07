@@ -1,6 +1,6 @@
 # Installation for Users
 
-**Prerequisites:**
+## ⚠️ General requirements
 
 1. **Ubuntu:** The full process was tested in Ubuntu 22.04.5 LTS.
 Windows users still can install MaRGE, but not set up the marcos server or client following this method.
@@ -8,11 +8,24 @@ Server and client installation on Windows still follows old method.
 2. **Python 3:** Ensure you have Python 3 installed on your system.
    - Python 3.10 tested under Ubuntu
    - Python 3.13 tested under Windows
-3. **Empty SD card**
-4. **Red Pitaya**
-5. **Internet connection**
+3. **Internet connection**
 
-## Install MaRGE from PyPI
+## ⚠️ Hardware Requirement
+
+To use **MaRGE with full functionality**, you must have a working **MaRCoS system**:
+
+- A Red Pitaya board with the MaRCoS server installed
+- A host computer configured as MaRCoS client
+- Static IP networking between host and Red Pitaya
+
+Without a configured MaRCoS + Red Pitaya setup, MaRGE can still be launched, but only **Trial Mode** will be available (no hardware acquisition).
+
+## Index
+1. Install MaRGe from PyPI
+2. Install MaRGE from source
+3. Set-up the Red Pitaya and the Host computer (not valid for Windows).
+
+## 1. Install MaRGE from PyPI
 MaRGE is available on PyPI, making it easy to install with `pip`.  
 This option is ideal for users who want to use the existing sequences and toolkits.  
 If you plan to customize or add sequences, modify the GUI, or develop new features, proceed to the next section.
@@ -38,6 +51,7 @@ from marge import main
 # Call MaRCoS Graphical Environment (MaRGE)
 main.MaRGE()
 ```
+Configure your session and hardware following this [link](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
 
 ### Project Folder Structure
 
@@ -72,7 +86,7 @@ project-folder/
    
     You can safely delete or move these folders between sessions; MaRGE will recreate them if needed.
 
-## Install MaRGE from source
+## 2. Install MaRGE from source
 
 Installing MaRGE from source is recommended for users who want full control over the codebase.  
 This option allows you to modify existing sequences, extend the GUI, contribute new features, or adapt MaRGE to your specific workflows.
@@ -94,17 +108,7 @@ This option allows you to modify existing sequences, extend the GUI, contribute 
 4. Run MaRGE executing the `main.py` file located in `marge` folder.
 5. Configure your session and hardware following this [link](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
 
-## ⚠️ Hardware Requirement (Important)
-
-To use **MaRGE with full functionality**, you must have a working **MaRCoS system**:
-
-- A Red Pitaya board with the MaRCoS server installed
-- A host computer configured as MaRCoS client
-- Static IP networking between host and Red Pitaya
-
-Without a configured MaRCoS + Red Pitaya setup, MaRGE can still be launched, but only **Trial Mode** will be available (no hardware acquisition).
-
-## Set-up the Red Pitaya and the Host computer (not valid for Windows).
+## 3. Set-up the Red Pitaya and the Host computer (not valid for Windows).
 1. Execute the `marcos_install.sh` file as sudo user. There are three alternatives to access the file:
    1. If MaRGE is already in the computer, find it in the `marge` folder.
    2. Download the file from this [link](https://upvedues-my.sharepoint.com/:x:/g/personal/joalgui2_upv_edu_es/ERXa7bjXsyZBsiSNB4lOBPkBLwz1MPl9lsJeQ6DPvqkGaQ?download=1).
