@@ -1,5 +1,12 @@
 # News
 
+## January 31, 2026 - v1.0.0b1 Release Notes
+
+### **Bugs**
+- NanoVNA connection bug fixed.
+- Analysis of Inversion Recovery fixed.
+- Printer bug fixed.
+
 ## January 29, 2026 - v0.9.2 Release Notes
 
 ### **Bugs**

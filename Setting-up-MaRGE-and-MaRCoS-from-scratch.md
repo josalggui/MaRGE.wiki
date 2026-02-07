@@ -47,7 +47,6 @@ Example folder structure:
 
 ```
 project-folder/
-├── .venv/                         ← optional: virtual environment
 ├── calibration/                   ← protocols for autocalibration
 ├── configs/                       ← device configuration and hardware settings
 ├── experiments/                   ← acquired raw data (main output)
@@ -82,13 +81,28 @@ This option allows you to modify existing sequences, extend the GUI, contribute 
    ```sh
    git clone https://github.com/josalggui/MaRGE.git
    ```
-2. Open the folder and create a virtual environment following your preferred method.
+2. Open the folder and create a virtual environment
+   ```bash
+   python -m venv venv
+   source venv/bin/activate   # Linux/macOS
+   venv\Scripts\activate      # Windows
+   ```
 3. Install all required modules:
    ```sh
    pip install -r requirements.txt
    ```
 4. Run MaRGE executing the `main.py` file located in `marge` folder.
 5. Configure your session and hardware following this [link](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
+
+## ⚠️ Hardware Requirement (Important)
+
+To use **MaRGE with full functionality**, you must have a working **MaRCoS system**:
+
+- A Red Pitaya board with the MaRCoS server installed
+- A host computer configured as MaRCoS client
+- Static IP networking between host and Red Pitaya
+
+Without a configured MaRCoS + Red Pitaya setup, MaRGE can still be launched, but only **Trial Mode** will be available (no hardware acquisition).
 
 ## Set-up the Red Pitaya and the Host computer (not valid for Windows).
 1. Execute the `marcos_install.sh` file as sudo user. There are three alternatives to access the file:
