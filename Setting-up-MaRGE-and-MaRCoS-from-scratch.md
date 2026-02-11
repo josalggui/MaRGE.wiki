@@ -67,6 +67,7 @@ Install MaRGE with pip if you only need to run the GUI and do not plan to modify
    ```bash
      marge-mri
    ```
+4. Configure your session and hardware following this [link](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
 
 ### Project Folder Structure
 
@@ -184,7 +185,7 @@ MaRGE/
 
 ```
 
-## 3. Set-up the Red Pitaya and the Host computer (not valid for Windows).
+## 3. Set-up the Red Pitaya and the Host computer (Ubuntu).
 1. Execute the `marcos_install.sh` file as sudo user. There are three alternatives to access the file:
    1. If MaRGE is already in the computer, find it in the `marge` folder.
    2. Download the file from this [link](https://upvedues-my.sharepoint.com/:x:/g/personal/joalgui2_upv_edu_es/ERXa7bjXsyZBsiSNB4lOBPkBLwz1MPl9lsJeQ6DPvqkGaQ?download=1).
