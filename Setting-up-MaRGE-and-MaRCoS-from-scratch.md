@@ -1,29 +1,38 @@
 # Installation for Users
 
-## ⚠️ General requirements
-
-1. **Ubuntu:** The full process was tested in Ubuntu 22.04.5 LTS.
-Windows users still can install MaRGE, but not set up the marcos server or client following this method.
-Server and client installation on Windows still follows old method.
-2. **Python 3:** Ensure you have Python 3 installed on your system.
-   - Python 3.10 tested under Ubuntu
-   - Python 3.13 tested under Windows
-3. **Internet connection**
-
-## ⚠️ Hardware Requirement
-
-To use **MaRGE with full functionality**, you must have a working **MaRCoS system**:
-
-- A Red Pitaya board with the MaRCoS server installed
-- A host computer configured as MaRCoS client
-- Static IP networking between host and Red Pitaya
-
-Without a configured MaRCoS + Red Pitaya setup, MaRGE can still be launched, but only **Trial Mode** will be available (no hardware acquisition).
-
 ## Index
-1. Install MaRGe from PyPI
-2. Install MaRGE from source
-3. Set-up the Red Pitaya and the Host computer (not valid for Windows).
+1. Requirements
+2. Install MaRGe from PyPI
+3. Install MaRGE from source 
+4. Set-up the Red Pitaya and the Host computer (not valid for Windows).
+
+## 1. Requirements
+
+### System Requirements
+
+1. **Operating System**
+   - The full setup process has been tested on **Ubuntu 22.04.5 LTS**.
+   - Windows users can install **MaRGE**, but cannot set up the MaRCoS server or client using this method.
+   - On Windows, MaRCoS server/client installation must follow the legacy method.
+
+2. **Python 3**
+   - Python 3 must be installed on your system.
+   - Tested versions:
+     - Python 3.10 on Ubuntu
+     - Python 3.13 on Windows
+
+3. **Internet Connection**
+   - Required for installation and dependency setup.
+
+### Hardware Requirements (Full Functionality)
+
+To use **MaRGE with full functionality**, you must have a working **MaRCoS system**, including:
+
+- A **Red Pitaya** board with the MaRCoS server installed  
+- A **host computer** configured as a MaRCoS client  
+- **Static IP networking** between the host and the Red Pitaya  
+
+If MaRCoS + Red Pitaya is not configured, MaRGE can still be launched in **Trial Mode**, but hardware acquisition features will not be available.
 
 ## 1. Install MaRGE from PyPI
 MaRGE is available on PyPI, making it easy to install with `pip`.  
@@ -32,26 +41,33 @@ If you plan to customize or add sequences, modify the GUI, or develop new featur
 
 ### Installation
 
-Open a terminal and create a virtual environment in the desired folder.
-Make sure you have `pip` installed.
-Then, run:
+Install MaRGE with pip if you only need to run the GUI and do not plan to modify the source code or add custom sequences.
 
-```bash
-  pip install marge-mri==0.9.1b1
-````
+    Note: Tyger capabilities are not supported from pip installation.
 
-### Running the GUI
+1. Go to your project folder.Create and activate a virtual environment:
 
-Once installed, you can launch the MaRGE graphical interface from Python:
+* Ubuntu
+  ```bash
+  python3 -m venv venv
+  source venv/bin/activate
+  ```
+* Windows
+  ```bash
+  python -m venv venv
+  source venv/Scripts/activate
+  ```
 
-```python
-# Import marge
-from marge import main
+2. Install marge-mri
+   ```bash
+   pip install marge-mri==1.0.0b1
+   ```
 
-# Call MaRCoS Graphical Environment (MaRGE)
-main.MaRGE()
-```
-Configure your session and hardware following this [link](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
+3. Launch the GUI from terminal:
+   ```bash
+     marge-mri
+   ```
+4. Configure your session and hardware following this [link](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
 
 ### Project Folder Structure
 
@@ -91,24 +107,85 @@ project-folder/
 Installing MaRGE from source is recommended for users who want full control over the codebase.  
 This option allows you to modify existing sequences, extend the GUI, contribute new features, or adapt MaRGE to your specific workflows.
 
-1. Clone MaRGE repository into the desired folder:
-   ```sh
-   git clone https://github.com/josalggui/MaRGE.git
-   ```
-2. Open the folder and create a virtual environment
-   ```bash
-   python -m venv venv
-   source venv/bin/activate   # Linux/macOS
-   venv\Scripts\activate      # Windows
-   ```
-3. Install all required modules:
-   ```sh
-   pip install -r requirements.txt
-   ```
-4. Run MaRGE executing the `main.py` file located in `marge` folder.
+1. Go to the folder where you want to create the project and clone the repo
+    ```bash
+    git clone https://github.com/josalggui/MaRGE.git
+    ```
+
+2. Go into the created `MaRGE` folder. Create and activate a virtual environment.
+Then, add the current folder (MaRGE) to Python's module search path:
+* Ubuntu
+    ```bash
+    cd MaRGE
+    python3 -m venv venv
+    source venv/bin/activate
+    export PYTHONPATH=$(pwd)
+    ```
+* Windows
+    ```bash
+    cd MaRGE
+    python -m venv venv
+    source venv/Scripts/activate
+    export PYTHONPATH=$(pwd)
+    ```
+3. Install requirements
+    ```bash
+    pip install -r requirements.txt
+    ```
+4. Go into `MaRGE/marge` folder and run the `main.py`.
+* Ubuntu
+    ```bash
+    cd marge
+    python main.py
+    ```
+* Windows
+    ```bash
+    cd marge
+    python3 main.py
+    ```
 5. Configure your session and hardware following this [link](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
 
-## 3. Set-up the Red Pitaya and the Host computer (not valid for Windows).
+### Project Folder Structure
+
+Once you launch MaRGE for the first time, it automatically creates the required folder structure and configuration files in the current working directory.
+Some files are created once you access to the Main window by the first time, so do not scare if you miss some files now.
+Example folder structure:
+
+```
+MaRGE/
+├── marge
+├──── autotuning/                    ← RFAutoMaTE related files 
+├──── calibration/                   ← protocols for autocalibration
+├──── configs/                       ← device configuration and hardware settings
+├──── controller/                    ← scripts to control the behavior of the GUI
+├──── docs/                          ← documents for sphinx
+├──── experiments/                   ← acquired raw data (main output)
+├──── logs/                          ← runtime logs and debugging info
+├──── manager/                       ← dicom manager
+├──── marcos/                        ← marcos files
+├──── marge_tyger/                   ← tyger scripts
+├──── marge_utils/                   ← usefull standalone methods
+├──── protocols/                     ← protocols defined by the user
+├──── recon/                         ← standalone reconstruction methods
+├──── reports/                       ← reports generated by the user
+├──── resources/                     ← folder that contains images and icons
+├──── seq/                           ← sequences (can be executed in standalone)
+├──── ui/                            ← scrits with the user interface windows
+├──── vna/                           ← scripts related to the nanovna
+├──── widgets/                       ← widget used to build the ui
+├──── communicateRP.sh               ← script to interact with Red Pitaya
+├──── main.py                        ← Main script to run MaRGE
+├──── marcos_install.sh              ← script to set up a red pitaya, configuring the server and client
+├──── ps_interpreter.log             ← low-level interpreter log
+├── README.md                        ← MaRGE readme file
+├── pyproject.toml                   ← pypi related file
+├── setup.py                         ← pypi related file
+├── MANIFEST.in                      ← pypi related file
+├── requirements.txt                 ← required modules to make it work properly
+
+```
+
+## 3. Set-up the Red Pitaya and the Host computer (Ubuntu).
 1. Execute the `marcos_install.sh` file as sudo user. There are three alternatives to access the file:
    1. If MaRGE is already in the computer, find it in the `marge` folder.
    2. Download the file from this [link](https://upvedues-my.sharepoint.com/:x:/g/personal/joalgui2_upv_edu_es/ERXa7bjXsyZBsiSNB4lOBPkBLwz1MPl9lsJeQ6DPvqkGaQ?download=1).
