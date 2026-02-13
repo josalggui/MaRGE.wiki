@@ -12,6 +12,3 @@ Local integration of SNRaware should be added so that its functionality is avail
 ### Fix error with cuda-gpu module (probably delete until SNRaware is included)
 There is a known error related to the CUDA-GPU module that likely stems from missing or incompatible dependencies.
 The safest approach may be to temporarily disable or remove the CUDA module to prevent runtime failures.
-
-### TSE sequence bug
-From commit e149b79b, TSE sequence modified by Blümich does not provide a stable fitting to T2 estimation.
