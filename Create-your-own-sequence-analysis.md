@@ -14,6 +14,7 @@ The sequence analysis template is designed to:
 - Return:
   - A dictionary of numerical results (`output_dict`)
   - A list of plotting instructions (`outputs`)
+  - A list of matadata to be included in dicom files (`dicom_meta_data`)
 
 The template is intentionally modular so it can be reused across different sequences with minimal changes.
 
@@ -63,6 +64,9 @@ This one-to-one mapping is required for automatic execution.
 
 - **outputs** *(list)*  
   List of plotting dictionaries used by the visualization framework.
+
+- **dicom_meta_data** *(dict)*  
+  Stores metadata that will be included in the dicom tags.
 
 ---
 

@@ -2,9 +2,9 @@
 
 ## Index
 1. Requirements
-2. Install MaRGe from PyPI
+2. Install MaRGE from PyPI
 3. Install MaRGE from source 
-4. Set-up the Red Pitaya and the Host computer (not valid for Windows).
+4. Set up the Red Pitaya and the Host computer (not valid for Windows).
 
 ## 1. Requirements
 
@@ -47,16 +47,16 @@ Install MaRGE with pip if you only need to run the GUI and do not plan to modify
 
 1. Go to your project folder.Create and activate a virtual environment:
 
-* Ubuntu
-  ```bash
-  python3 -m venv venv
-  source venv/bin/activate
-  ```
-* Windows
-  ```bash
-  python -m venv venv
-  source venv/Scripts/activate
-  ```
+   * Ubuntu
+     ```bash
+     python3 -m venv venv
+     source venv/bin/activate
+     ```
+   * Windows
+     ```bash
+     python -m venv venv
+     source venv/Scripts/activate
+     ```
 
 2. Install marge-mri
    ```bash
@@ -114,35 +114,35 @@ This option allows you to modify existing sequences, extend the GUI, contribute 
 
 2. Go into the created `MaRGE` folder. Create and activate a virtual environment.
 Then, add the current folder (MaRGE) to Python's module search path:
-* Ubuntu
-    ```bash
-    cd MaRGE
-    python3 -m venv venv
-    source venv/bin/activate
-    export PYTHONPATH=$(pwd)
-    ```
-* Windows
-    ```bash
-    cd MaRGE
-    python -m venv venv
-    source venv/Scripts/activate
-    export PYTHONPATH=$(pwd)
-    ```
+   * Ubuntu
+       ```bash
+       cd MaRGE
+       python3 -m venv venv
+       source venv/bin/activate
+       export PYTHONPATH=$(pwd)
+       ```
+   * Windows
+       ```bash
+       cd MaRGE
+       python -m venv venv
+       source venv/Scripts/activate
+       export PYTHONPATH=$(pwd)
+       ```
 3. Install requirements
     ```bash
     pip install -r requirements.txt
     ```
 4. Go into `MaRGE/marge` folder and run the `main.py`.
-* Ubuntu
-    ```bash
-    cd marge
-    python main.py
-    ```
-* Windows
-    ```bash
-    cd marge
-    python3 main.py
-    ```
+   * Ubuntu
+       ```bash
+       cd marge
+       python main.py
+       ```
+   * Windows
+       ```bash
+       cd marge
+       python3 main.py
+       ```
 5. Configure your session and hardware following this [link](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
 
 ### Project Folder Structure
@@ -182,10 +182,9 @@ MaRGE/
 ├── setup.py                         ← pypi related file
 ├── MANIFEST.in                      ← pypi related file
 ├── requirements.txt                 ← required modules to make it work properly
-
 ```
 
-## 3. Set-up the Red Pitaya and the Host computer (Ubuntu).
+## 3. Set up the Red Pitaya and the Host computer (Ubuntu).
 1. Execute the `marcos_install.sh` file as sudo user. There are three alternatives to access the file:
    1. If MaRGE is already in the computer, find it in the `marge` folder.
    2. Download the file from this [link](https://upvedues-my.sharepoint.com/:x:/g/personal/joalgui2_upv_edu_es/ERXa7bjXsyZBsiSNB4lOBPkBLwz1MPl9lsJeQ6DPvqkGaQ?download=1).
@@ -198,7 +197,7 @@ MaRGE/
 2. Follow the instructions indicated in the terminal.
 
 The `marcos_install.sh` script will guide the user through the full process from inserting the SD card into your computer
-up to installing marcos server into the red pitaya.
+up to installing MaRCoS server into the red pitaya.
 The steps followed by the script are:
 1) Download the OS image (if not already present).
 2) Extract the image archive (if needed).
