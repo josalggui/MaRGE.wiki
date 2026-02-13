@@ -172,8 +172,6 @@ Multiple plots can be returned by appending additional plot dictionaries to the 
 
 ---
 
----
-
 ## Executing Sequence Analysis Standalone
 
 The sequence analysis can be run in **Standalone mode** directly using the `run_recon` function. This allows automatic detection of the sequence from the `.mat` file and generates plots without needing additional plotting calls.  
