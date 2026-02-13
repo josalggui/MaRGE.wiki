@@ -110,8 +110,7 @@ The main window becomes accessible after clicking the <img src="images/icons/hom
     - <img src="images/icons/calibration-light.png" width="15" height="15"> Run system calibration protocol.
     - <img src="images/icons/localizer-light.png" width="15" height="15"> Run Localizer protocol.
     - <img src="images/icons/clipboard-list-check.png" width="15" height="15"> Add selected sequence to the waiting list.  
-    - <img src="images/icons/acquire.png" width="15" height="15"> Run selected sequence (not preferred, it will freeze the GUI until sequence finish).
-    - <img src="images/icons/iterate.png" width="15" height="15"> Set iterative mode ON. To be used together with <img src="images/icons/acquire.png" width="15" height="15">
+    - <img src="images/icons/iterate.png" width="15" height="15"> Add selected sequence to the waiting list iteratively.
     - <img src="images/icons/bender.png" width="15" height="15"> Run all the sequences on the selected protocol.
     - <img src="images/icons/plotSequence.png" width="15" height="15"> Plot the selected sequence.
     - <img src="images/icons/saveParameters.png" width="15" height="15"> Save the parameters corresponding to the current sequence configuration.
