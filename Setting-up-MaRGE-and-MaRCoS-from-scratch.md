@@ -60,7 +60,7 @@ Install MaRGE with pip if you only need to run the GUI and do not plan to modify
 
 2. Install marge-mri
    ```bash
-   pip install marge-mri==1.0.0b1
+   pip install marge-mri==1.0.0b2
    ```
 
 3. Launch the GUI from terminal:
