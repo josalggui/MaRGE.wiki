@@ -12,3 +12,7 @@ Local integration of SNRaware should be added so that its functionality is avail
 ### Fix error with cuda-gpu module (probably delete until SNRaware is included)
 There is a known error related to the CUDA-GPU module that likely stems from missing or incompatible dependencies.
 The safest approach may be to temporarily disable or remove the CUDA module to prevent runtime failures.
+
+### Length measurement tool
+Add an interactive image-based length measurement tool that allows users to measure distances directly within displayed images.
+The tool should let users select two or more points (e.g., by mouse click) and compute the pixel distance between them, with optional conversion to real-world units using a configurable scale factor (pixels-per-unit or reference object calibration).
