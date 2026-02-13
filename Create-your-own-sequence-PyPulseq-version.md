@@ -14,7 +14,7 @@ The overall structure remains the same as in the standard `mriBlankSeq` framewor
 - `sequenceTime`
 - `sequenceAtributes`
 - `sequenceRun`
-- `sequenceAnalysis` (optional if a standalone analysis is created)
+- `sequenceAnalysis` (optional if a [standalone analysis](https://github.com/josalggui/MaRGE/wiki/Create-your-own-sequence-analysis) is created)
 
 The primary difference is in the `sequenceRun` method, where the sequence is implemented using **PyPulseq**.
 
