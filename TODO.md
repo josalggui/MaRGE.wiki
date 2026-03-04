@@ -6,9 +6,6 @@ This task involves adding full Multiple-Input Multiple-Output (MIMO) support to 
 ### User defined sequences in pypi version
 The PyPI-distributed version should be extended to allow users to define and inject custom sequences (e.g., training, pilot, or synchronization sequences) without modifying the source code. This can be achieved through a well-documented API or configuration interface that accepts sequence definitions at runtime or via external files. The goal is to improve usability and extensibility for advanced users while keeping sensible defaults for standard use cases.
 
-### Include local SNRaware
-Local integration of SNRaware should be added so that its functionality is available without requiring an external or system-wide installation. This includes bundling the necessary modules, managing dependencies, and exposing a clean interface between SNRaware and the main processing pipeline.
-
 ### Fix error with cuda-gpu module (probably delete until SNRaware is included)
 There is a known error related to the CUDA-GPU module that likely stems from missing or incompatible dependencies.
 The safest approach may be to temporarily disable or remove the CUDA module to prevent runtime failures.
