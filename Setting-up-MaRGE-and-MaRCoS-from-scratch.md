@@ -18,7 +18,7 @@
 2. **Python 3**
    - Python 3 must be installed on your system.
    - Tested versions:
-     - Python 3.10 on Ubuntu
+     - Python 3.10 on Ubuntu (Python 3.12 from v1.0.0b4)
      - Python 3.13 on Windows
 
 3. **Internet Connection**
