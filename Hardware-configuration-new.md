@@ -91,7 +91,7 @@ Once all elements are configured:
 - All checks should be marked.
 - The <img src="images/icons/home.png" width="15" height="15"> and <img src="images/icons/demo.png" width="15" height="15"> buttons become available.
 
-`Bash path`:
+**IMPORTANT** `Bash path`:
 - Use "C:/path/to/git_bash.exe" for Windows
 - Use "gnome-terminal" for Ubuntu
 
