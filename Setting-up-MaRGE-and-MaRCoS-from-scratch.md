@@ -136,12 +136,12 @@ Then, add the current folder (MaRGE) to Python's module search path:
    * Ubuntu
        ```bash
        cd marge
-       python main.py
+       python3 main.py
        ```
    * Windows
        ```bash
        cd marge
-       python3 main.py
+       python main.py
        ```
 5. Configure your session and hardware following this [link](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
 
