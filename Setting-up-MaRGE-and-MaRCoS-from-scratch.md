@@ -19,7 +19,7 @@
    - Python 3 must be installed on your system.
    - Tested versions:
      - Python 3.10 on Ubuntu (Python 3.12 from v1.0.0b4)
-     - Python 3.13 on Windows (together with Git Bash)
+     - Python 3.13 on Windows 10 or 11 with Git Bash
 
 3. **Internet Connection**
    - Required for installation and dependency setup.
