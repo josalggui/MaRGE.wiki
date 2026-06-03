@@ -4,10 +4,11 @@
 1. Requirements
 2. Install MaRGE from PyPI
 3. Install MaRGE from source 
-4. Set up the Red Pitaya and the Host computer (only tested on Ubuntu 22.04.5 LTS).
+4. Set up the Red Pitaya (MaRCoS Server) and the Host computer (MaRCoS Client)
 5. Set up the client Ethernet port (Ubuntu 22.04 LTS)
 6. Set up the client Ethernet port (Ubuntu 24.04 LTS)
 7. Set up the client Ethernet port (Windows)
+8. Connecting the MaRCoS Client and Server
 
 ## 1. Requirements
 
@@ -319,3 +320,15 @@ TODO
    - Click `Close` to close the Ethernet Properties window.
 
 ![image](images/static_ip_windows.png)
+
+## 8. Connecting the MaRCoS Client and Server
+
+- **Connect the Red Pitaya to the PC**: Use an Ethernet cable to connect the Red Pitaya to your computer.
+- **Access Red Pitaya via SSH**:
+  - Open a terminal on your PC and type:
+    ```bash
+    ssh root@192.168.1.101
+    ```
+  - You should now be able to access the Red Pitaya server.
+
+By following these steps, you ensure that both the client (your PC) and the server (Red Pitaya) have static IP addresses, facilitating a stable and reliable communication channel for MaRGE.
