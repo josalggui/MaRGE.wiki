@@ -26,7 +26,6 @@
 3. **Internet Connection**
    - Required for installation and dependency setup.
 
-
 ### Hardware Requirements (Full Functionality)
 
 To use **MaRGE with full functionality**, you must have a working **MaRCoS system**, including:
@@ -109,6 +108,7 @@ project-folder/
 
 Installing MaRGE from source is recommended for users who want full control over the codebase.  
 This option allows you to modify existing sequences, extend the GUI, contribute new features, or adapt MaRGE to your specific workflows.
+Note that the commands indicated here for Windows run on **GitBash**, not in PowerShell.
 
 1. Go to the folder where you want to create the project and clone the repo
     ```bash
@@ -151,7 +151,9 @@ Then, add the current folder (MaRGE) to Python's module search path:
 ### Note 1
 When you execute `main.py` additional folders are created to save results, configurations, or calibrations.
 These folders are created in the directory where you run `main.py`.
-It is highly recommended to run `main.py` from `MaRGE/marge` folder.
+**It is highly recommended to run `main.py` from `MaRGE/marge` folder.**
+While I am not fully sure, it is possible that `export PYTHONPATH=$(pwd)` command is required each time you initialize
+the virtual environment.
 
 ### Note 2
 The commands indicated for Windows work fine for Git Bash. If you use PowerShell, the commands may be different.
