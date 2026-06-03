@@ -4,7 +4,10 @@
 1. Requirements
 2. Install MaRGE from PyPI
 3. Install MaRGE from source 
-4. Set up the Red Pitaya and the Host computer (not valid for Windows).
+4. Set up the Red Pitaya and the Host computer (only tested on Ubuntu 22.04.5 LTS).
+5. Set up the client Ethernet port (Ubuntu 22.04 LTS)
+6. Set up the client Ethernet port (Ubuntu 24.04 LTS)
+7. Set up the client Ethernet port (Windows)
 
 ## 1. Requirements
 
@@ -13,7 +16,7 @@
 1. **Operating System**
    - The full setup process has been tested on **Ubuntu 22.04.5 LTS**.
    - Windows users can install **MaRGE**, but cannot set up the MaRCoS server or client using this method.
-   - On Windows, MaRCoS server/client installation must follow the [legacy](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya) method.
+   - On Windows, MaRCoS server installation must follow the [legacy](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya) method.
    - **Git Bash** must be installed on Windows, as MaRGE uses it to communicate with the Red Pitaya.
 
 2. **Python 3**
@@ -26,6 +29,11 @@
 3. **Internet Connection**
    - Required for installation and dependency setup.
 
+4. **Available Ethernet port**
+   - Ethernet port to connect to the Red Pitaya. MaRGE make use of static IP address to communicate with the Red Pitaya 
+   - In Ubuntu, during server and client configuration following section 4 of this tutorial, Ethernet port is automatically configured.
+   - If only the Ethernet port needs to be configured, follow sections 5, 6, or 7 depending on your operative system.
+
 ### Hardware Requirements (Full Functionality)
 
 To use **MaRGE with full functionality**, you must have a working **MaRCoS system**, including:
@@ -36,7 +44,7 @@ To use **MaRGE with full functionality**, you must have a working **MaRCoS syste
 
 If MaRCoS + Red Pitaya is not configured, MaRGE can still be launched in **Trial Mode**, but hardware acquisition features will not be available.
 
-## 1. Install MaRGE from PyPI
+## 2. Install MaRGE from PyPI
 MaRGE is available on PyPI, making it easy to install with `pip`.  
 This option is ideal for users who want to use the existing sequences and toolkits.  
 If you plan to customize or add sequences, modify the GUI, or develop new features, proceed to the next section.
@@ -104,7 +112,7 @@ project-folder/
    
     You can safely delete or move these folders between sessions; MaRGE will recreate them if needed.
 
-## 2. Install MaRGE from source
+## 3. Install MaRGE from source
 
 Installing MaRGE from source is recommended for users who want full control over the codebase.  
 This option allows you to modify existing sequences, extend the GUI, contribute new features, or adapt MaRGE to your specific workflows.
@@ -221,7 +229,7 @@ MaRGE/
 ├── requirements.txt                 ← required modules to make it work properly
 ```
 
-## 3. Set up the Red Pitaya and the Host computer (Ubuntu).
+## 4. Set up the Red Pitaya and the Host computer (Ubuntu).
 1. Execute the `marcos_install.sh` file as sudo user. There are three alternatives to access the file:
    1. If MaRGE is already in the computer, find it in the `marge` folder.
    2. Download the file from this [link](https://upvedues-my.sharepoint.com/:x:/g/personal/joalgui2_upv_edu_es/ERXa7bjXsyZBsiSNB4lOBPkBLwz1MPl9lsJeQ6DPvqkGaQ?download=1).
@@ -254,3 +262,58 @@ Just follow the instructions to configure your SD card, Ethernet port, server, a
 1) This script will modify your Ethernet configuration, a backup will be created in /etc/netplan
 2) .ssh/known_hosts ownership will pass from user to sudo user
 3) Run this script under your own risk.
+
+## 5. Set up the client Ethernet port (Ubuntu 22.04 LTS)
+**Steps**
+1. **Open Netplan Configuration File**:
+     ```bash
+     cd /etc/netplan
+     sudo nano 01-network-manager-all.yaml
+     ```
+2. **Edit the Configuration File**:
+   - Modify the file to include the following configuration (replace `**your_ethernet_interface**` with the actual name of your Ethernet interface, which you can find by typing `ifconfig` in the terminal):
+     ```yaml
+     network:
+       version: 2
+       renderer: NetworkManager
+       ethernets:
+         **your_ethernet_interface**:
+            dhcp4: no
+            addresses: [192.168.1.100/24]
+            gateway4: 192.168.1.1
+            nameservers:
+              addresses: [8.8.8.8, 8.8.4.4]
+     ```
+3. **Apply the Configuration**:
+   - Save and exit the editor.
+   - Apply the configuration by typing:
+     ```bash
+     sudo netplan try
+     ```
+   - Confirm the changes when prompted.
+4. **Restart the Computer**:
+   - After restarting, verify the IP address by typing `ifconfig` in the terminal. You should see `192.168.1.100` assigned to your Ethernet interface.
+
+## 6. Set up the client Ethernet port (Ubuntu 24.04 LTS)
+TODO
+
+## 7. Set up the client Ethernet port (Windows)
+**Steps:**
+1. **Open Network Connections**:
+   - Press `Windows + R` to open the Run dialog box.
+   - Type `ncpa.cpl` and press Enter to open the Network Connections window.
+2. **Access Ethernet Properties**:
+   - Right-click on your Ethernet connection and select `Properties`.
+3. **Select IPv4 Properties**:
+   - In the Ethernet Properties window, select `Internet Protocol Version 4 (TCP/IPv4)` and click on the `Properties` button.
+4. **Configure Static IP**:
+   - In the Internet Protocol Version 4 (TCP/IPv4) Properties window, select `Use the following IP address`.
+   - Enter the following details:
+     - **IP address**: `192.168.1.100`
+     - **Subnet mask**: `255.255.255.0`
+   - Select `Use the following DNS server addresses` and leave them blank.
+5. **Save and Exit**:
+   - Click `OK` to save the changes and close the properties window.
+   - Click `Close` to close the Ethernet Properties window.
+
+![image](images/static_ip_windows.png)
