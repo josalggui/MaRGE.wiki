@@ -13,16 +13,19 @@
 1. **Operating System**
    - The full setup process has been tested on **Ubuntu 22.04.5 LTS**.
    - Windows users can install **MaRGE**, but cannot set up the MaRCoS server or client using this method.
-   - On Windows, MaRCoS server/client installation must follow the legacy method.
+   - On Windows, MaRCoS server/client installation must follow the [legacy](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya) method.
+   - **Git Bash** must be installed on Windows, as MaRGE uses it to communicate with the Red Pitaya.
 
 2. **Python 3**
    - Python 3 must be installed on your system.
    - Tested versions:
-     - Python 3.10 on Ubuntu (Python 3.12 from v1.0.0b4)
-     - Python 3.13 on Windows 10 or 11 with Git Bash
+       - Python 3.10 (tested on Ubuntu 22.04 LTS up to v1.0.0b3)
+       - Python 3.12 (tested on Ubuntu 24.04 LTS from v1.0.0b4)
+       - Python 3.13 on Windows 10 or 11 with Git Bash
 
 3. **Internet Connection**
    - Required for installation and dependency setup.
+
 
 ### Hardware Requirements (Full Functionality)
 
