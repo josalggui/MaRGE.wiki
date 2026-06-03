@@ -296,6 +296,8 @@ Just follow the instructions to configure your SD card, Ethernet port, server, a
 
 ## 6. Set up the client Ethernet port (Ubuntu 24.04 LTS)
 TODO
+**Note**: New versions of Ubuntu allows to do the network configuration through the graphical interface.
+
 
 ## 7. Set up the client Ethernet port (Windows)
 **Steps:**
