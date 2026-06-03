@@ -15,7 +15,7 @@
 
 1. **Operating System**
    - The full setup process has been tested on **Ubuntu 22.04.5 LTS**.
-   - Windows users can install **MaRGE**, but cannot set up the MaRCoS server or client using this method.
+   - Windows users can install **MaRGE**, but cannot set up the MaRCoS server using this method.
    - On Windows, MaRCoS server installation must follow the [legacy](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya) method.
    - **Git Bash** must be installed on Windows, as MaRGE uses it to communicate with the Red Pitaya.
 
