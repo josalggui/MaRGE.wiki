@@ -416,6 +416,20 @@ If the MaRCoS server was installed using `marcos_install.sh`, the SSH keys shoul
 
 If the Red Pitaya has been reinstalled, reimaged, or configured with a different SD card, SSH may report a host key mismatch. This is expected because the device has generated a new SSH key.
 
+To remove the outdated key, run:
+
+```bash
+ssh-keygen -R 192.168.1.101
+```
+
+Then reconnect:
+
+```bash
+ssh root@192.168.1.101
+```
+
+and accept the new host key when prompted.
+
 When using `marcos_install.sh`, outdated SSH keys are removed automatically during the installation process. Otherwise, remove the old entry from `~/.ssh/known_hosts` and reconnect.
 
 ### Troubleshooting
