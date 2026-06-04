@@ -4,11 +4,12 @@
 1. Requirements
 2. Install MaRGE from PyPI
 3. Install MaRGE from source 
-4. Set up the Red Pitaya (MaRCoS Server) and the Host computer (MaRCoS Client)
+4. Full MaRCoS Setup (Red Pitaya Server and Host Computer Client)
 5. Set up the client Ethernet port (Ubuntu 22.04 LTS)
 6. Set up the client Ethernet port (Ubuntu 24.04 LTS)
 7. Set up the client Ethernet port (Windows)
-8. Connecting the MaRCoS Client and Server
+8. Setting up the MaRCoS server (Red Pitaya) with a static IP
+9. Connecting the MaRCoS Client and Server
 
 ## 1. Requirements
 
@@ -236,9 +237,27 @@ MaRGE/
 ├── requirements.txt                 ← required modules to make it work properly
 ```
 
-## 4. Set up the Red Pitaya (Server) and the Host computer (Client).
+## 4.  Full set up the Red Pitaya (Server) and the Host computer (Client).
+This is the recommended setup method for Ubuntu users. The marcos_install.sh script performs the complete MaRCoS
+installation and configuration process, including:
+
+* Preparing the Red Pitaya SD card 
+* Installing and configuring the MaRCoS server 
+* Assigning the Red Pitaya static IP address 
+* Configuring the host computer Ethernet interface 
+* Updating SSH keys and client configuration
+
+If you successfully complete this section, you do not need to follow Sections 5 or 6 manually.
+Those sections are provided only for users who need to configure the Ethernet interface separately or troubleshoot
+network settings.
+
+**Who should use this section?**
+
+Use this procedure if you are setting up a new Red Pitaya or a new MaRCoS installation from scratch on Ubuntu.
+The script automates both server and client configuration and is the fastest way to obtain a working MaRCoS environment.
+
 **The procedure described in this section has been developed and tested on Ubuntu systems.
-Other Linux distributions may not be compatible, and and Windows or macOS is not supported.
+Other Linux distributions may not be compatible, and Windows or macOS is not supported.**
 1. Execute the `marcos_install.sh` file as sudo user. There are three alternatives to access the file:
    1. If MaRGE is already in the computer, find it in the `marge` folder.
    2. Download the file from this [link](https://upvedues-my.sharepoint.com/:x:/g/personal/joalgui2_upv_edu_es/ERXa7bjXsyZBsiSNB4lOBPkBLwz1MPl9lsJeQ6DPvqkGaQ?download=1).
@@ -329,7 +348,39 @@ TODO
 
 ![image](images/static_ip_windows.png)
 
-## 8. Connecting the MaRCoS Client and Server
+## 8. Setting up the MaRCoS server (Red Pitaya) with a static IP
+
+**Steps**
+1. **Insert the SD Card**: Insert the SD card into your computer SD card slot.
+2. **[Download compressed SD image](https://upvedues-my.sharepoint.com/:x:/g/personal/joalgui2_upv_edu_es/ER5En2Nm7YpAnkEvSG87J98BL1wH4LZHpa4ZUyKQED5-xA?download=1)**.
+3. **Extract SD image**.
+    ```bash
+    tar -xvf sdimage-bootpart-202004030120-mmcblk0.direct.tar.bz2
+    ```
+4. **Flash SD image into the SD card**.
+    ```bash
+    sudo dd if=./sdimage-bootpart-202004030120-mmcblk0.direct of=/dev/mmcblk0 bs=1M && sync
+    ```
+   where `/dev/mmcblk0` is the SD card device; it may be different on your system.
+5. **Access the Network Configuration File**: Navigate to the `/etc/network` file inside the SD card. Then open the `interfaces` file:
+     ```bash
+     sudo nano interfaces
+     ```
+6. **Modify `interfaces` file**: Replace the `# Wired or wireless interfaces` section with the following content to set a static IP:
+     ```yaml
+     # Wired or wireless interfaces
+     auto eth0
+     iface eth0 inet static
+        address 192.168.1.101
+        netmask 255.255.255.0
+        gateway 192.168.1.1
+     ```
+4. **Save and Exit**: Save the changes and safely remove the SD card.
+5. **Insert the SD Card into Red Pitaya**.
+
+This fixes the IP of your sever to 192.168.1.101.
+
+## 9. Connecting the MaRCoS Client and Server
 
 - **Connect the Red Pitaya to the PC**: Use an Ethernet cable to connect the Red Pitaya to your computer.
 - **Access Red Pitaya via SSH**:
