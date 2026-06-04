@@ -237,7 +237,8 @@ MaRGE/
 ├── requirements.txt                 ← required modules to make it work properly
 ```
 
-## 4.  Full set up the Red Pitaya (Server) and the Host computer (Client).
+## 4. Full MaRCoS Setup (Red Pitaya Server and Host Computer Client)
+
 This is the recommended setup method for Ubuntu users. The marcos_install.sh script performs the complete MaRCoS
 installation and configuration process, including:
 
