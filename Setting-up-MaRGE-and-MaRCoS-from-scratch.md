@@ -383,12 +383,52 @@ This fixes the IP of your sever to 192.168.1.101.
 
 ## 9. Connecting the MaRCoS Client and Server
 
-- **Connect the Red Pitaya to the PC**: Use an Ethernet cable to connect the Red Pitaya to your computer.
-- **Access Red Pitaya via SSH**:
-  - Open a terminal on your PC and type:
-    ```bash
-    ssh root@192.168.1.101
-    ```
-  - You should now be able to access the Red Pitaya server.
+Once the Red Pitaya has been configured and the host computer Ethernet interface has been set up, connect both devices using an Ethernet cable.
 
-By following these steps, you ensure that both the client (your PC) and the server (Red Pitaya) have static IP addresses, facilitating a stable and reliable communication channel for MaRGE.
+### Verify the Connection
+
+1. **Connect the Red Pitaya to the Host Computer**
+   - Use an Ethernet cable to connect the Red Pitaya directly to the configured Ethernet port on your computer.
+
+2. **Access the Red Pitaya via SSH**
+   - Open a terminal on your computer and run:
+     ```bash
+     ssh root@192.168.1.101
+     ```
+
+3. **Verify Access**
+   - If the connection is successful, you should obtain a shell prompt on the Red Pitaya and be able to interact with the MaRCoS server.
+
+### First Connection
+
+If this is the first time you connect to the Red Pitaya, your SSH client may ask you to verify the host authenticity:
+
+```bash
+The authenticity of host '192.168.1.101 (192.168.1.101)' can't be established.
+Are you sure you want to continue connecting (yes/no/[fingerprint])?
+```
+
+Type `yes` and press Enter to continue. The Red Pitaya will then be added to your list of known SSH hosts.
+
+If the MaRCoS server was installed using `marcos_install.sh`, the SSH keys should already have been configured automatically and the connection may proceed without additional prompts.
+
+### SSH Host Key Changes
+
+If the Red Pitaya has been reinstalled, reimaged, or configured with a different SD card, SSH may report a host key mismatch. This is expected because the device has generated a new SSH key.
+
+When using `marcos_install.sh`, outdated SSH keys are removed automatically during the installation process. Otherwise, remove the old entry from `~/.ssh/known_hosts` and reconnect.
+
+### Troubleshooting
+
+- Verify that the Ethernet cable is properly connected.
+- Confirm that the host computer Ethernet interface is configured with the static IP address `192.168.1.100`.
+- Wait a few moments after powering on the Red Pitaya, especially after a fresh installation, as the first boot may take longer than subsequent boots.
+- If the connection still fails, try:
+
+  ```bash
+  ping 192.168.1.101
+  ```
+
+  to verify network connectivity.
+
+Once communication is established, the MaRCoS client and server are ready to be used with MaRGE.
