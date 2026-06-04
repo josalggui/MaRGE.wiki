@@ -158,19 +158,25 @@ Then, add the current folder (MaRGE) to Python's module search path:
 5. Configure your session and hardware following this [link](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
 
 ### Note 1
-When you execute `main.py` additional folders are created to save results, configurations, or calibrations.
-These folders are created in the directory where you run `main.py`.
-**It is highly recommended to run `main.py` from `MaRGE/marge` folder.**
-While I am not fully sure, it is possible that `export PYTHONPATH=$(pwd)` command is required each time you initialize
-the virtual environment.
+When you run `main.py` additional folders are created to save results, configurations, and calibrations data.
+These folders are created in the directory from which `main.py` is executed.
+
+For this reason, **it is strongly recommended to run `main.py` from `MaRGE/marge` directory.**
+
+`export PYTHONPATH=$(pwd)` command is required each time you initialize the virtual environment,
+unless it has been added to the virtual activation script. Some IDEs, such as Pycharm and Visual Studio
+Code, may automatically configure the Python path or working directory when launching the project, making
+this step unnecessary.
 
 ### Note 2
-The commands indicated for Windows work fine for Git Bash. If you use PowerShell, the commands may be different.
+The commands provided for Windows have been tested with Git Bash and should work as expected.
+As indicated in the requirements, Git Bash is required to run MaRGE on Windows; therefore, it is also recommended to use Git Bash during the installation process.
+For PowerShell environments, some commands may require adaptation to PowerShell syntax.
 
 ### Note 3
 On Ubuntu, some Qt-based applications may fail with an error similar to:
 
-qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
+`qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.`
 
 If this happens, install the required system libraries:
 
@@ -230,7 +236,9 @@ MaRGE/
 ├── requirements.txt                 ← required modules to make it work properly
 ```
 
-## 4. Set up the Red Pitaya and the Host computer (Ubuntu).
+## 4. Set up the Red Pitaya (Server) and the Host computer (Client).
+**The procedure described in this section has been developed and tested on Ubuntu systems.
+Other Linux distributions may not be compatible, and and Windows or macOS is not supported.
 1. Execute the `marcos_install.sh` file as sudo user. There are three alternatives to access the file:
    1. If MaRGE is already in the computer, find it in the `marge` folder.
    2. Download the file from this [link](https://upvedues-my.sharepoint.com/:x:/g/personal/joalgui2_upv_edu_es/ERXa7bjXsyZBsiSNB4lOBPkBLwz1MPl9lsJeQ6DPvqkGaQ?download=1).
