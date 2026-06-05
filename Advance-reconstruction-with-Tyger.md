@@ -35,6 +35,8 @@ The requirements for using tyger reconstruction and tyger denoising with snrawar
 - **Ubuntu 20.04 or later** on any PC running Tyger. The installation instructions in this guide are Ubuntu-specific.
 - **Network connectivity**: a stable internet connection for TEP cloud use, or a dedicated Ethernet link between the scanner PC and the satellite GPU node for local setups.
 - **Minimum 16 GB RAM** recommended for the GPU reconstruction node, particularly when running deep learning models or iterative reconstructions.
+- **Python 3.10 or later** up to v1.0.0b3
+- **Python 3.12 or later** from v1.0.0b4
  
 ## Integration
 The integration supports both acquisition-time and post-processing workflows. Within the acquisition interface, authenticated access to Tyger services is provided through the graphical interface, and users can select the desired processing pipeline prior to sequence execution. Reconstruction results are returned and displayed automatically as part of the acquisition output, requiring no additional intervention beyond launching the scan. To prevent disruption of scanner operation, MaRGE supports parallel execution: new sequences may be initiated while previously acquired datasets are being transmitted or reconstructed remotely.

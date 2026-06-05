@@ -73,22 +73,31 @@ To configure the console and Red Pitayas:
 ![](images/hardware_configuration/hw%20(4).png)
 
 ### RF Configuration and RF Coils
-To set up the RF system:
+The RF tab is used to configure the system's RF parameters and define the available RF coils.
 1. Go to the `RF` tab.
 
 ![](images/hardware_configuration/hw%20(6).png)
 
-2. Define key parameters such as:
+2. Configure the RF system parameterss:
    - Gyromagnetic ratio
    - Larmor frequency
    - RF dead time
-   - LNA gain, used to estimate the noise floor in the baseband.
-3. Add RF coils:
-   - Enter the RF coil ID and its RF efficiency.
-   - Click `Add` to include it in the configuration.
-4. Click `Save` and `Update`.
-   - `RFs` and `RF Coils` should now be checked.
-   - Added RF coils will appear in the selection box of the Session tab.
+   - LNA gain (used to estimate the noise floor in the baseband)
+3. Add the available RF coils:
+   - Enter the RF coil ID
+   - Enter the RF efficiency in units of rad/s/a.u.
+   - Click `Add` to include the coil in the configuration.
+4. Save the configuration
+   - Click `Save` and `Update`.
+   - The `RFs` and `RF Coils` should now appear as configured (checked).
+5. Verfiy the configuration:
+   - The new added RF coils should now be available in the RF coil selection list of the Session tab.
+
+**Note:** RF efficiency is given in **rad/s/a.u.**, where **a.u.** stands for **arbitrary units**.
+An RF amplitude of 1 a.u. corresponds to the maximum amplitude delivered by the Red Pitaya transmit chain.
+The actual RF voltage, RF power, and resulting $B_1$ field depend on the gain of the RF amplifier and the
+characteristics of the RF coil. Therefore, RF amplitudes are specified in normalized units rather than physical units.
+The RF efficiency parameter converts these normalized amplitudes into the corresponding nutation rate ($\gamma B_1$).
 
 ![](images/hardware_configuration/hw%20(7).png)
 
@@ -105,9 +114,10 @@ Once all elements are configured:
 A valid Bash executable must be specified for MaRGE to communicate with the Red Pitaya.
 - Use "C:/path/to/git_bash.exe" for Windows
 - Use "gnome-terminal" for Ubuntu
-Together with the Red Pitaya IPI address configured in the **Console** tab, this is the minimum configuration required to access the scanner hardware.
+Together with the Red Pitaya IP address configured in the **Console** tab, this is the minimum configuration required to access the scanner hardware.
 
 `Tyger server`:
+- You need to have tyger configured in your PC. [Check here](https://github.com/josalggui/MaRGE/wiki/Advance-reconstruction-with-Tyger)
 - Specify the host of your Tyger server, if applicable.
  
 ![](images/hardware_configuration/hw%20(8).png)

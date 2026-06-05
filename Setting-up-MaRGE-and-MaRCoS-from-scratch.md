@@ -45,6 +45,7 @@ To use **MaRGE with full functionality**, you must have a working **MaRCoS syste
 - **Static IP networking** between the host and the Red Pitaya  
 
 If MaRCoS + Red Pitaya is not configured, MaRGE can still be launched in **Trial Mode**, but hardware acquisition features will not be available.
+The MaRCoS setup procedure is described in Section 4.
 
 ## 2. Install MaRGE from PyPI
 MaRGE is available on PyPI, making it easy to install with `pip`.  
@@ -57,7 +58,29 @@ Install MaRGE with pip if you only need to run the GUI and do not plan to modify
 
     Note: Tyger capabilities are not supported from pip installation.
 
-1. Go to your project folder.Create and activate a virtual environment:
+1. (Ubuntu only) Install Qt system libraries
+
+   Some Ubuntu installations may be missing libraries required by Qt applications. Before running MaRGE by the first
+time, install the required system packages:
+
+    ```bash
+    sudo apt update
+    sudo apt install -y \
+     libxcb-cursor0 \
+     libxcb-xinerama0 \
+     libxcb-icccm4 \
+     libxcb-image0 \
+     libxcb-keysyms1 \
+     libxcb-render-util0 \
+     libxkbcommon-x11-0 \
+     libxcb-randr0 \
+     libxcb-shape0 \
+     libxcb-xfixes0 \
+     libgl1 \
+     libegl1
+    ```
+   
+2. Go to your project folder.Create and activate a virtual environment:
 
    * Ubuntu
      ```bash
@@ -70,16 +93,24 @@ Install MaRGE with pip if you only need to run the GUI and do not plan to modify
      source venv/Scripts/activate
      ```
 
-2. Install marge-mri
+3. Install marge-mri
    ```bash
    pip install marge-mri==1.0.0b2
    ```
 
-3. Launch the GUI from terminal:
+4. Launch the GUI from terminal:
    ```bash
      marge-mri
    ```
-4. Configure your session and hardware following this [link](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
+   
+5. Configure your MaRGE session and hardware by following this
+   [Hardware Configuration Guide](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
+
+   **Prerequisite:** Hardware configuration requires a working MaRCoS installation
+   (Red Pitaya server, host computer client, and network connection).
+
+   If you have not yet installed and configured MaRCoS, you will need to install MaRCoS after MaRGE installation.
+   **Section 4: Full MaRCoS Setup (Red Pitaya Server and Host Computer Client)**.
 
 ### Project Folder Structure
 
@@ -144,7 +175,29 @@ Then, add the current folder (MaRGE) to Python's module search path:
 3. Install requirements
     ```bash
     pip install -r requirements.txt
+
+4. (Ubuntu only) Install Qt system libraries
+
+   Some Ubuntu installations may be missing libraries required by Qt applications. Before running MaRGE by the first
+time, install the required system packages:
+
+    ```bash
+    sudo apt update
+    sudo apt install -y \
+     libxcb-cursor0 \
+     libxcb-xinerama0 \
+     libxcb-icccm4 \
+     libxcb-image0 \
+     libxcb-keysyms1 \
+     libxcb-render-util0 \
+     libxkbcommon-x11-0 \
+     libxcb-randr0 \
+     libxcb-shape0 \
+     libxcb-xfixes0 \
+     libgl1 \
+     libegl1
     ```
+
 4. Go into `MaRGE/marge` folder and run the `main.py`.
    * Ubuntu
        ```bash
@@ -156,7 +209,14 @@ Then, add the current folder (MaRGE) to Python's module search path:
        cd marge
        python main.py
        ```
-5. Configure your session and hardware following this [link](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
+5. Configure your MaRGE session and hardware by following this
+   [Hardware Configuration Guide](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
+
+   **Prerequisite:** Hardware configuration requires a working MaRCoS installation
+   (Red Pitaya server, host computer client, and network connection).
+
+   If you have not yet installed and configured MaRCoS, you will need to install MaRCoS after MaRGE installation.
+   **Section 4: Full MaRCoS Setup (Red Pitaya Server and Host Computer Client)**.
 
 ### Note 1
 When you run `main.py` additional folders are created to save results, configurations, and calibrations data.
@@ -173,30 +233,6 @@ this step unnecessary.
 The commands provided for Windows have been tested with Git Bash and should work as expected.
 As indicated in the requirements, Git Bash is required to run MaRGE on Windows; therefore, it is also recommended to use Git Bash during the installation process.
 For PowerShell environments, some commands may require adaptation to PowerShell syntax.
-
-### Note 3
-On Ubuntu, some Qt-based applications may fail with an error similar to:
-
-`qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.`
-
-If this happens, install the required system libraries:
-
-```bash
-sudo apt update
-sudo apt install -y \
-  libxcb-cursor0 \
-  libxcb-xinerama0 \
-  libxcb-icccm4 \
-  libxcb-image0 \
-  libxcb-keysyms1 \
-  libxcb-render-util0 \
-  libxkbcommon-x11-0 \
-  libxcb-randr0 \
-  libxcb-shape0 \
-  libxcb-xfixes0 \
-  libgl1 \
-  libegl1
-```
 
 ### Project Folder Structure
 
@@ -258,7 +294,7 @@ Use this procedure if you are setting up a new Red Pitaya or a new MaRCoS instal
 The script automates both server and client configuration and is the fastest way to obtain a working MaRCoS environment.
 
 **The procedure described in this section has been developed and tested on Ubuntu systems.
-Other Linux distributions may not be compatible, and Windows or macOS is not supported.**
+Other Linux distributions may not be compatible, and Windows or macOS are not supported.**
 1. Execute the `marcos_install.sh` file as sudo user. There are three alternatives to access the file:
    1. If MaRGE is already in the computer, find it in the `marge` folder.
    2. Download the file from this [link](https://upvedues-my.sharepoint.com/:x:/g/personal/joalgui2_upv_edu_es/ERXa7bjXsyZBsiSNB4lOBPkBLwz1MPl9lsJeQ6DPvqkGaQ?download=1).
