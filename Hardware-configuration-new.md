@@ -33,14 +33,14 @@ MaRGE requires the following eight elements to be configured upon first use:
 7. RF Coils
 8. Other Hardware and Software Components
 
-## Important
+### Important
 
-To establish communication with the scanner hardware, at minimum the following parameters must be configured:
-
-- In the **Console** tab, add the **Red Pitaya IP address** corresponding to your scanner.
-- In the **Others** tab, set a valid **Bash path** for your operating system.
-
-Without these two settings, MaRGE cannot connect to the Red Pitaya and scanner control will not be available.
+> To establish communication with the scanner hardware, at minimum the following parameters must be configured:
+> 
+> - In the **Console** tab, add the **Red Pitaya IP address** corresponding to your scanner.
+> - In the **Others** tab, set a valid **Bash path** for your operating system.
+> 
+> Without these two settings, MaRGE cannot connect to the Red Pitaya and scanner control will not be available.
 
 ### Setting Up Projects and Study Cases
 To configure a project or study case:
@@ -110,10 +110,19 @@ Once all elements are configured:
 - All checks should be marked.
 - The <img src="images/icons/home.png" width="15" height="15"> and <img src="images/icons/demo.png" width="15" height="15"> buttons become available.
 
-**IMPORTANT** `Bash path`:
-A valid Bash executable must be specified for MaRGE to communicate with the Red Pitaya.
-- Use "C:/path/to/git_bash.exe" for Windows
-- Use "gnome-terminal" for Ubuntu
+**IMPORTANT**
+
+`Bash path`:
+
+A valid Bash executable or terminal command must be specified for MaRGE to communicate with the Red Pitaya.
+
+| Operating System | Bash Path                                                                                                                                                              |
+|------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Windows | `C:/path/to/git_bash.exe`                                                                                                                                              |
+| Ubuntu 22.04 LTS / 24.04 LTS | `gnome-terminal`                                                                                                                                                       |
+| Ubuntu 26.04 LTS | `ptyxis` by default, but `gnome-terminal` recommended                                                                                                                  |
+| Other Linux distributions | Use the terminal emulator available on your system (e.g., `konsole`, `xfce4-terminal`, `mate-terminal`, etc.), but it is reommended to install and use `gnome-terminal` |
+
 Together with the Red Pitaya IP address configured in the **Console** tab, this is the minimum configuration required to access the scanner hardware.
 
 `Tyger server`:

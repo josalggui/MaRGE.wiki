@@ -6,37 +6,113 @@
 3. Install MaRGE from source 
 4. Full MaRCoS Setup (Red Pitaya Server and Host Computer Client)
 5. Set up the client Ethernet port (Ubuntu 22.04 LTS)
-6. Set up the client Ethernet port (Ubuntu 24.04 LTS)
+6. Set up the client Ethernet port (Ubuntu 24.04 LTS and 26.04 LTS)
 7. Set up the client Ethernet port (Windows)
 8. Setting up the MaRCoS server (Red Pitaya) with a static IP
 9. Connecting the MaRCoS Client and Server
 
 ## 1. Requirements
+### Supported Operating Systems
 
-### System Requirements
+MaRGE has been tested on the following operating systems:
 
-1. **Operating System**
-   - The full setup process has been tested on **Ubuntu 22.04.5 LTS**.
-   - Windows users can install **MaRGE**, but cannot set up the MaRCoS server using this method.
-   - On Windows, MaRCoS server installation must follow the [legacy](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya) method.
-   - **Git Bash** must be installed on Windows, as MaRGE uses it to communicate with the Red Pitaya.
+| Operating System | Status     |
+|------------------|------------|
+| Ubuntu 22.04.5 LTS | Supported  |
+| Ubuntu 24.04 LTS | Supported  |
+| Ubuntu 26.04 LTS | Supported  |
+| Windows 10 | Supported  |
+| Windows 11 | Supported  |
 
-2. **Python 3**
-   - Python 3 must be installed on your system.
-   - Tested versions:
-       - Python 3.10 (tested on Ubuntu 22.04 LTS up to v1.0.0b3)
-       - Python 3.12 (tested on Ubuntu 24.04 LTS from v1.0.0b4)
-       - Python 3.13 on Windows 10 or 11 with Git Bash
+#### Note for Ubuntu 26.04 LTS
+> Ubuntu 26.04 LTS uses **Ptyxis** as the default terminal emulator.
+> During testing, some minor issues were encountered when connecting to the server from Ptyxis.
+> For the most reliable experience, it is recommended to use **GNOME Terminal** instead.
+> 
+> ```bash
+> sudo apt update
+> sudo apt install gnome-terminal
+> ```
 
-3. **Internet Connection**
-   - Required for installation and dependency setup.
+#### Note for Windows
+> Installation of the **MaRCoS server from a Windows** is supported only through the [legacy setup](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya) procedure described in the wiki.
+> Alternatively, the MaRCoS server can be installed from a supported Ubuntu system and later used from a Windows computer running MaRGE.
+> [Git Bash](https://gitforwindows.org/) must be installed, as MaRGE uses it to communicate with the Red Pitaya.
 
-4. **Available Ethernet port**
-   - Ethernet port to connect to the Red Pitaya. MaRGE make use of static IP address to communicate with the Red Pitaya 
-   - In Ubuntu, during server and client configuration following section 4 of this tutorial, Ethernet port is automatically configured.
-   - If only the Ethernet port needs to be configured, follow sections 5, 6, or 7 depending on your operative system.
+---
 
-### Hardware Requirements (Full Functionality)
+### Python Requirements
+
+Python 3 is required.
+
+#### Tested Python versions
+
+| Python Version | Platform | Supported MaRGE Versions |
+|---------------|----------|--------------------------|
+| 3.10 | Ubuntu 22.04 LTS | Up to v1.0.0b3 |
+| 3.12 | Ubuntu 24.04 LTS | From v1.0.0b4 |
+| 3.14 | Ubuntu 26.04 LTS | From v1.0.0b4 |
+| 3.13 | Windows 10/11 | Supported with Git Bash |
+
+Other Python 3 versions may work but have not been formally tested.
+
+#### Required Python Tools
+
+The following tools must be available for the selected Python installation:
+
+- `pip` (Python package manager)
+- `venv` (Python virtual environment support)
+- `git` (required to clone repositories and install some dependencies)
+
+On Ubuntu, these packages can be installed with:
+
+```bash
+sudo apt install git python3-pip python3-venv
+```
+
+If multiple Python versions are installed, ensure that `pip` and `venv` correspond to the Python version used for MaRGE.
+
+---
+
+### Network Requirements
+
+#### Internet Connection
+
+An active internet connection is required during installation to download dependencies and complete the setup process.
+
+#### Ethernet Connectivity
+
+A dedicated Ethernet connection to the Red Pitaya is required.
+
+- MaRGE communicates with the Red Pitaya using a static IP configuration.
+- During the server and client setup process (Section 4 of the installation tutorial), the Ethernet interface is configured automatically on Ubuntu systems.
+- If only Ethernet configuration is needed, follow Sections 5, 6, or 7 of the tutorial according to your operating system.
+
+---
+
+### Hardware Requirements
+
+#### Required Hardware
+
+- Red Pitaya board
+- Available Ethernet port on the host computer
+
+---
+
+### Summary
+
+#### Minimum Requirements
+
+- Supported operating system (Ubuntu 22.04+, Ubuntu 24.04+ for the latest releases, or Windows 10/11)
+- Python 3
+- `pip` and `venv` for the selected Python installation
+- `git`
+- Internet connection for installation
+- Available Ethernet port
+- Red Pitaya device
+- Git Bash (Windows only)
+
+#### Hardware Requirements (Full Functionality)
 
 To use **MaRGE with full functionality**, you must have a working **MaRCoS system**, including:
 
@@ -80,7 +156,7 @@ time, install the required system packages:
      libegl1
     ```
    
-2. Go to your project folder.Create and activate a virtual environment:
+2. Go to your project folder and create and activate a virtual environment:
 
    * Ubuntu
      ```bash
@@ -151,32 +227,7 @@ Installing MaRGE from source is recommended for users who want full control over
 This option allows you to modify existing sequences, extend the GUI, contribute new features, or adapt MaRGE to your specific workflows.
 Note that the commands indicated here for Windows run on **GitBash**, not in PowerShell.
 
-1. Go to the folder where you want to create the project and clone the repo
-    ```bash
-    git clone https://github.com/josalggui/MaRGE.git
-    ```
-
-2. Go into the created `MaRGE` folder. Create and activate a virtual environment.
-Then, add the current folder (MaRGE) to Python's module search path:
-   * Ubuntu
-       ```bash
-       cd MaRGE
-       python3 -m venv venv
-       source venv/bin/activate
-       export PYTHONPATH=$(pwd)
-       ```
-   * Windows
-       ```bash
-       cd MaRGE
-       python -m venv venv
-       source venv/Scripts/activate
-       export PYTHONPATH=$(pwd)
-       ```
-3. Install requirements
-    ```bash
-    pip install -r requirements.txt
-
-4. (Ubuntu only) Install Qt system libraries
+1. (Ubuntu only) Install Qt system libraries
 
    Some Ubuntu installations may be missing libraries required by Qt applications. Before running MaRGE by the first
 time, install the required system packages:
@@ -197,6 +248,31 @@ time, install the required system packages:
      libgl1 \
      libegl1
     ```
+   
+2. Go to the folder where you want to create the project and clone the repo
+    ```bash
+    git clone https://github.com/josalggui/MaRGE.git
+    ```
+
+3. Go into the created `MaRGE` folder. Create and activate a virtual environment.
+Then, add the current folder (MaRGE) to Python's module search path:
+   * Ubuntu
+       ```bash
+       cd MaRGE
+       python3 -m venv venv
+       source venv/bin/activate
+       export PYTHONPATH=$(pwd)
+       ```
+   * Windows
+       ```bash
+       cd MaRGE
+       python -m venv venv
+       source venv/Scripts/activate
+       export PYTHONPATH=$(pwd)
+       ```
+4. Install requirements
+    ```bash
+    pip install -r requirements.txt
 
 4. Go into `MaRGE/marge` folder and run the `main.py`.
    * Ubuntu
@@ -209,6 +285,7 @@ time, install the required system packages:
        cd marge
        python main.py
        ```
+     
 5. Configure your MaRGE session and hardware by following this
    [Hardware Configuration Guide](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
 
@@ -218,21 +295,21 @@ time, install the required system packages:
    If you have not yet installed and configured MaRCoS, you will need to install MaRCoS after MaRGE installation.
    **Section 4: Full MaRCoS Setup (Red Pitaya Server and Host Computer Client)**.
 
-### Note 1
-When you run `main.py` additional folders are created to save results, configurations, and calibrations data.
-These folders are created in the directory from which `main.py` is executed.
+#### Note 1
+> When you run `main.py` additional folders are created to save results, configurations, and calibrations data.
+> These folders are created in the directory from which `main.py` is executed.
+> For this reason, **it is strongly recommended to run `main.py` from `MaRGE/marge` directory.**
 
-For this reason, **it is strongly recommended to run `main.py` from `MaRGE/marge` directory.**
+#### Note 2
+> `export PYTHONPATH=$(pwd)` command is required each time you initialize the virtual environment,
+> unless it has been added to the virtual activation script. Some IDEs, such as Pycharm and Visual Studio
+> Code, may automatically configure the Python path or working directory when launching the project, making
+> this step unnecessary.
 
-`export PYTHONPATH=$(pwd)` command is required each time you initialize the virtual environment,
-unless it has been added to the virtual activation script. Some IDEs, such as Pycharm and Visual Studio
-Code, may automatically configure the Python path or working directory when launching the project, making
-this step unnecessary.
-
-### Note 2
-The commands provided for Windows have been tested with Git Bash and should work as expected.
-As indicated in the requirements, Git Bash is required to run MaRGE on Windows; therefore, it is also recommended to use Git Bash during the installation process.
-For PowerShell environments, some commands may require adaptation to PowerShell syntax.
+#### Note 3
+> The commands provided for Windows have been tested with Git Bash and should work as expected.
+> As indicated in the requirements, Git Bash is required to run MaRGE on Windows; therefore, it is also recommended to use Git Bash during the installation process.
+> For PowerShell environments, some commands may require adaptation to PowerShell syntax.
 
 ### Project Folder Structure
 
@@ -283,6 +360,7 @@ installation and configuration process, including:
 * Assigning the Red Pitaya static IP address 
 * Configuring the host computer Ethernet interface 
 * Updating SSH keys and client configuration
+* Installing Tyger in the host computer
 
 If you successfully complete this section, you do not need to follow Sections 5 or 6 manually.
 Those sections are provided only for users who need to configure the Ethernet interface separately or troubleshoot
@@ -318,6 +396,7 @@ The steps followed by the script are:
 7) Modify client computer Ethernet configuration.
 8) Remove old SSH keys for the Red Pitaya and add the new one.
 9) Install and configure the MaRCoS server on the Red Pitaya.
+10) Install Tyger into the Host computer
 
 Just follow the instructions to configure your SD card, Ethernet port, server, and client.
 
@@ -360,9 +439,17 @@ Just follow the instructions to configure your SD card, Ethernet port, server, a
    - After restarting, verify the IP address by typing `ifconfig` in the terminal. You should see `192.168.1.100` assigned to your Ethernet interface.
 
 ## 6. Set up the client Ethernet port (Ubuntu 24.04 LTS)
-TODO
 **Note**: New versions of Ubuntu allows to do the network configuration through the graphical interface.
+The method described in previous section still work (tested on Ubuntu 26.04 LTS), but here I add information
+about how to do the configuration from the Ubuntu graphical interface.
 
+1. With the Red Pitaya connected to the computer, open the Ethernet configuration
+![](images/ethernet_Ubuntu_26_04_LTS/2026-06-07%2007-44-50.png)
+2. Click on the configuration button corresponding to the Ethernet interface you want to configure
+![](images/ethernet_Ubuntu_26_04_LTS/2026-06-07%2007-47-33.png)
+3. Select the IPv4 tab, and configure a Manual IP address as indicated. A different IP address can be configured, but 
+it needs to be compatible with the IP of the red pitaya.
+![](images/ethernet_Ubuntu_26_04_LTS/2026-06-07%2007-48-02.png)
 
 ## 7. Set up the client Ethernet port (Windows)
 **Steps:**
