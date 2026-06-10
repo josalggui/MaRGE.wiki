@@ -1,4 +1,4 @@
-# MaRGE and MaRCoS installation on Ubuntu from scratch
+# MaRGE and MaRCoS installation from scratch (Ubuntu)
 
 ## Index
 1. Requirements
