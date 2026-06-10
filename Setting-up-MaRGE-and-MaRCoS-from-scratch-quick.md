@@ -2,20 +2,21 @@
 
 ## Index
 1. Requirements
+   1. Software requirements
+   2. Hardware and Network requirements
 2. Set up MaRGE
    1. Install MaRGE from PyPI
    2. Install MaRGE from source
    3. Minimal Hardware Configuration
 3. Guided set up of MaRCoS Server, MaRCoS Client, and Tyger (Only for Ubuntu)
 4. Set up MarCoS Server
-5. Set up MaRCoS Client
-6. Set up Tyger in Ubuntu
-7. Set up Tyger in Windows
+5. Set up Client
+   1. Configure a static IP address
+   2. Set up Tyger
 
 ## 1. Requirements
-Please, read carefully the requirements
 
-### Software Requirements
+### i. Software Requirements
 
 | Component | Requirement Level | Tested Version(s)                                    | Notes |
 |-----------|------------------|------------------------------------------------------|-------|
@@ -58,7 +59,7 @@ sudo apt install gnome-terminal
 ```
 ---
 
-### Hardware and Network Requirements
+### ii. Hardware and Network Requirements
 
 | Component | Status | Notes |
 |-----------|---------|-------|
@@ -148,7 +149,7 @@ This is the recommended setup method for Ubuntu users installing MaRCoS from scr
 The `marcos_install.sh` script guides the complete installation and configuration process, including the Red Pitaya SD card, the MaRCoS server, the host computer network configuration, the MaRCoS client, and Tyger. 
 This procedure is intended for new Red Pitaya setups and new MaRCoS installations on Ubuntu. 
 The procedure described here has been developed and tested on Ubuntu systems. Other Linux distributions may not be compatible. Windows and macOS are not supported by this guided setup.
-After completing this section, Sections 4, 5, and 6 do not need to be followed manually. Those sections are provided for manual setup procedures or for troubleshooting specific parts of the installation.
+After completing this section, Sections 4 and 5 do not need to be followed manually. Those sections are provided for manual setup procedures or for troubleshooting specific parts of the installation.
 
 
 The script performs the following steps:
@@ -271,6 +272,117 @@ Before running the command, the correct SD card device must be identified carefu
 6. Insert the SD card into the Red Pitaya.
 
 After completing these steps, the Red Pitaya MaRCoS server will use the static IP address `192.168.1.101`.
-## 5. Set up MaRCoS Client
-## 6. Set up Tyger in Ubuntu
-## 7. Set up Tyger in Windows
+
+## 5. Set Up the Client Computer
+
+The client computer must be configured with a static IP address on the Ethernet interface connected to the Red Pitaya. This can be done either through the Ubuntu graphical interface or from the terminal.
+
+### i. Configure a Static IP Address
+
+#### Option 1: Using the Ubuntu Graphical Interface
+
+Recent Ubuntu releases allow network interfaces to be configured directly from the graphical settings application.
+
+1. Connect the Red Pitaya to the computer using an Ethernet cable.
+2. Open **Settings → Network** and locate the Ethernet interface.
+
+   ![](images/ethernet_Ubuntu_26_04_LTS/2026-06-07%2007-44-50.png)
+
+3. Click the configuration button corresponding to the Ethernet interface.
+
+   ![](images/ethernet_Ubuntu_26_04_LTS/2026-06-07%2007-47-33.png)
+
+4. Open the **IPv4** tab and select **Manual** configuration.
+5. Configure the interface as follows:
+
+   | Parameter | Value |
+   |-----------|--------|
+   | Address | 192.168.1.100 |
+   | Netmask | 255.255.255.0 |
+   | Gateway | 192.168.1.1 |
+
+   ![](images/ethernet_Ubuntu_26_04_LTS/2026-06-07%2007-48-02.png)
+
+   > The IP address shown above is only an example. Any static IP address within the same subnet as the Red Pitaya can be used.
+
+---
+
+#### Option 2: Using Netplan
+
+1. Open the Netplan configuration directory:
+
+   ```bash
+   cd /etc/netplan
+   sudo nano 01-network-manager-all.yaml
+   ```
+
+2. Edit the file and replace `your_ethernet_interface` with the name of the Ethernet interface connected to the Red Pitaya.
+
+   ```yaml
+   network:
+     version: 2
+     renderer: NetworkManager
+     ethernets:
+       your_ethernet_interface:
+         dhcp4: no
+         addresses: [192.168.1.100/24]
+         gateway4: 192.168.1.1
+         nameservers:
+           addresses: [8.8.8.8, 8.8.4.4]
+   ```
+
+3. Apply the configuration:
+
+   ```bash
+   sudo netplan try
+   ```
+
+4. Confirm the changes when prompted.
+
+5. Verify the configuration:
+
+   ```bash
+   ip addr
+   ```
+
+   The Ethernet interface should be assigned the configured static IP address.
+
+---
+
+### ii. Install Tyger
+
+Download the latest Linux release of Tyger:
+
+```bash
+wget -q https://github.com/microsoft/tyger/releases/latest/download/tyger_linux_x86_64.tar.gz
+```
+
+Extract the archive and install the executable:
+
+```bash
+tar -xvzf tyger_linux_x86_64.tar.gz
+sudo cp tyger /usr/local/bin
+```
+
+Verify the installation:
+
+```bash
+tyger --version
+```
+
+---
+
+### Configure Tyger in MaRGE
+
+Open the session configuration window and configure Tyger as follows:
+
+| Parameter | Example 1                               | Example 2                 |
+|-----------|-----------------------------------------|---------------------------|
+| Tyger server | `ssh://user@<IP>:22/opt/tyger/api.sock` | `https://i3m.tyger.cloud` |
+| Tyger batch size | `200`                                   | `1000` |
+| SNRAware version | `Local`                                 | `TEP` |
+| Docker for distortion correction | `ghcr.io/mrilab-i3m/rare-recon:v1`      | `ghcr.io/teresaguallartnaval/dist_corr_tyger:v1`|
+
+Replace `<IP>` with the IP address of the server running Tyger.
+
+> For detailed information about Tyger installation, server configuration, reconstruction workflows, and advanced usage, see the [Advanced Reconstruction with Tyger](https://github.com/josalggui/MaRGE/wiki/Advance-reconstruction-with-Tyger) guide.
