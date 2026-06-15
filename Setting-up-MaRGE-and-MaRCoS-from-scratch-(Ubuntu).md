@@ -22,8 +22,8 @@
 |-----------|------------------|------------------------------------------------------|-------|
 | Operating System | Required | Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, Ubuntu 26.04 LTS | Officially tested platforms |
 | Python | Required | 3.12, 3.13, 3.14                                     | Other Python 3 versions may work but have not been tested |
-| pip | Required | Included with tested Python versions                 | Required for installing Python packages |
-| venv | Required | Included with tested Python versions                 | Required for creating virtual environments |
+| pip | Required | The one corresponding to the Python version          | Required for installing Python packages |
+| venv | Required | The one corresponding to the Python version          | Required for creating virtual environments |
 | git | Required | Any recent version                                   | Required for cloning repositories and installing some dependencies |
 | Qt Runtime Libraries | Required | Ubuntu packages                                      | Required for the graphical user interface |
 | GNOME Terminal | Recommended (Ubuntu 26.04) | Any recent version                                   | Recommended instead of Ptyxis due to connection issues observed during testing |
@@ -66,7 +66,6 @@ sudo apt install gnome-terminal
 | Red Pitaya board | Required | Target hardware for MaRGE |
 | MicroSD card | Required | Used to flash and boot the Red Pitaya image |
 | Ethernet port | Required | Available Ethernet port on the host computer |
-| Ethernet connection | Required | Dedicated connection between the host computer and the Red Pitaya |
 | Internet connection | Required during installation | Needed to download dependencies and complete the setup process |
 
 ## 2. Set up MaRGE
@@ -92,8 +91,7 @@ If you plan to customize or add sequences, modify the GUI, or develop new featur
    marge-mri
    ```
    
-4. Configure your MaRGE session and hardware by following this
-   [Hardware Configuration Guide](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
+4. Go to **Minimal Hardware Configuration** section
 
 
 ### ii. Install MaRGE from Source
@@ -124,9 +122,8 @@ Then, add the current folder (MaRGE) to Python's module search path:
    cd marge
    python3 main.py
    ```
-     
-5. Configure your MaRGE session and hardware by following this
-   [Hardware Configuration Guide](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
+
+5. Go to **Minimal Hardware Configuration** section
 
 ### iii. Minimal Hardware Configuration
 After running MaRGe by the first time, you have to do a minimal configuration of the session and hardware
@@ -142,6 +139,23 @@ to access the main window. This implies:
 ![](images/conf_04_rf.png)
 5. Go to `Others` tab and write the name of your terminal on the Bash path. You can also configure your Tyger credentials if you want.
 ![](images/conf_05_others.png)
+
+For tyger configuration:
+
+| Parameter | Example 1                               | Example 2                 |
+|-----------|-----------------------------------------|---------------------------|
+| Tyger server | `ssh://user@<IP>:22/opt/tyger/api.sock` | `https://i3m.tyger.cloud` |
+| Tyger batch size | `200`                                   | `1000` |
+| SNRAware version | `Local`                                 | `TEP` |
+| Docker for distortion correction | `ghcr.io/mrilab-i3m/rare-recon:v1`      | `ghcr.io/teresaguallartnaval/dist_corr_tyger:v1`|
+
+Replace `<IP>` with the IP address of the server running Tyger.
+
+> For detailed information about Tyger installation, server configuration, reconstruction workflows, and advanced usage, see the [Advanced Reconstruction with Tyger](https://github.com/josalggui/MaRGE/wiki/Advance-reconstruction-with-Tyger) guide.
+
+> More details here: [Hardware Configuration Guide](https://github.com/josalggui/MaRGE/wiki/Hardware-configuration-new).
+
+> The default terminal for Ubuntu 26.04 is `Ptyxis`, it is recommended to install and use `gnome-terminal` 
 
 ## 3. Guided set up of MaRCoS Server, MaRCoS Client, and Tyger (Only for Ubuntu)
 
