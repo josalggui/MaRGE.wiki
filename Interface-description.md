@@ -103,7 +103,7 @@ The main window becomes accessible after clicking the <img src="images/icons/hom
 1. MaRCoS toolbar:
     - <img src="images/icons/redpitaya.png" width="15" height="15"> Run marcos_install.sh to set up MaRCoS.
     - <img src="images/icons/M.png" width="15" height="15"> Run copy_bitstream.sh, required each time the red pitaya is turned off.
-    - <img src="images/icons/server-light.png" width="15" height="15"> Initialize MaRCoS server. 
+    - <img src="images/icons/server-light.png" width="15" height="15"> Initialize MaRCoS server. It also stops any running sequence when server is disconnected.
     - <img src="images/icons/gpa.png" width="15" height="15"> 1) Initialize the GPA board, and 2) Initialize power electronics (specific hardware required).
     - <img src="images/icons/tyger.png" width="15" height="15"> Initialize Tyger toolkit.
 3. Sequence toolbar:
