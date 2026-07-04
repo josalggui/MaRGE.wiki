@@ -58,7 +58,7 @@ gFactor = 0.00025\,\text{T/m/A} \times 5\,\text{A/V} \times 10\,\text{V/unit} = 
 
 ## adcFactor Setting
 
-The `adcFactor` parameter converts Red Pitaya signal measurements into mV.  
+The `adcFactor` parameter converts Red Pitaya signal measurements into mV after signal down-mixing.
 This is especially useful for noise measurements.
 
 A default value is provided in `hw_config.py`, but this parameter is frequency-dependent and must be calibrated at the working frequency.
@@ -86,7 +86,9 @@ $$
 where $Y_{\mathrm{out}}$ is the measured amplitude.
 
 > **Note**  
-> The Red Pitaya output amplitude may be frequency dependent. Verify using an oscilloscope with a 50 Ω load.
+> The Red Pitaya output amplitude may be frequency dependent. Verify using an oscilloscope with a 50 Ω load. The
+> measured amplitude in the oscilloscope should be divided by 2 to account for required down-mixing used to get
+> MRI signal.
 
 ---
 
