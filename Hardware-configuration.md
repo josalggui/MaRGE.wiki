@@ -69,7 +69,7 @@ A default value is provided in `hw_config.py`, but this parameter is frequency-d
 2. Set `adcFactor = 1`.
 3. Run MaRGE and select the `FID` sequence.
 4. Set the working frequency.
-5. Set excitation amplitude to **1** (112.5 mV baseband amplitude).
+5. Set excitation amplitude to **1** (112.5 mV baseband amplitude after down-mixing).
 6. Set excitation time to **1 ms**.
 7. Set dead time to **−1 ms**.
 8. Set acquisition time to **4 ms**.
