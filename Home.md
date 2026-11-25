@@ -25,6 +25,8 @@ Please, note that the wiki and the webpage are under development.
 ### 13. [Tyger](https://github.com/josalggui/MaRGE/wiki/Advance-reconstruction-with-Tyger)
 ### 14. [Additional notes](https://github.com/josalggui/MaRGE/wiki/Additional-notes)
 ### 15. [TODO](https://github.com/josalggui/MaRGE/wiki/TODO)
+### [SDRO](https://github.com/josalggui/MaRGE/wiki/SDRO)
+### [How to use SDRO](https://github.com/josalggui/MaRGE/wiki/How_to_use_SDRO)
 ### [Multichannel Notes (NEW!)](https://github.com/josalggui/MaRGE/wiki/Multichannel-notes)
 ### [Setting up a Red Pitaya (Old)](https://github.com/josalggui/MaRGE/wiki/Setting-up-Red-Pitaya)
 ### [Setting up MaRGE (Old)](https://github.com/josalggui/MaRGE/wiki/Setting-up-MaRGE)
